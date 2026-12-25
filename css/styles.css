@@ -285,7 +285,7 @@ nav {
   left: 0;
   flex-direction: column !important;
 }
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .nav-links, .nav-actions { display: none; }
   .nav-mobile-right { display: flex; }
   .nav-hamburger { display: flex; }
