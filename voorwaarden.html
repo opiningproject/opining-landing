@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Algemene Voorwaarden – Opining</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
+  <style>
+    .terms-hero {
+      padding: 80px 24px 56px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .terms-hero h1 {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      color: var(--text);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .terms-meta {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    .terms-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 300px 900px;
+      gap: 0;
+      align-items: start;
+    }
+    .terms-toc {
+      position: sticky;
+      top: 96px;
+      z-index: 1;
+      padding: 48px 24px 96px;
+      background: transparent;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+      border-right: 1px solid var(--border);
+      box-sizing: border-box;
+    }
+    .terms-toc-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .terms-toc a {
+      display: block;
+      position: relative;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 0;
+      letter-spacing: -0.01em;
+      transition: color .15s;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .terms-toc a:last-child { margin-bottom: 0; }
+    .terms-toc a:hover span { color: var(--text); }
+    .terms-toc a.active span { color: #0172af; font-weight: 600; }
+    .terms-content { min-width: 0; padding: 64px 24px 96px; box-sizing: border-box; }
+    .terms-section {
+      margin-bottom: 56px;
+    }
+    .terms-section:last-child { margin-bottom: 0; }
+    .terms-section h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .terms-section h2 .section-num {
+      color: var(--muted);
+      font-weight: 400;
+      margin-right: 8px;
+    }
+    .terms-section p {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.75;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .terms-section p:last-child { margin-bottom: 0; }
+    .terms-section ul {
+      margin: 0 0 16px 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .terms-section ul li {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+    }
+    .terms-section h3 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 28px 0 12px;
+    }
+    .terms-section a { color: var(--blue); text-decoration: none; }
+    .terms-section a:hover { text-decoration: underline; }
+
+    @media (max-width: 1200px) {
+      .terms-body { grid-template-columns: 1fr; }
+      .terms-toc { position: static; border-right: none; padding: 40px 24px 32px; }
+      .terms-content { padding: 40px 24px 64px; }
+    }
+    @media (max-width: 768px) {
+      .terms-hero { padding: 56px 24px 40px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container-border"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.svg" alt="Opining" height="28" />
+    </a>
+    <div class="nav-links">
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <div class="nav-drop-panel">
+            <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+            <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+            <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+            <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+          </div>
+        </div>
+      </div>
+      <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <div class="nav-drop-panel">
+            <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+            <a href="company.html" data-i18n="nav.company">Company</a>
+          </div>
+        </div>
+      </div>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-lang-sel">
+        <button class="nav-lang-btn" aria-label="Language">
+          <img id="langFlagImg" src="" alt="" class="lang-flag-img" />
+        </button>
+        <div class="nav-lang-menu" id="langMenu">
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+            <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+          </button>
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+            <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+          </button>
+        </div>
+      </div>
+      <a href="login.html" class="btn-outline" data-i18n="nav.signin">Sign in</a>
+      <a href="contact.html" class="btn-primary" data-i18n="nav.cta">Contact sales</a>
+    </div>
+    <div class="nav-mobile-right">
+      <div class="nav-mobile-lang-btn">
+        <div class="nav-lang-sel">
+          <button class="nav-lang-btn" onclick="toggleMobileLangMenu(event)" aria-label="Language">
+            <img id="mobileLangFlagImg" src="" alt="" class="lang-flag-img" />
+          </button>
+          <div class="nav-lang-menu nav-lang-menu--mobile" id="mobileLangMenu">
+            <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+              <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+            </button>
+            <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+              <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+        <span class="ham-line ham-top"></span>
+        <span class="ham-line ham-mid"></span>
+        <span class="ham-line ham-bot"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+      </div>
+    </div>
+  </div>
+  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        <a href="company.html" data-i18n="nav.company">Company</a>
+      </div>
+    </div>
+  </div>
+  <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <a href="login.html" class="btn-hero-secondary" style="justify-content:center" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-hero-primary" style="justify-content:center" data-i18n="nav.cta">Contact sales</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="terms-hero">
+  <h1>Algemene Voorwaarden</h1>
+  <p class="terms-meta">Versie 1.0 &nbsp;·&nbsp; 12 juni 2026</p>
+</div>
+
+<!-- BODY -->
+<div class="terms-body">
+
+  <!-- TOC -->
+  <nav class="terms-toc">
+    <div class="terms-toc-title">Inhoud</div>
+    <a href="#art1"><span>1. Definities</span></a>
+    <a href="#art2"><span>2. Samenwerking</span></a>
+    <a href="#art3"><span>3. Betalings- en transactiekosten</span></a>
+    <a href="#art4"><span>4. Omzet</span></a>
+    <a href="#art5"><span>5. Marketing</span></a>
+    <a href="#art6"><span>6. Software</span></a>
+    <a href="#art7"><span>7. Hardware</span></a>
+    <a href="#art8"><span>8. Bedrijfsketen / franchise</span></a>
+    <a href="#art9"><span>9. Beëindiging</span></a>
+    <a href="#art10"><span>10. Aansprakelijkheid</span></a>
+    <a href="#art11"><span>11. Producten van derden</span></a>
+    <a href="#art12"><span>12. Intellectuele eigendomsrechten</span></a>
+    <a href="#art13"><span>13. Overmacht</span></a>
+    <a href="#art14"><span>14. Naleving van de wetgeving</span></a>
+    <a href="#art15"><span>15. Wanprestatie</span></a>
+    <a href="#art16"><span>16. Herziening</span></a>
+    <a href="#art17"><span>17. Vertrouwelijkheid</span></a>
+    <a href="#art18"><span>18. Persoonsgegevens</span></a>
+    <a href="#art19"><span>19. Diversen</span></a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="terms-content">
+
+    <div class="terms-section" id="art1">
+      <h2><span class="section-num">1.</span> Definities</h2>
+      <p>Deze algemene voorwaarden (de "Voorwaarden") zijn van toepassing op het gebruik van diensten die worden aangeboden door Opining B.V., geregistreerd in Nederland, met statutaire zetel te Rotterdam, Nederland ("Opining") en die worden gebruikt door de restaurantpartner van Opining (het "Restaurant") op haar adres (de "Locatie") ten behoeve van haar klanten (de "Eindgebruikers"). De Voorwaarden vormen een integraal onderdeel van de overeenkomst betreffende de levering van diensten door Opining aan het Restaurant (de "Overeenkomst").</p>
+    </div>
+
+    <div class="terms-section" id="art2">
+      <h2><span class="section-num">2.</span> Samenwerking</h2>
+      <p>Bij het sluiten van de Overeenkomst gaat het Restaurant akkoord met de overeengekomen commissie- en abonnementsstructuur met wekelijkse of maandelijkse afrekening per Locatie. Wanneer een Restaurant Locatie van niveau verandert binnen de overeengekomen structuur, geldt de wijziging alleen voor die specifieke Locatie.</p>
+      <p>De Overeenkomst verleent het Restaurant een persoonlijk, beperkt, niet-exclusief, tijdelijk en niet-overdraagbaar recht om de software en het online bestelsysteem van Opining, en/of het faciliteren van betalingsoplossingen voor fysieke (kaart-aanwezige) verkopen (gezamenlijk de "Dienst"), te gebruiken. Opining behoudt het volledige eigendom en de volledige controle zonder enige beperking.</p>
+      <p>Het recht om de Dienst te gebruiken houdt in dat het Restaurant in geen geval:</p>
+      <ul>
+        <li>de Dienst, met inbegrip van maar niet beperkt tot de broncode, mag wijzigen, reproduceren of reverse-engineeren;</li>
+        <li>het recht om de Dienst te gebruiken doorgeeft, overdraagt of sublicentieert;</li>
+        <li>onbevoegde personen toegang verleent of gebruik laat maken van de Dienst;</li>
+        <li>inhoud of materiaal van de Dienst opnieuw publiceert of verspreidt (tenzij dit deel uitmaakt van de intellectuele eigendomsrechten van het Restaurant, zoals hieronder nader gedefinieerd); of</li>
+        <li>zonder voorafgaande schriftelijke toestemming van Opining een belastingstest of penetratietest van de Dienst uitvoert of een andere persoon verzoekt dit te doen.</li>
+      </ul>
+      <p>Het Restaurant is verantwoordelijk voor de activiteiten die via het account van het Restaurant worden uitgevoerd. Het Restaurant moet zijn accountgegevens beschermen, met inbegrip van maar niet beperkt tot zijn gebruikersnaam en wachtwoord. Het Restaurant mag zijn account niet uitlenen of op enige andere wijze derden toegang verlenen tot de Dienst.</p>
+      <p>Het Restaurant is verplicht om Opining op de hoogte te stellen van alle wijzigingen in het management (nieuwe eigenaar, nieuwe manager), contactgegevens (telefoonnummer, e-mail), accountgegevens (bankrekening), restaurant set-up (menu en prijzen, openingstijden, transactiekosten), en van aanbiedingen die Opining kunnen beletten om zowel het Restaurant als de Eindgebruiker een kwalitatief hoogwaardige dienstverlening te bieden.</p>
+      <p>Het Restaurant vrijwaart Opining voor alle verliezen, kosten en vergoedingen die Opining direct of indirect lijdt als gevolg van het nalaten van het Restaurant om Opining schriftelijk op de hoogte te stellen van dergelijke wijzigingen, met een redelijke schriftelijke kennisgeving van ten minste 10 dagen voordat dergelijke wijzigingen van kracht worden.</p>
+    </div>
+
+    <div class="terms-section" id="art3">
+      <h2><span class="section-num">3.</span> Betalings- en transactiekosten</h2>
+      <p>Facturen met betrekking tot de Overeenkomst worden wekelijks of maandelijks opgemaakt, op basis van de inkomsten van het Restaurant die via Opining zijn gegenereerd (inclusief transactiekosten en eventuele abonnementskosten) tijdens de voorgaande week of maand, zoals van toepassing. De overeengekomen betaling wordt (via een externe betalingsprovider) in mindering gebracht op de inkomsten van het Restaurant voordat de resterende inkomsten aan het Restaurant worden uitbetaald overeenkomstig artikel 4.</p>
+      <p>Wanneer een bestelling is geplaatst met een elektronische betaalkaart, moet het Restaurant bij levering de identiteit van de Eindgebruiker adequaat verifiëren om vast te stellen dat de gebruikte betaalkaart toebehoort aan de Eindgebruiker. Als de identiteit van de Eindgebruiker niet wordt geverifieerd, kan dit ertoe leiden dat de bank die de transactie heeft uitgevoerd de door Opining gefaciliteerde transacties terugboekt.</p>
+      <h3>Terugboekingen</h3>
+      <p>Wanneer een elektronische betaalkaartbestelling om welke reden dan ook door toedoen van het Restaurant wordt teruggeboekt (bijvoorbeeld omdat het Restaurant heeft nagelaten de identiteit van de Eindgebruiker te verifiëren of in geval van een terugboeking vanwege een geannuleerde of verkeerd geleverde bestelling), vrijwaart het Restaurant Opining voor 100% van het teruggeboekte bedrag plus de terugboekingskosten en eventuele andere kosten.</p>
+      <p>Voor alle transacties worden transactiekosten per bestelling in rekening gebracht, waarvan het Restaurant regelmatig op de hoogte wordt gesteld. De transactiekosten dekken de gemiddelde kosten van Opining voor het verwerken van de transactie.</p>
+    </div>
+
+    <div class="terms-section" id="art4">
+      <h2><span class="section-num">4.</span> Omzet</h2>
+      <p>Het Restaurant ontvangt automatisch en regelmatig betalingen voor transacties die via de Dienst zijn uitgevoerd. Het minimumbedrag voor een uitbetaling is €40,00, tenzij anders vermeld in de hoofdtekst van de Overeenkomst. Als de wekelijkse of maandelijkse omzet van het Restaurant lager is dan het minimumbedrag voor een uitbetaling, wordt het bedrag ingehouden en uitbetaald wanneer de omzet op een later tijdstip het minimumbedrag bereikt.</p>
+      <p>De omzet wordt overgemaakt naar het rekeningnummer dat in de Overeenkomst is vermeld. Wekelijkse of maandelijkse betaling is standaard. Het Restaurant moet Opining onmiddellijk schriftelijk op de hoogte stellen van elke wijziging in de rekeninggegevens, met een schriftelijke kennisgeving van ten minste 10 dagen voordat deze wijzigingen van kracht worden.</p>
+      <p>Het Restaurant vrijwaart Opining voor alle verliezen, kosten en vergoedingen die Opining direct of indirect lijdt als gevolg van het feit dat het Restaurant niet tijdig de juiste en actuele bankrekeningnummers verstrekt.</p>
+    </div>
+
+    <div class="terms-section" id="art5">
+      <h2><span class="section-num">5.</span> Marketing</h2>
+      <p>Opining kan namens het Restaurant marketingactiviteiten uitvoeren. Indien het Restaurant hiervan wil worden vrijgesteld, dient Opining hiervan op de hoogte te worden gesteld. Het Restaurant is verplicht om de verkoop via Opining proactief en effectief te promoten. Dergelijke activiteiten omvatten marketing- en promotiemethoden die door Opining worden voorgesteld om de verkoop via de Dienst te verhogen. Het Restaurant is ervoor verantwoordelijk dat dergelijke marketing in alle opzichten voldoet aan de geldende wetgeving.</p>
+    </div>
+
+    <div class="terms-section" id="art6">
+      <h2><span class="section-num">6.</span> Software</h2>
+      <p>Opining is niet verplicht om verbeteringen, ontwikkelingen en/of onderhoud aan de Dienst uit te voeren en/of te implementeren. Het Restaurant erkent en stemt ermee in dat het de exclusieve verantwoordelijkheid van het Restaurant is om de inhoud van de Dienst te onderzoeken en te beoordelen om ervoor te zorgen dat de Dienst (i) werkt en functioneert op de IT-systemen van het Restaurant en (ii) toegankelijk is voor en gebruikt kan worden door het Restaurant en de Eindgebruikers zonder enig risico op schade aan de IT-systemen of bedrijfsvoering van het Restaurant.</p>
+      <p>Opining kan ervoor kiezen, maar is niet verplicht, om upgrades, patches, correcties en dergelijke beschikbaar te stellen. Na kennisgeving door Opining is het Restaurant verplicht om dergelijke upgrades, patches en correcties te implementeren en te gebruiken.</p>
+      <h3>Beveiligingspatches</h3>
+      <p>Het Restaurant is ervoor verantwoordelijk dat er ten minste eenmaal per jaar beveiligingspatches worden geïnstalleerd op de hardware die voor de Dienst wordt gebruikt. Opining behoudt zich het recht voor om het Restaurant te verzoeken om aanvullende beveiligingspatches door te voeren in geval van kritieke kwetsbaarheden, door het Restaurant hiervan 1 (één) maand van tevoren op de hoogte te stellen. Als het Restaurant nalaat om dergelijke beveiligingspatches door te voeren op verzoek van Opining, heeft Opining het recht om de Dienst met onmiddellijke ingang op te schorten, zonder verdere verplichtingen jegens het Restaurant.</p>
+    </div>
+
+    <div class="terms-section" id="art7">
+      <h2><span class="section-num">7.</span> Hardware</h2>
+      <p>Als Opining hardware ter beschikking stelt aan het Restaurant als onderdeel van de Overeenkomst, zijn de bepalingen van dit artikel van toepassing. Opining is verantwoordelijk voor het repareren of vervangen van hardware binnen de eerste 6 maanden na levering als deze hardware aanzienlijke defecten vertoont die het voor het Restaurant onbruikbaar maken en die niet zijn veroorzaakt door gebruik of behandeling door het Restaurant. Opining wijst elke andere garantie, expliciet, impliciet of wettelijk, af voor zover wettelijk toegestaan.</p>
+      <h3>Lease van hardware</h3>
+      <p>Geleasede hardware wordt ter beschikking gesteld voor de duur van de Overeenkomst. Het eigendom blijft te allen tijde bij Opining berusten. Als de hardware verloren gaat, gestolen wordt, beschadigd raakt of gemodificeerd wordt als gevolg van een fout of nalatigheid van het Restaurant of zijn gebruikers, is het Restaurant aansprakelijk voor alle kosten van reparatie of vervanging.</p>
+      <p>Het Restaurant moet de geleasede hardware binnen 30 dagen na beëindiging van de Overeenkomst op eigen kosten en risico terugsturen naar Opining op het opgegeven adres. Als de hardware niet tijdig wordt teruggestuurd, heeft Opining het recht om een vergoeding in rekening te brengen die gelijk is aan de vervangingskosten van de hardware op dat moment.</p>
+      <h3>Verkoop van hardware</h3>
+      <p>Wanneer hardware wordt verkocht, verkrijgt het Restaurant het volledige eigendom zodra de volledige betaling voor de hardware is voldaan. Niettegenstaande het bovenstaande blijft de eigendom van alle hardware die Opining aan het Restaurant ter beschikking heeft gesteld, bij Opining totdat de volledige en definitieve betaling heeft plaatsgevonden.</p>
+    </div>
+
+    <div class="terms-section" id="art8">
+      <h2><span class="section-num">8.</span> Bedrijfsketen / franchise</h2>
+      <p>Als een Restaurant meerdere Locaties heeft, is het Restaurant verplicht om Opining voldoende informatie over elke Locatie te verstrekken. Deze informatie omvat: informatie over het Restaurant, het menu en speciale aanbiedingen, de omzet per Locatie en alle andere informatie die Opining nodig acht en opvraagt. Bovendien is het Restaurant verplicht om de overeengekomen commissiestructuur voor elke Locatie te betalen.</p>
+    </div>
+
+    <div class="terms-section" id="art9">
+      <h2><span class="section-num">9.</span> Beëindiging</h2>
+      <p>De Overeenkomst is geldig en treedt in werking op de datum van ondertekening door de partijen. Tenzij anders vermeld bij het sluiten van de Overeenkomst, heeft de Overeenkomst een initiële minimale looptijd van 12 maanden na de datum van ondertekening. Elke partij kan de Overeenkomst te allen tijde beëindigen door middel van een schriftelijke opzegging tegen het einde van een kalendermaand, met inachtneming van een opzegtermijn van 1 (één) maand.</p>
+      <p>Bij beëindiging door het Restaurant tijdens de initiële minimale looptijd is het Restaurant een vergoeding voor vroegtijdige beëindiging verschuldigd ter hoogte van (a) de maandelijkse gemiddelde commissie die Opining in rekening brengt voor de periode tot aan de beëindiging, vermenigvuldigd met het aantal resterende maanden van de initiële minimale periode; of (b) EUR 3.500,00, welk bedrag hoger is.</p>
+      <p>Opining zal de toegang van het Restaurant tot de Dienst bij beëindiging van de Overeenkomst stopzetten. Het Restaurant dient alle openstaande bedragen uiterlijk 30 dagen na ontvangst van de opzeggingsbrief aan Opining te betalen, ongeacht de reden voor de beëindiging.</p>
+      <h3>Overgangsproces</h3>
+      <p>Bij beëindiging van de Overeenkomst kan het Restaurant Opining meedelen dat het Restaurant (a) wil overstappen naar een andere aanbieder; (b) wil migreren naar zijn eigen lokale IT-infrastructuur; en/of (c) zijn gegevens wil laten verwijderen. Gedurende een overgangsperiode van 30 dagen na het verstrijken van de opzegtermijn kan het Restaurant zijn gegevens laten exporteren naar een andere aanbieder of naar de eigen IT-infrastructuur van het Restaurant.</p>
+      <p>Na het verstrijken van de hierboven genoemde aanvullende periode zal Opining alle exporteerbare gegevens van het Restaurant verwijderen, voor zover geen wetgeving vereist dat de gegevens worden opgeslagen.</p>
+    </div>
+
+    <div class="terms-section" id="art10">
+      <h2><span class="section-num">10.</span> Aansprakelijkheid en beperking van aansprakelijkheid</h2>
+      <p>Opining aanvaardt geen verantwoordelijkheid voor de juistheid, wettigheid of gegrondheid van de informatie, het materiaal, de gegevens en/of diensten die door het Restaurant beschikbaar worden gesteld bij het gebruik van de Dienst. Het Restaurant vrijwaart Opining voor alle vorderingen van derden met betrekking tot informatie, materiaal, gegevens en/of diensten die via de Dienst beschikbaar worden gesteld en die inbreuk maken op de rechten van derden.</p>
+      <p>Opining wijst elke aansprakelijkheid af voor indirecte of gevolgschade, met inbegrip van winstderving, verlies van gegevens of verlies van goodwill, die voortvloeit uit of verband houdt met de uitvoering van de Overeenkomst en/of het gebruik van de Dienst.</p>
+      <p>De totale aansprakelijkheid van Opining voor enige vordering uit hoofde van de Overeenkomst is beperkt tot een totaalbedrag dat gelijk is aan de totale abonnementsprijs die door het Restaurant is betaald in het kalenderjaar waarin de vordering is ontstaan.</p>
+      <p>Niettegenstaande andersluidende bepalingen zijn de beperkingen van aansprakelijkheid niet van toepassing voor zover de vordering is veroorzaakt door grove nalatigheid of opzettelijk wangedrag van een van beide partijen.</p>
+    </div>
+
+    <div class="terms-section" id="art11">
+      <h2><span class="section-num">11.</span> Producten van derden</h2>
+      <p>Opining kan software of hardware gebruiken die is geïntegreerd met en/of beschikbaar wordt gesteld door derden ("Producten van Derden") in verband met de levering van de Dienst. Het Restaurant erkent en aanvaardt dat het gebruik van dergelijke Producten van Derden speciale voorwaarden met zich mee kan brengen die van toepassing zijn naast de Overeenkomst, waaronder aanvullende verplichtingen en/of disclaimers ("Voorwaarden van Derden").</p>
+      <p>Opining heeft te allen tijde het recht om de kosten die in rekening worden gebracht voor Producten van Derden door te berekenen aan het Restaurant, voor zover deze kosten voortvloeien uit het gebruik van de Dienst door het Restaurant. Opining wijst elke aansprakelijkheid af voor directe en indirecte schade en gevolgschade die voortvloeit uit het gebruik van Producten van Derden.</p>
+    </div>
+
+    <div class="terms-section" id="art12">
+      <h2><span class="section-num">12.</span> Intellectuele eigendomsrechten</h2>
+      <p>Het Restaurant bevestigt dat het de volledige eigendom of de nodige licentie heeft voor alle intellectuele eigendomsrechten die door het Restaurant worden gebruikt, met inbegrip van de naam, het logo en het menu van het Restaurant (de "IE-rechten van het Restaurant"). Het Restaurant verleent Opining hierbij een licentie om de IE-rechten van het Restaurant te gebruiken voor het uitvoeren van de in de Overeenkomst genoemde Dienst gedurende de gehele looptijd van de Overeenkomst.</p>
+      <p>Opining heeft en behoudt het volledige eigendom van alle rechten, inclusief intellectuele eigendomsrechten, op de Dienst, op de innovaties en ontwikkelingen die via de Dienst zijn gerealiseerd en op de informatie die in de Dienst is opgenomen en/of wordt weergegeven (gezamenlijk "de IE-rechten van Opining").</p>
+    </div>
+
+    <div class="terms-section" id="art13">
+      <h2><span class="section-num">13.</span> Overmacht</h2>
+      <p>Een partij is niet aansprakelijk voor vertragingen of niet-nakoming als gevolg van oorzaken buiten de redelijke controle van de partij, bijvoorbeeld storingen of uitval van telecommunicatienetwerken en -lijnen, voorschriften van overheidsinstanties, uitsluitingen, stakingen, storingen in de infrastructuur, natuurrampen, pandemieën, terroristische aanslagen, branden, overstromingen, stormen, sabotage, vandalisme, schade veroorzaakt door computervirussen, hacking, oorlog, burgeroorlog, oproer of nucleaire rampen. Gedurende de duur van een overmachtsituatie is de partij die wordt getroffen, vrijgesteld van nakoming van deze Overeenkomst.</p>
+    </div>
+
+    <div class="terms-section" id="art14">
+      <h2><span class="section-num">14.</span> Naleving van de wetgeving</h2>
+      <p>Het blijft de exclusieve verantwoordelijkheid van het Restaurant om ervoor te zorgen dat het voldoet aan de geldende wet- en regelgeving met betrekking tot haar activiteiten en faciliteiten en de levering van haar diensten aan derden, zoals Eindgebruikers. Het Restaurant is verplicht alle nodige maatregelen te nemen om ervoor te zorgen dat het Restaurant voldoet aan de op dat moment geldende wet- en regelgeving.</p>
+    </div>
+
+    <div class="terms-section" id="art15">
+      <h2><span class="section-num">15.</span> Wanprestatie</h2>
+      <p>Een partij heeft het recht om de Overeenkomst zonder opzegtermijn te beëindigen indien de andere partij toerekenbaar tekortschiet in de nakoming van een wezenlijke verplichting uit hoofde van de Overeenkomst. De Overeenkomst kan echter pas worden beëindigd 10 dagen nadat de niet-tekortschietende partij de tekortschietende partij schriftelijk heeft aangemaand om de wezenlijke tekortkoming te herstellen, mits de tekortkoming niet binnen de gestelde termijn is hersteld.</p>
+      <p>Een partij die failliet is verklaard of een liquidatie- of saneringsprocedure start, wordt geacht toerekenbaar tekort te zijn geschoten in de nakoming van een wezenlijke verplichting. In dat geval is de andere partij gerechtigd de Overeenkomst met onmiddellijke ingang te beëindigen.</p>
+    </div>
+
+    <div class="terms-section" id="art16">
+      <h2><span class="section-num">16.</span> Herziening</h2>
+      <p>Opining behoudt zich het recht voor om de Overeenkomst, met inbegrip van alle bijlagen, te allen tijde te wijzigen. Dit kan ook gepaard gaan met een wijziging van de huidige prijzen en vergoedingen. Het Restaurant wordt ten minste 30 dagen voordat de wijziging van kracht wordt, per e-mail op de hoogte gesteld van wijzigingen en aanpassingen.</p>
+      <p>Als het Restaurant de wijziging niet kan of wil accepteren, is de enige remedie voor het Restaurant om deze Overeenkomst te beëindigen met een opzegtermijn van één maand.</p>
+    </div>
+
+    <div class="terms-section" id="art17">
+      <h2><span class="section-num">17.</span> Vertrouwelijkheid</h2>
+      <p>Handleidingen, gidsen, technische informatie, knowhow, methoden en aanverwante informatie over Opining die door Opining is ontwikkeld en eigendom is van Opining, en andere vertrouwelijke informatie die het Restaurant tijdens de samenwerking ontvangt, mag niet door het Restaurant of zijn werknemers worden bekendgemaakt of gebruikt voor andere doeleinden dan die welke in de Overeenkomst zijn gespecificeerd.</p>
+      <p>Deze contractuele verplichting blijft van kracht gedurende een periode van twee jaar na beëindiging van de Overeenkomst, ongeacht de reden van beëindiging.</p>
+    </div>
+
+    <div class="terms-section" id="art18">
+      <h2><span class="section-num">18.</span> Persoonsgegevens</h2>
+      <h3>Verwerkingsverantwoordelijke</h3>
+      <p>De partijen komen overeen dat zij als onafhankelijke verwerkingsverantwoordelijken zullen optreden met betrekking tot hun respectieve verwerking van persoonsgegevens van Eindgebruikers voor hun eigen doeleinden. Aangezien elke partij als verwerkingsverantwoordelijke optreedt, moet elke partij zich houden aan de op dat moment geldende wetgeving inzake gegevensbescherming, in het bijzonder de Algemene Verordening Gegevensbescherming (AVG).</p>
+      <p>Opining is de verwerkingsverantwoordelijke met betrekking tot de persoonsgegevens die door de Eindgebruikers aan Opining worden verstrekt. In verband met het gebruik van de Dienst door het Restaurant maakt Opining de namen, contactgegevens en bestelgegevens van de Eindgebruikers bekend aan het Restaurant. Het Restaurant mag deze persoonsgegevens alleen voor de volgende doeleinden gebruiken:</p>
+      <ul>
+        <li>Het voorbereiden van de specifieke bestelling en het communiceren met de Eindgebruiker over de bestelling;</li>
+        <li>Verspreiding van servicemededelingen over de levering van de bestelling; en</li>
+        <li>Verspreiding van marketingmateriaal zoals overeengekomen met Opining.</li>
+      </ul>
+      <h3>Verwerker</h3>
+      <p>Wanneer Opining persoonsgegevens van Eindgebruikers aan het Restaurant heeft verstrekt, zal Opining namens het Restaurant servicemededelingen versturen met betrekking tot de levering van de bestelling en algemene marketing. De partijen komen overeen dat Opining uitsluitend als verwerker optreedt wanneer Opining specifiek namens het Restaurant communiceert.</p>
+    </div>
+
+    <div class="terms-section" id="art19">
+      <h2><span class="section-num">19.</span> Diversen</h2>
+      <p><strong>Verrekening:</strong> Opining heeft te allen tijde het recht om bedragen die het Restaurant verschuldigd is, te verrekenen met de betaling die aan het Restaurant verschuldigd is op grond van de Overeenkomst of op grond van enige andere overeenkomst tussen Opining en een ander restaurant met dezelfde eigenaar als het Restaurant.</p>
+      <p><strong>Overdracht:</strong> Opining heeft het recht om haar rechten en verplichtingen zonder voorafgaande toestemming van het Restaurant geheel of gedeeltelijk aan derden over te dragen.</p>
+      <p><strong>Toepasselijk recht en bevoegde rechtbank:</strong> Op deze Overeenkomst is Nederlands recht van toepassing. Alle geschillen die voortvloeien uit of verband houden met de Overeenkomst zullen worden beslecht door de bevoegde rechter in Nederland.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-hatch"></div>
+  <div class="footer-body">
+    <div class="footer-top">
+      <a href="index.html" class="footer-logo"><img src="assets/logo.svg" alt="Opining" height="28" /></a>
+      <div class="footer-contact-items">
+        <span class="footer-contact-badge">info@opiningstore.com</span>
+        <span class="footer-contact-badge">+31 10 307 2651</span>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#word-gevonden" class="footer-group-link"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#vindbaarheid" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a></li>
+          <li><a href="binnenkort.html#reviewreacties" data-i18n="footer.l_reviewreacties">Reviewreacties</a></li>
+          <li><a href="binnenkort.html#social-media" data-i18n="footer.l_social_media">Socialmediaberichten</a></li>
+          <li><a href="binnenkort.html#bedrijfsvermeldingen" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a></li>
+          <li><a href="binnenkort.html#advertenties" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#verkoop-direct" class="footer-group-link"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#afhalen" data-i18n="footer.l_afhalen">Click &amp; Collect</a></li>
+          <li><a href="binnenkort.html#bezorging" data-i18n="footer.l_bezorging">Bezorging</a></li>
+          <li><a href="binnenkort.html#marktplaatsen" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a></li>
+          <li><a href="binnenkort.html#upsells" data-i18n="footer.l_upsells">Upsells</a></li>
+          <li><a href="binnenkort.html#catering" data-i18n="footer.l_catering">Catering</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#bestelzuil" data-i18n="footer.l_bestelzuil">Bestelzuil</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#qr-bestellen" data-i18n="footer.l_qr_bestellen">QR-bestellen</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#whatsapp" data-i18n="footer.l_whatsapp">Bestellen via WhatsApp</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#klanten-terug" class="footer-group-link"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#klantinzichten" data-i18n="footer.l_klantinzichten">Klantinzichten</a></li>
+          <li><a href="index.html#fpop-3" data-i18n="footer.l_loyaliteit">Loyaliteitsprogramma</a></li>
+          <li><a href="binnenkort.html#campagnes" data-i18n="footer.l_campagnes">Marketingcampagnes</a></li>
+          <li><a href="binnenkort.html#pushberichten" data-i18n="footer.l_pushberichten">Pushberichten</a></li>
+          <li><a href="binnenkort.html#drukwerk" data-i18n="footer.l_drukwerk">Drukwerk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-grid footer-grid--sub">
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.compare">Vergelijk</h4>
+        <ul>
+          <li><a href="binnenkort.html#vergelijk-sitedish">Opining vs Sitedish</a></li>
+          <li><a href="binnenkort.html#vergelijk-foodticket">Opining vs Foodticket</a></li>
+          <li><a href="binnenkort.html#vergelijk-sides">Opining vs SIDES</a></li>
+          <li><a href="binnenkort.html#vergelijk-deliverix">Opining vs Deliverix</a></li>
+          <li><a href="binnenkort.html#vergelijk-orderbilly">Opining vs OrderBilly</a></li>
+          <li><a href="binnenkort.html#vergelijk-smartendr">Opining vs Smartendr</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.l_kennisbank">Kennisbank</h4>
+        <ul>
+          <li><a href="binnenkort.html#blog" data-i18n="footer.l_blog">Blog</a></li>
+          <li><a href="index.html#cases" data-i18n="footer.l_klantverhalen">Klantverhalen</a></li>
+          <li><a href="binnenkort.html#productupdates" data-i18n="footer.l_productupdates">Productupdates</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.l_over">Over Opining</h4>
+        <ul>
+          <li><a href="pricing.html" data-i18n="footer.l_prijzen">Prijzen</a></li>
+          <li><a href="company.html" data-i18n="footer.l_verhaal">Ons verhaal</a></li>
+          <li><a href="binnenkort.html#vacatures" data-i18n="footer.l_vacatures">Vacatures</a></li>
+          <li><a href="binnenkort.html#tip" data-i18n="footer.l_tip">Tip Opining</a></li>
+          <li><a href="contact.html" data-i18n="footer.l_contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Opining. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="privacy.html" data-i18n="footer.privacy">Privacybeleid</a>
+        <a href="voorwaarden.html" data-i18n="footer.terms">Algemene voorwaarden</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/opining/" class="footer-social-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/129104160/" class="footer-social-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  (function() {
+    const tocLinks = Array.from(document.querySelectorAll('.terms-toc a[href^="#"]'));
+    const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    function setActive(id) {
+      tocLinks.forEach(a => {
+        const href = a.getAttribute('href');
+        a.classList.toggle('active', href === '#' + id);
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Set first active on load
+    if (sections.length) setActive(sections[0].id);
+  })();
+</script>
+</body>
+</html>

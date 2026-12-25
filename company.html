@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Company – Opining</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ── WHO WE ARE ── */
+    .who-section {
+      padding: 80px 24px 24px;
+    }
+    .who-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 56px;
+    }
+    .who-inner h1 { font-size: clamp(32px, 4vw, 56px); font-weight: 500; letter-spacing: -0.06em; color: var(--text); line-height: 1.05; margin-bottom: 20px; }
+    .who-inner p { font-size: 15px; color: var(--muted); line-height: 1.65; letter-spacing: -0.01em; margin-bottom: 32px; max-width: 520px; }
+    .who-image-wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; }
+    .who-image-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 24px; right: 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .who-img-overlay {
+      position: absolute;
+      bottom: 40px;
+      left: calc(24px + 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .who-img-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      text-align: left;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+      margin: 0;
+      max-width: 480px;
+    }
+    .who-image-wrap img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      aspect-ratio: 16/7;
+      display: block;
+      background: #e5e7eb;
+    }
+    /* placeholder if no image */
+    .who-image-placeholder {
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: 16px;
+      background: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .who-image-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    .office-mock {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .office-mock .logo-on-wall {
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .office-mock .logo-on-wall img { width: 36px; filter: brightness(0) invert(1) opacity(.6); }
+    .office-table {
+      width: 280px;
+      height: 8px;
+      background: rgba(255,255,255,.1);
+      border-radius: 4px;
+      margin: 0 auto;
+    }
+    /* chairs */
+    .office-chairs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chair {
+      width: 24px;
+      height: 24px;
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+    }
+
+    /* ── CULTURAL PRINCIPLES ── */
+    .principles-section {
+      padding: 80px 24px;
+    }
+    .principles-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .principles-heading {
+      margin-bottom: 56px;
+      padding: 0 24px;
+    }
+    .principles-heading h2 {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .principles-heading h2 span {
+      color: var(--text);
+    }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .principles-row {
+      display: contents;
+    }
+    .principles-card {
+      padding: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .principles-card:nth-child(even) { border-left: 1px solid var(--border); }
+    .principles-icon {
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .principles-icon svg { width: 20px; height: 20px; }
+    .principles-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .principles-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── CTA ── */
+    .cta-section { background: #fff; }
+    .cta-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 96px;
+      text-align: center;
+    }
+    .cta-title {
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .cta-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .cta-btn-primary {
+      background: #1b1b1b; color: #fff;
+      font-size: 14px; font-weight: 500;
+      padding: 11px 22px; border-radius: 999px;
+      transition: background .15s; text-decoration: none;
+    }
+    .cta-btn-primary:hover { background: var(--blue); }
+    .cta-btn-outline {
+      background: #fff; color: var(--text);
+      font-size: 14px; font-weight: 500;
+      padding: 11px 22px; border-radius: 999px;
+      border: 1.5px solid var(--border);
+      transition: border-color .15s, color .15s; text-decoration: none;
+    }
+    .cta-btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── STORY TIMELINE ── */
+    .story-section { padding: 0; background: #fff; border-bottom: 1px solid #e5e7eb; }
+    .story-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; }
+    .story-text-half { flex: 1; padding: 80px 24px 80px; display: flex; flex-direction: column; }
+    .story-text-half h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.25; margin-bottom: 16px; }
+    .story-text-half > p { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 420px; }
+    .story-steps { margin-top: auto; margin-left: -24px; margin-right: -24px; display: flex; flex-direction: column; }
+    .story-visual-half { flex: 0 0 600px; position: relative; overflow: hidden; background: #fff; padding: 24px; }
+    .story-visual-half img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 12px; }
+    .story-step { padding: 24px; cursor: pointer; user-select: none; }
+    .story-step-row { display: flex; align-items: center; gap: 14px; }
+    .story-year { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; color: var(--muted); }
+    .story-year svg { width: 20px; height: 20px; }
+    .story-step.active .story-year { color: var(--text); }
+    .story-step-title { font-size: 18px; font-weight: 500; flex: 1; color: var(--muted); transition: color .2s; letter-spacing: -0.03em; }
+    .story-step.active .story-step-title { color: var(--text); }
+    .story-step-desc { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 0; max-height: 0; overflow: hidden; opacity: 0; margin-top: 0; transition: max-height .35s ease, opacity .28s ease, margin-top .35s ease; }
+    .story-step.active .story-step-desc { max-height: 100px; opacity: 1; margin-top: 8px; }
+
+    @media (max-width: 768px) {
+      .story-inner { flex-direction: column; }
+      .story-visual-half { flex: none; width: 100%; height: auto; padding-bottom: 80px; }
+      .story-visual-half img { width: 100%; height: auto; object-fit: contain; }
+      .story-text-half { padding: 48px 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .who-section { padding: 56px 24px; }
+      .who-inner { padding: 0 0 56px; }
+      .who-image-wrap { padding: 0; }
+      .who-image-wrap::after { left: 0; right: 0; }
+      .who-img-overlay { left: 20px; right: 20px; bottom: 24px; }
+      .who-image-wrap img { aspect-ratio: 3/4; }
+      .principles-inner { padding: 0; }
+      .principles-heading { padding: 0; }
+      .who-inner { flex-direction: column; gap: 40px; }
+      .who-text { max-width: 100%; }
+      .who-inner h1 { font-size: 28px; }
+      .principles-section { padding: 56px 24px; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .principles-card { padding: 32px 0; }
+      .principles-card:nth-child(even) { border-left: none; }
+      .cta-inner { padding: 64px 24px; }
+      .cta-title { font-size: 28px; }
+      .cta-btns { flex-direction: column; }
+      .cta-btn-primary, .cta-btn-outline { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="container-border"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.svg" alt="Opining" height="28" />
+    </a>
+    <div class="nav-links">
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <div class="nav-drop-panel">
+            <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+            <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+            <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+            <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+          </div>
+        </div>
+      </div>
+      <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <div class="nav-drop-panel">
+            <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+            <a href="company.html" aria-current="page" data-i18n="nav.company">Company</a>
+          </div>
+        </div>
+      </div>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-lang-sel">
+        <button class="nav-lang-btn" aria-label="Language">
+          <img id="langFlagImg" src="" alt="" class="lang-flag-img" />
+        </button>
+        <div class="nav-lang-menu" id="langMenu">
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+            <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+          </button>
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+            <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+          </button>
+        </div>
+      </div>
+      <a href="login.html" class="btn-outline" data-i18n="nav.signin">Sign in</a>
+      <a href="contact.html" class="btn-primary" data-i18n="nav.cta">Contact sales</a>
+    </div>
+    <div class="nav-mobile-right">
+      <div class="nav-mobile-lang-btn">
+        <div class="nav-lang-sel">
+          <button class="nav-lang-btn" onclick="toggleMobileLangMenu(event)" aria-label="Language">
+            <img id="mobileLangFlagImg" src="" alt="" class="lang-flag-img" />
+          </button>
+          <div class="nav-lang-menu nav-lang-menu--mobile" id="mobileLangMenu">
+            <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+              <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+            </button>
+            <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+              <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+        <span class="ham-line ham-top"></span>
+        <span class="ham-line ham-mid"></span>
+        <span class="ham-line ham-bot"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+      </div>
+    </div>
+  </div>
+  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        <a href="company.html" aria-current="page" data-i18n="nav.company">Company</a>
+      </div>
+    </div>
+  </div>
+  <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <a href="login.html" class="btn-hero-secondary" style="justify-content:center" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-hero-primary" style="justify-content:center" data-i18n="nav.cta">Contact sales</a>
+  </div>
+</div>
+
+<!-- WHO WE ARE -->
+<div class="who-section">
+  <div class="who-inner">
+    <h1 data-i18n="company.h1">Who we are</h1>
+    <p data-i18n="company.p">We're a Rotterdam-based team building software that helps restaurants launch and manage their own online webshop. With a strong focus on simplicity and reliability, we support restaurants in taking control of their digital sales.</p>
+  </div>
+  <div class="who-image-wrap">
+    <img src="assets/bedrijf-hero.png" alt="Opining team" />
+    <div class="who-img-overlay">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.0001 9.37635C12.3421 9.37635 9.37662 12.3419 9.37662 16C9.37662 19.6581 12.342 22.6236 16 22.6237C18.0149 22.6237 19.8197 21.7237 21.0344 20.3039L27.3741 27.254C27.0541 27.5775 26.7205 27.8872 26.3741 28.1825L20.3847 21.6163L24.8925 29.3044C24.4681 29.5887 24.0293 29.8531 23.5775 30.0965L19.4804 23.109L22.0677 30.8106C21.5181 31.036 20.9531 31.2317 20.3749 31.3957L18.1934 24.9016L18.9771 31.7247C18.3407 31.8444 17.6912 31.9265 17.0307 31.9685L16.3432 25.9833L15.8014 32C15.0803 31.9912 14.3708 31.9347 13.6757 31.8336L14.1457 26.6147L12.566 31.6318C11.8085 31.4661 11.0711 31.2467 10.3579 30.9779L11.6886 26.7513L9.4808 30.6171C8.72332 30.2787 7.99693 29.8832 7.30716 29.436L9.05038 26.3837L6.71083 29.0299C5.99153 28.5161 5.31653 27.9443 4.69273 27.3212L6.58279 25.1834L4.26352 26.8755C3.62571 26.1874 3.04761 25.4432 2.53756 24.651L3.93866 23.6288L2.35208 24.3559C0.860216 21.924 7.45699e-06 19.0628 0 16.0006C7.45699e-06 7.16378 7.16346 0 16.0001 0V9.37635ZM29.4016 24.7447C29.1835 25.0783 28.9533 25.4033 28.7116 25.719L21.0748 20.2563C21.3305 19.9518 21.5592 19.624 21.7574 19.2766L29.4016 24.7447ZM30.8756 21.9043C30.7492 22.2223 30.6131 22.5353 30.4674 22.8428L21.8759 19.0595C22.0328 18.7585 22.1674 18.4439 22.2774 18.1181L30.8756 21.9043ZM31.7646 18.7506C31.7159 19.0319 31.6597 19.3106 31.5965 19.5867L22.3883 17.7549C22.4628 17.483 22.5205 17.2042 22.56 16.9195L31.7646 18.7506ZM31.9956 15.6222C31.9985 15.748 32 15.8742 32 16.0006C32 16.0879 31.9993 16.1749 31.9979 16.2618H22.6183C22.6216 16.1749 22.6234 16.0877 22.6234 16C22.6234 15.8732 22.6197 15.7472 22.6126 15.6222H31.9956ZM31.6177 12.508C31.6577 12.6879 31.6947 12.869 31.7287 13.0511L22.5291 14.8811C22.4979 14.6977 22.4592 14.5168 22.4133 14.3389L31.6177 12.508ZM30.6371 9.52878C30.7118 9.69753 30.7838 9.86771 30.8527 10.0395L22.1864 13.6293C22.1199 13.4561 22.0465 13.2863 21.9663 13.1204L30.6371 9.52878ZM29.0919 6.80009C29.1983 6.9511 29.302 7.10412 29.4032 7.25886L21.605 12.4697C21.5062 12.3131 21.401 12.1609 21.2898 12.0135L29.0919 6.80009ZM27.046 4.42498C27.1797 4.55258 27.3111 4.68241 27.4404 4.81453L20.8093 11.4458C20.6822 11.3117 20.5495 11.1827 20.4117 11.0595L27.046 4.42498ZM24.6695 2.55018C24.8248 2.65051 24.9784 2.75346 25.1299 2.85895L19.9181 10.6592C19.7694 10.55 19.616 10.4467 19.4582 10.3499L24.6695 2.55018ZM21.8822 1.11597C22.0542 1.18403 22.2249 1.25496 22.394 1.32876L18.8034 9.99724C18.6366 9.91924 18.466 9.84795 18.292 9.78374L21.8822 1.11597ZM18.8677 0.256344C19.05 0.289335 19.2313 0.325368 19.4114 0.364489L17.5812 9.56629C17.4028 9.52259 17.2214 9.4862 17.0377 9.45726L18.8677 0.256344Z" fill="white"/></svg>
+      <h3 class="who-img-label">Wij geloven dat elk restaurant de technologie verdient om direct aan hun gasten te verkopen — zonder commissie, zonder tussenpartij.</h3>
+    </div>
+  </div>
+</div>
+
+<div class="hatch-divider">
+  <span class="built-by-label">Momenteel actief in Nederland</span>
+</div>
+
+<!-- STORY TIMELINE -->
+<div class="story-section">
+  <div class="story-inner">
+    <div class="story-text-half">
+      <div class="badge">Hoe het begon</div>
+      <h2>Drie jaar bouwen<br>aan één oplossing</h2>
+      <p>We zagen dat geen enkel restaurant een eigen bestelwebsite had die écht werkt — terwijl de marktplaatsen groeide door hun commissie.</p>
+      <div class="story-steps">
+        <div class="story-step active" onclick="toggleStoryStep(this)">
+          <div class="story-step-row">
+            <span class="story-year"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
+            <span class="story-step-title">Het idee — 2023</span>
+          </div>
+          <p class="story-step-desc">We zagen dat restaurants fors betaalden aan bezorgplatforms, terwijl geen van hen een eigen website had die goed converteert. Thuisbezorgd en grote ketens hadden die technologie wel — kleine ondernemers niet. Wij wilden dat veranderen, zonder dat restaurants hoefden te investeren.</p>
+        </div>
+        <div class="story-step" onclick="toggleStoryStep(this)">
+          <div class="story-step-row">
+            <span class="story-year"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span>
+            <span class="story-step-title">Drie jaar bouwen</span>
+          </div>
+          <p class="story-step-desc">Het bouwen van een platform dat echt converteert kostte drie jaar. We deden uitgebreid onderzoek naar conversieoptimalisatie en ontwierpen elk detail van de bestelflow om zo hoog mogelijk te converteren — vergelijkbaar met de best presterende platforms ter wereld.</p>
+        </div>
+        <div class="story-step" onclick="toggleStoryStep(this)">
+          <div class="story-step-row">
+            <span class="story-year"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+            <span class="story-step-title">Nu live</span>
+          </div>
+          <p class="story-step-desc">We zijn recent van start gegaan en werken al met een aantal restaurants. Elk restaurant dat zich aansluit krijgt een eigen bestelwebsite die direct bestellingen binnenhaalt — zonder commissie, zonder tussenpartij.</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-visual-half">
+      <img src="assets/payment-methods/our-team.png" alt="Ons team" />
+    </div>
+  </div>
+</div>
+
+<!-- CULTURAL PRINCIPLES -->
+<div class="principles-section">
+  <div class="principles-inner">
+    <div class="principles-heading">
+      <h2 data-i18n-html="company.principles_h2">Cultural principles<br><span>we practice every single day</span></h2>
+    </div>
+    <div class="principles-grid">
+
+      <div class="principles-card">
+        <div class="principles-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 data-i18n="company.p1_title">Customers first</h3>
+        <p data-i18n="company.p1_desc">Our purpose is simple: make customers' lives better. Care like family, listen, and always put their needs first.</p>
+      </div>
+
+      <div class="principles-card">
+        <div class="principles-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+        </div>
+        <h3 data-i18n="company.p2_title">Blow outs only!</h3>
+        <p data-i18n="company.p2_desc">We want to win 100-1. We don't want a dogfight, we aim for total domination by a very large margin.</p>
+      </div>
+
+      <div class="principles-card">
+        <div class="principles-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3 data-i18n="company.p3_title">Rate of improvement over absolute capability</h3>
+        <p data-i18n="company.p3_desc">No one's great at everything, but anyone can improve at anything. We'll give you the tools — you bring the consistency.</p>
+      </div>
+
+      <div class="principles-card">
+        <div class="principles-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3 data-i18n="company.p4_title">Never stop learning</h3>
+        <p data-i18n="company.p4_desc">Learning isn't optional — it's part of the job. Complacency is not welcome. Our team is always learning about new aspects of the business.</p>
+      </div>
+
+      <div class="principles-card">
+        <div class="principles-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 data-i18n="company.p5_title">Feedback is our heartbeat</h3>
+        <p data-i18n="company.p5_desc">When feedback stops, we stop growing. We expect it often, fast, and honest. If you can't handle that, this isn't your environment.</p>
+      </div>
+
+      <div class="principles-card">
+        <div class="principles-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 data-i18n="company.p6_title">Thrive off momentum</h3>
+        <p data-i18n="company.p6_desc">"I'll finish it tomorrow" is a phrase that should be seldom heard. What we do is done with the intensity and vigor of a winner with zero patience for mediocrity.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-content">
+      <h2 class="cta-title" data-i18n-html="cta.title">Ready to launch your<br>restaurant online?</h2>
+      <p class="cta-sub" data-i18n="cta.sub">Join restaurants that save on commission fees and take control of their own online orders.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="cta-btn-primary" data-i18n="cta.btn1">Plan a demo</a>
+        <a href="pricing.html" class="cta-btn-outline" data-i18n="cta.btn2">See pricing</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-hatch"></div>
+  <div class="footer-body">
+    <div class="footer-top">
+      <a href="index.html" class="footer-logo"><img src="assets/logo.svg" alt="Opining" height="28" /></a>
+      <div class="footer-contact-items">
+        <span class="footer-contact-badge">info@opiningstore.com</span>
+        <span class="footer-contact-badge">+31 10 307 2651</span>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#word-gevonden" class="footer-group-link"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#vindbaarheid" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a></li>
+          <li><a href="binnenkort.html#reviewreacties" data-i18n="footer.l_reviewreacties">Reviewreacties</a></li>
+          <li><a href="binnenkort.html#social-media" data-i18n="footer.l_social_media">Socialmediaberichten</a></li>
+          <li><a href="binnenkort.html#bedrijfsvermeldingen" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a></li>
+          <li><a href="binnenkort.html#advertenties" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#verkoop-direct" class="footer-group-link"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#afhalen" data-i18n="footer.l_afhalen">Click &amp; Collect</a></li>
+          <li><a href="binnenkort.html#bezorging" data-i18n="footer.l_bezorging">Bezorging</a></li>
+          <li><a href="binnenkort.html#marktplaatsen" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a></li>
+          <li><a href="binnenkort.html#upsells" data-i18n="footer.l_upsells">Upsells</a></li>
+          <li><a href="binnenkort.html#catering" data-i18n="footer.l_catering">Catering</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#bestelzuil" data-i18n="footer.l_bestelzuil">Bestelzuil</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#qr-bestellen" data-i18n="footer.l_qr_bestellen">QR-bestellen</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#whatsapp" data-i18n="footer.l_whatsapp">Bestellen via WhatsApp</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#klanten-terug" class="footer-group-link"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#klantinzichten" data-i18n="footer.l_klantinzichten">Klantinzichten</a></li>
+          <li><a href="index.html#fpop-3" data-i18n="footer.l_loyaliteit">Loyaliteitsprogramma</a></li>
+          <li><a href="binnenkort.html#campagnes" data-i18n="footer.l_campagnes">Marketingcampagnes</a></li>
+          <li><a href="binnenkort.html#pushberichten" data-i18n="footer.l_pushberichten">Pushberichten</a></li>
+          <li><a href="binnenkort.html#drukwerk" data-i18n="footer.l_drukwerk">Drukwerk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-grid footer-grid--sub">
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.compare">Vergelijk</h4>
+        <ul>
+          <li><a href="binnenkort.html#vergelijk-sitedish">Opining vs Sitedish</a></li>
+          <li><a href="binnenkort.html#vergelijk-foodticket">Opining vs Foodticket</a></li>
+          <li><a href="binnenkort.html#vergelijk-sides">Opining vs SIDES</a></li>
+          <li><a href="binnenkort.html#vergelijk-deliverix">Opining vs Deliverix</a></li>
+          <li><a href="binnenkort.html#vergelijk-orderbilly">Opining vs OrderBilly</a></li>
+          <li><a href="binnenkort.html#vergelijk-smartendr">Opining vs Smartendr</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.l_kennisbank">Kennisbank</h4>
+        <ul>
+          <li><a href="binnenkort.html#blog" data-i18n="footer.l_blog">Blog</a></li>
+          <li><a href="index.html#cases" data-i18n="footer.l_klantverhalen">Klantverhalen</a></li>
+          <li><a href="binnenkort.html#productupdates" data-i18n="footer.l_productupdates">Productupdates</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.l_over">Over Opining</h4>
+        <ul>
+          <li><a href="pricing.html" data-i18n="footer.l_prijzen">Prijzen</a></li>
+          <li><a href="company.html" data-i18n="footer.l_verhaal">Ons verhaal</a></li>
+          <li><a href="binnenkort.html#vacatures" data-i18n="footer.l_vacatures">Vacatures</a></li>
+          <li><a href="binnenkort.html#tip" data-i18n="footer.l_tip">Tip Opining</a></li>
+          <li><a href="contact.html" data-i18n="footer.l_contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Opining. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="privacy.html" data-i18n="footer.privacy">Privacybeleid</a>
+        <a href="voorwaarden.html" data-i18n="footer.terms">Algemene voorwaarden</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/opining/" class="footer-social-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/129104160/" class="footer-social-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP STICKY ── -->
+<a href="https://wa.me/31103072651" class="wa-sticky" target="_blank" rel="noopener" aria-label="WhatsApp ons">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script src="js/i18n.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  function toggleStoryStep(clickedEl) {
+    if (clickedEl.classList.contains('active')) return;
+    var steps = Array.from(document.querySelectorAll('.story-step'));
+    var closingDesc = null, openingDesc = null, openingH = 0;
+    steps.forEach(function(s) {
+      var desc = s.querySelector('.story-step-desc');
+      if (s === clickedEl) {
+        openingH = desc.scrollHeight;
+        desc.style.maxHeight = '0px';
+        desc.style.opacity = '0';
+        desc.style.marginTop = '0px';
+        s.classList.add('active');
+        openingDesc = desc;
+      } else if (s.classList.contains('active')) {
+        desc.style.transition = 'none';
+        desc.style.maxHeight = desc.scrollHeight + 'px';
+        desc.offsetHeight;
+        desc.style.transition = '';
+        s.classList.remove('active');
+        closingDesc = desc;
+      }
+    });
+    requestAnimationFrame(function() {
+      if (closingDesc) { closingDesc.style.maxHeight = '0px'; closingDesc.style.opacity = '0'; closingDesc.style.marginTop = '0px'; }
+      if (openingDesc) { openingDesc.style.maxHeight = openingH + 'px'; openingDesc.style.opacity = '1'; openingDesc.style.marginTop = '8px'; }
+    });
+  }
+</script>
+</body>
+</html>
+

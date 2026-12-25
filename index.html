@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Opining – Launch Your Online Restaurant Today</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
+  <script src="js/i18n.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <style>
+
+    /* ── HERO ── */
+    .hero {
+      text-align: left;
+      padding: 72px 24px 24px;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .hero-img-wrap { margin-top: 56px; padding: 0; }
+    .hero-img-box { position: relative; max-width: 1152px; margin: 0 auto; border-radius: 6px; overflow: hidden; }
+    .hero-img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 80%; }
+    .hero-img-overlay {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      max-width: calc(31% - 40px); /* stays left of the hand in the photo */
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hero-img-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      text-align: left;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+      margin: 0;
+    }
+    .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; font-weight: 500; color: #000; }
+    .hero-eyebrow-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: #fff; color: #000; }
+    .hero h1 {
+      color: #000;
+      font-size: 48px; font-weight: 500; line-height: 1.05;
+      margin-bottom: 20px; letter-spacing: -0.06em;
+    }
+    .hero p {
+      color: #000; font-size: 20px; line-height: 1.45;
+      margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-ctas { display: flex; align-items: center; justify-content: flex-start; gap: 16px; }
+    .btn-hero-primary {
+      background: #1b1b1b; color: #fff; font-size: 14px; font-weight: 500; line-height: 20px;
+      padding: 14px 24px; border-radius: 999px;
+      display: inline-flex; align-items: center;
+      transition: background .15s;
+    }
+    .btn-hero-primary:hover { background: var(--blue); }
+    .btn-hero-secondary {
+      display: inline-flex; align-items: center;
+      border: 1.5px solid var(--border); border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 14px; font-weight: 500; line-height: 20px; color: var(--text);
+      background: #fff; transition: border-color .15s;
+    }
+    .btn-hero-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 32px; font-weight: 500; letter-spacing: -0.06em; margin-bottom: 48px; }
+    .section-title.center { text-align: center; }
+
+    /* ── FEATURES GRID ── */
+    .features-top { padding-bottom: 80px; background: #fff; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin: 0;
+    }
+    .feature-card {
+      display: flex; flex-direction: column; gap: 16px;
+      padding: 32px;
+      border-radius: 0;
+    }
+    .feature-icon-box {
+      width: 32px; height: 32px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+    }
+    .feature-icon { display: contents; }
+    .feature-icon svg { height: 20px; width: auto; display: block; }
+    .feature-card-body { display: flex; flex-direction: column; gap: 8px; }
+    .feature-card h4 { font-size: 15px; font-weight: 600; font-family: 'Poppins', sans-serif; letter-spacing: -0.03em; margin: 0; }
+    .feature-card p { font-size: 15px; color: var(--muted); line-height: 1.6; font-family: 'Poppins', sans-serif; margin: 0; }
+    .feature-card-link { font-size: 14px; font-weight: 500; color: var(--blue); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .feature-card-link svg { display: block; flex-shrink: 0; }
+    .feature-card-link:hover { text-decoration: underline; }
+
+    /* ── SPLIT SECTIONS ── */
+    .split { display: flex; align-items: center; gap: 64px; }
+    .split.reverse { flex-direction: row-reverse; }
+    .split-text { flex: 1; }
+    .split-text h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.25; margin-bottom: 16px; }
+    .split-text p { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 420px; }
+    .check-list { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); }
+    .check-list li::before { content: "✓"; color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .btn-start {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue); color: #fff; font-size: 13px; font-weight: 500;
+      padding: 10px 20px; border-radius: 999px;
+    }
+    .split-visual { flex: 1; }
+    .mock-laptop {
+      background: #e8eef4; border-radius: 16px; padding: 24px; position: relative;
+    }
+    .laptop-screen {
+      background: #fff; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+    .laptop-topbar { background: #f3f4f6; padding: 8px 12px; display: flex; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.r { background: #f87171; }
+    .dot.y { background: #fbbf24; }
+    .dot.g { background: #34d399; }
+    .laptop-content { padding: 16px; }
+    .lc-nav { display: flex; gap: 8px; margin-bottom: 12px; }
+    .lc-nav span { font-size: 8px; color: var(--muted); cursor: pointer; }
+    .lc-nav span.active { color: var(--blue); border-bottom: 1px solid var(--blue); }
+    .lc-table-header { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4px; padding: 4px 0; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+    .lc-th { font-size: 7px; font-weight: 600; color: var(--muted); }
+    .lc-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4px; padding: 5px 0; border-bottom: 1px solid #f3f4f6; }
+    .lc-td { font-size: 7px; color: var(--text); }
+    .status-badge { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 6px; font-weight: 600; }
+    .status-badge.green { background: #d1fae5; color: #065f46; }
+    .status-badge.yellow { background: #fef3c7; color: #92400e; }
+    .status-badge.red { background: #fee2e2; color: #991b1b; }
+    .lc-chart { margin-top: 10px; height: 40px; display: flex; align-items: flex-end; gap: 3px; }
+    .bar { width: 100%; background: var(--blue); border-radius: 2px 2px 0 0; opacity: .8; }
+
+    .mock-desktop {
+      background: #f3f4f6; border-radius: 16px; padding: 16px; position: relative;
+    }
+    .desktop-screen { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+    .desktop-sidebar { float: left; width: 60px; background: #1a1a2e; height: 160px; padding: 10px 8px; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-dot { width: 28px; height: 6px; background: rgba(255,255,255,.15); border-radius: 3px; }
+    .sidebar-dot.active { background: var(--blue); }
+    .desktop-main { margin-left: 60px; padding: 10px; }
+    .desktop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .desktop-title { font-size: 9px; font-weight: 700; }
+    .desktop-btn { background: var(--blue); color: #fff; border-radius: 4px; padding: 2px 6px; font-size: 7px; }
+    .desktop-table-header { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 4px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+    .desktop-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 4px; padding: 4px 0; border-bottom: 1px solid #f9fafb; }
+    .dth { font-size: 6px; font-weight: 600; color: var(--muted); }
+    .dtd { font-size: 6px; color: var(--text); }
+    .mock-zoom {
+      position: absolute; bottom: 10px; right: 10px;
+      width: 24px; height: 24px; background: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1); font-size: 11px; color: var(--muted);
+    }
+
+    /* ── KEY FEATURES ── */
+    .key-features { }
+    .kf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .kf-card { display: flex; flex-direction: column; gap: 6px; }
+    .kf-icon { width: 36px; height: 36px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; color: var(--blue); font-size: 18px; }
+    .kf-title { font-size: 14px; font-weight: 700; }
+    .kf-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── FAQ ── */
+    .faq-section { }
+    .faq-layout { display: flex; gap: 64px; align-items: flex-start; }
+    .faq-left { flex: 0 0 280px; }
+    .faq-left h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.06em; margin-bottom: 12px; }
+    .faq-left p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .btn-contact {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 9px 18px; font-size: 13px; font-weight: 500;
+    }
+    .faq-right { flex: 1; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-question {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 0; font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .faq-question .icon { font-size: 18px; color: var(--muted); }
+    .faq-answer { padding: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .faq-answer a { color: var(--blue); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter { text-align: center; padding: 80px 24px; }
+    .newsletter-inner { max-width: 1200px; margin: 0 auto; }
+    .newsletter h2 { font-size: 26px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .newsletter h2 .nl-icon { width: 32px; height: 32px; background: var(--blue); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+    .newsletter h2 .nl-icon svg { width: 16px; height: 16px; fill: #fff; }
+    .newsletter p { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .nl-form { display: flex; gap: 8px; max-width: 400px; margin: 0 auto; }
+    .nl-form input {
+      flex: 1; border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; outline: none;
+    }
+    .nl-form input:focus { border-color: var(--blue); }
+    .nl-form button {
+      background: var(--blue); color: #fff; border: none; border-radius: 999px;
+      padding: 10px 20px; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .hiw-section { padding: 0; background: #fff; border-bottom: 1px solid #e5e7eb; }
+    .hiw-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; }
+    .hiw-text-half { flex: 1; padding: 80px 24px 80px; display: flex; flex-direction: column; }
+    .hiw-steps { margin-top: auto; margin-left: -24px; margin-right: -24px; }
+    .hiw-text-half h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.25; margin-bottom: 16px; }
+    .hiw-text-half > p { color: var(--muted); font-size: 14px; margin-bottom: 24px; max-width: 420px; }
+    .hiw-visual-half {
+      flex: 0 0 600px; height: 667px;
+      position: relative; overflow: hidden;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .hiw-v-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hiw-v-panel {
+      position: absolute; inset: 24px;
+      border-radius: 6px; overflow: hidden;
+      background: #f3f4f6;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+    .hiw-v-panel.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .hiw-v-panel.leaving { opacity: 0; transform: translateY(-20px); }
+    #hiwCanvas {
+      position: absolute;
+      inset: 24px;
+      border-radius: 6px;
+      width: calc(100% - 48px);
+      height: calc(100% - 48px);
+      display: block;
+    }
+    @keyframes ping { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:.4} }
+    .hiw-ping { animation: ping 1.4s ease-in-out infinite; }
+
+    .hiw-steps { display: flex; flex-direction: column; }
+    .hiw-step { padding: 24px; cursor: pointer; user-select: none; }
+    .hiw-step:last-child { border-bottom: none; }
+    .hiw-step-row { display: flex; align-items: center; gap: 14px; }
+    .hiw-num-wrap { width: 44px; flex-shrink: 0; text-align: left; display: flex; align-items: center; }
+    .hiw-num {
+      font-size: 22px; font-weight: 500; line-height: 1;
+      color: #e5e7eb;
+      transition: color .2s;
+      letter-spacing: -0.04em;
+    }
+    .hiw-step.active .hiw-num { color: var(--text); }
+    .hiw-step-title { font-size: 18px; font-weight: 500; flex: 1; color: var(--muted); transition: color .2s; letter-spacing: -0.03em; }
+    .hiw-step.active .hiw-step-title { color: var(--text); }
+    .hiw-step-desc {
+      font-size: 14px; color: var(--muted); line-height: 1.5; margin: 0;
+      max-height: 0; overflow: hidden; opacity: 0; margin-top: 0;
+      transition: max-height 0.35s ease, opacity 0.28s ease, margin-top 0.35s ease;
+    }
+    .hiw-step.active .hiw-step-desc { max-height: 100px; opacity: 1; margin-top: 8px; }
+    .hiw-step-panel { display: none; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid #e5e7eb;
+      background: #fff;
+    }
+    .testimonial-quotes-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .testimonial-item {
+      display: flex;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      padding: 72px 0;
+    }
+    .testimonial-logo {
+      font-size: 20px; font-weight: 600; color: var(--text);
+      margin-bottom: 32px; letter-spacing: -0.01em;
+    }
+    .testimonial-logo--biryani { font-family: 'the-seasons', serif; font-size: 24px; }
+    .testimonial-text {
+      font-size: 24px; font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.55;
+      color: #374151; margin-bottom: 32px; max-width: 760px;
+    }
+    .testimonial-author { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .testimonial-author strong { color: var(--text); font-weight: 600; }
+    .testimonial-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 14px; font-weight: 500; color: var(--blue); text-decoration: none;
+    }
+    .testimonial-link:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+      .testimonial-text { font-size: 18px; }
+    }
+
+    /* ── FEATURE POPUP MINI-CARDS ── */
+    .fpop-features {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0; padding: 0 72px 72px;
+    }
+    .fpop-features .feature-card,
+    .fpop-features .feature-card:nth-child(n+2) { padding: 32px; border: none; }
+    .fpop-features .feature-icon svg { stroke: currentColor; }
+    @media (max-width: 768px) {
+      .fpop-features { grid-template-columns: 1fr; padding: 0 24px 40px; }
+    }
+
+    /* ── FEATURE POPUPS ── */
+    .fpop-overlay {
+      position: fixed; inset: 0;
+      background: rgba(30,30,40,0.45);
+      z-index: 100000;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 40px 24px 60px;
+      overflow-y: auto;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    .fpop-overlay.open { opacity: 1; pointer-events: auto; }
+    .fpop-card {
+      background: #fff; border-radius: 14px;
+      max-width: 960px; width: 100%;
+      position: relative;
+      transform: translateY(16px);
+      transition: transform .3s ease;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.18);
+    }
+    .fpop-overlay.open .fpop-card { transform: translateY(0); }
+    .fpop-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 32px; height: 32px;
+      background: #f3f4f6; border: none; border-radius: 6px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; line-height: 1; color: #6b7280;
+      z-index: 10; transition: background .15s;
+    }
+    .fpop-close:hover { background: #e5e7eb; }
+    .fpop-header {
+      display: flex; gap: 48px;
+      padding: 72px 72px 56px;
+    }
+    .fpop-header-left { flex: 1; }
+    .fpop-header-left h2 {
+      font-size: 28px; font-weight: 500;
+      letter-spacing: -0.05em; line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .fpop-header-left p {
+      font-size: 14px; color: var(--muted); line-height: 1.65;
+      margin-bottom: 24px; max-width: 380px;
+    }
+    .fpop-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .fpop-btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1b1b1b; color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 10px 20px; border-radius: 999px;
+      transition: background .15s; text-decoration: none;
+    }
+    .fpop-btn-primary:hover { background: var(--blue); }
+    .fpop-btn-secondary {
+      background: #fff; color: var(--text);
+      font-size: 13px; font-weight: 500;
+      padding: 10px 20px; border-radius: 999px;
+      border: 1.5px solid var(--border);
+      transition: border-color .15s, color .15s;
+    }
+    .fpop-btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .fpop-header-right { flex: 0 0 260px; padding-top: 4px; }
+    .fpop-checklist { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .fpop-checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text); line-height: 1.45; }
+    .fpop-check {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #eff6ff; flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fpop-visual {
+      padding: 0 72px 72px;
+    }
+    .fpop-visual--duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .fpop-visual--duo { grid-template-columns: 1fr; }
+    }
+    .fpop-img-wrap {
+      position: relative;
+      display: block;
+    }
+    .fpop-zoom-btn {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+      z-index: 2;
+    }
+    .fpop-zoom-btn:hover { background: #fff; }
+    /* Lightbox */
+    .img-lightbox {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .img-lightbox img {
+      max-width: 100%; max-height: 90vh;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+    .img-lightbox-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border: none; border-radius: 50%;
+      color: #fff; font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fpop-visual img {
+      width: 100%; border-radius: 8px; display: block;
+      height: auto;
+      border: 1px solid #e5e7eb;
+    }
+    .fpop-testimonial {
+      border-top: 1px solid #e5e7eb;
+      padding: 72px;
+      text-align: center;
+    }
+    .fpop-testimonial-logo { margin-bottom: 24px; }
+    .fpop-testimonial-logo img { height: 28px; width: auto; display: block; margin: 0 auto; }
+    .fpop-testimonial-quote {
+      font-size: 18px; font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.6;
+      color: #374151; margin-bottom: 20px;
+      max-width: 640px; margin-left: auto; margin-right: auto;
+    }
+    .fpop-testimonial-author { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .fpop-testimonial-author strong { color: var(--text); font-weight: 600; }
+    .fpop-testimonial-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 13px; font-weight: 500; color: var(--blue); text-decoration: none;
+    }
+    .fpop-testimonial-link:hover { text-decoration: underline; }
+    .fpop-cta {
+      border-top: 1px solid #e5e7eb;
+      padding: 72px;
+      text-align: center;
+    }
+    .fpop-cta h3 {
+      font-size: 22px; font-weight: 500;
+      letter-spacing: -0.04em; margin-bottom: 20px;
+    }
+    .fpop-cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    @media (max-width: 768px) {
+      .fpop-overlay { padding: 20px 16px 40px; }
+      .fpop-header { flex-direction: column; gap: 28px; padding: 72px 24px 28px; }
+      .fpop-header-right { flex: none; }
+      .fpop-visual { padding: 0 24px 32px; }
+      .fpop-testimonial { padding: 32px 24px; }
+      .fpop-cta { padding: 64px 24px 80px; }
+      .fpop-cta h3 { margin-bottom: 40px; }
+      .fpop-cta-btns { flex-direction: column; }
+      .fpop-cta-btns a { width: 100%; text-align: center; }
+    }
+    /* ── CTA ── */
+    .cta-section {
+      background: #fff;
+    }
+    .cta-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 96px;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-title {
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .cta-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .cta-btn-primary {
+      background: #1b1b1b; color: #fff;
+      font-size: 14px; font-weight: 500;
+      padding: 11px 22px; border-radius: 999px;
+      transition: background .15s;
+    }
+    .cta-btn-primary:hover { background: var(--blue); }
+    .cta-btn-outline {
+      background: #fff; color: var(--text);
+      font-size: 14px; font-weight: 500;
+      padding: 11px 22px; border-radius: 999px;
+      border: 1.5px solid var(--border);
+      transition: border-color .15s, color .15s;
+    }
+    .cta-btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .cta-icon {
+      position: absolute;
+      width: 48px; height: 48px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    @media (max-width: 768px) {
+      .cta-inner { padding: 64px 24px; }
+      .cta-title { font-size: 28px; }
+      .cta-icon { display: none; }
+      .cta-btns { flex-direction: column; }
+      .cta-btn-primary, .cta-btn-outline { width: 100%; text-align: center; }
+    }
+
+    /* ── ALT SECTION BG ── */
+    .bg-alt { }
+
+    /* ── RESPONSIVE ── */
+    /* ── HIW PHONE ── */
+    .hiw-phone-wrap { position: relative; display: inline-block; filter: drop-shadow(0 24px 48px rgba(0,0,0,.28)); }
+    .hiw-phone-btn { position: absolute; background: #2a2a2a; border-radius: 2px; }
+    .hiw-phone-btn-power { right: -3px; top: 100px; width: 3px; height: 50px; border-radius: 0 2px 2px 0; }
+    .hiw-phone-btn-mute  { left: -3px; top: 72px;  width: 3px; height: 20px; border-radius: 2px 0 0 2px; }
+    .hiw-phone-btn-volu  { left: -3px; top: 102px; width: 3px; height: 38px; border-radius: 2px 0 0 2px; }
+    .hiw-phone-btn-vold  { left: -3px; top: 150px; width: 3px; height: 38px; border-radius: 2px 0 0 2px; }
+    .hiw-phone {
+      width: 190px;
+      background: #1c1c1e;
+      border-radius: 28px;
+      padding: 7px;
+      box-shadow: 0 0 0 1px #3a3a3a, inset 0 0 0 0.5px #555;
+    }
+    .hiw-phone-screen {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .hiw-phone-island {
+      position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+      width: 56px; height: 16px; background: #000; border-radius: 10px; z-index: 10;
+    }
+    .hiw-phone-status {
+      flex-shrink: 0; height: 30px; background: #fff;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 0 16px 5px; font-size: 8px; font-weight: 700; color: #000;
+    }
+    .hiw-phone-content { flex: 1; position: relative; overflow: hidden; }
+    .hiw-phone-home {
+      flex-shrink: 0; height: 20px; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hiw-phone-bar { width: 60px; height: 4px; background: rgba(0,0,0,.18); border-radius: 2px; }
+    .hiw-phone-img { height: 460px; width: auto; display: block; filter: drop-shadow(0 12px 28px rgba(0,0,0,.14)); }
+
+    @media (max-width: 768px) {
+      .hero { padding: 48px 24px 64px; background-image: none; }
+      .hero-img-wrap { padding: 0; }
+      .hero-img { aspect-ratio: 2 / 3; }
+      .hero-img-overlay { bottom: 24px; left: 24px; right: 24px; max-width: none; }
+      .hero-img-label { font-size: 18px; }
+      /* soft shade so the caption stays readable over the hand */
+      .hero-img-box picture::after { content: ""; position: absolute; inset: 75% 0 0; background: linear-gradient(transparent, rgba(0,0,0,0.55)); }
+      .hero h1 { font-size: 40px; }
+    }
+    @media (max-width: 768px) {
+      .hero p { font-size: 14px; }
+      .hero-ctas { flex-direction: column; gap: 12px; align-items: flex-start; justify-content: flex-start; }
+      .hero-inner { padding: 0; }
+
+      .section-title { margin-bottom: 24px; }
+      .features-top { padding-left: 0; padding-right: 0; padding-bottom: 80px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-card { padding: 32px 0; }
+      .feature-card:nth-child(n+2) { border-left: none; }
+
+      .split, .split.reverse { flex-direction: column; gap: 40px; }
+      .hiw-inner { flex-direction: column; }
+      .hiw-visual-half { display: block !important; flex: none; width: 100%; height: auto; border-radius: 0; padding-bottom: 80px; }
+      .hiw-visual-half > div { height: 100% !important; padding: 0 !important; overflow: hidden !important; }
+      .hiw-visual-half img { width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 0 !important; }
+      .hiw-step { cursor: pointer; padding-bottom: 0; }
+      .hiw-num { color: var(--muted); }
+      .hiw-step.active .hiw-num { color: var(--text); }
+      .hiw-step-title { color: var(--muted); }
+      .hiw-step.active .hiw-step-title { color: var(--text); }
+      .hiw-step-panel { display: none !important; }
+      .hiw-phone-img { height: 280px; }
+      .hiw-step-panel svg { width: 32px; height: auto; }
+      .hiw-step-panel img { width: 100%; height: 300px; object-fit: cover; display: block; }
+      .split-text h2 { font-size: 24px; }
+      .split-visual { width: 100%; }
+
+      .kf-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+
+      .faq-layout { flex-direction: column; gap: 32px; }
+      .faq-left { flex: none; }
+
+      .newsletter { padding: 56px 24px; }
+      .nl-form { flex-direction: column; }
+      .nl-form input, .nl-form button { width: 100%; }
+
+      section { padding: 56px 24px; }
+    }
+
+    @media (min-width: 1200px) {
+      .hero-img-wrap { padding: 0 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; gap: 28px; }
+      .kf-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+    }
+
+    /* ── FEAT GRID ── */
+    .feat-grid-section { padding-bottom: 24px; }
+    .feat-grid-heading {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      padding: 80px 24px 48px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .feat-card {
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .feat-card:nth-child(1) { grid-column: span 3; background: #fff; border: 1px solid #e5e7eb; }
+    .feat-card:nth-child(2) { grid-column: span 3; background: #fff; border: 1px solid #e5e7eb; }
+    .feat-card:nth-child(3) { grid-column: span 4; background: #fff; border: 1px solid #e5e7eb; }
+    .feat-card:nth-child(4) { grid-column: span 2; background: #fff; border: 1px solid #e5e7eb; }
+    .feat-card-body { padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feat-card-body h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #111827; max-width: 400px; }
+    .feat-card-body p { font-size: 14px; color: #4b5563; line-height: 1.6; max-width: 400px; }
+    .feat-card-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-top: 6px;
+      background: #1b1b1b; color: #fff;
+      font-size: 13px; font-weight: 500;
+      height: 36px; line-height: 1; padding: 0 18px;
+      border-radius: 999px; border: none; cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+      text-decoration: none;
+      width: fit-content;
+    }
+    .feat-card-btn:hover { background: var(--blue); }
+    .feat-card-visual {
+      flex: 1;
+      min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .feat-grid { grid-template-columns: 1fr; }
+      .feat-card:nth-child(1),
+      .feat-card:nth-child(2),
+      .feat-card:nth-child(3),
+      .feat-card:nth-child(4) { grid-column: span 1; }
+      .feat-grid-heading { font-size: 26px; padding: 56px 24px 40px; }
+    }
+
+    /* ── HIW TERMINAL ILLUSTRATION ── */
+    .hiw-term-wrap {
+      position: absolute; inset: 0;
+      background: #f3f4f6;
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px;
+    }
+    .hiw-term-window {
+      width: 100%; max-width: 420px;
+      background: #1e1e2e;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.14);
+      overflow: hidden;
+      position: relative; z-index: 2;
+    }
+    .hiw-term-bar {
+      background: #252535;
+      padding: 11px 14px;
+      display: flex; align-items: center; gap: 7px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hiw-term-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .hiw-term-title {
+      flex: 1; text-align: center; margin-right: 33px;
+      font-size: 11px; color: #4b5170; font-family: 'Poppins', sans-serif;
+    }
+    .hiw-term-body { padding: 18px 20px 22px; font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.8; }
+    .hiw-tc-cmd  { color: #9aa5b4; }
+    .hiw-tc-url  { color: #7090b0; }
+    .hiw-tc-flag { color: #9aa5b4; }
+    .hiw-tc-str  { color: #7090b0; }
+    .hiw-tc-var  { color: #7090b0; }
+    .hiw-tc-key  { color: #7090b0; }
+    .hiw-tc-val  { color: #7090b0; }
+    .hiw-tc-num  { color: #7090b0; }
+    .hiw-tc-dim  { color: #3d4460; }
+    .hiw-tc-base { color: #9aa5b4; }
+    .hiw-term-indent { padding-left: 18px; }
+    .hiw-term-divider { border: none; border-top: 1px solid rgba(255,255,255,0.05); margin: 10px 0; }
+    .hiw-term-success { color: #c3e88d; font-weight: 600; }
+    .hiw-term-sub { font-size: 11px; color: #4b5170; margin-top: 1px; }
+    /* floating chips */
+    .hiw-chip {
+      position: absolute; z-index: 3;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      padding: 7px 13px;
+      display: flex; align-items: center; gap: 7px;
+      font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500; color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .hiw-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .hiw-chip-card {
+      position: absolute; z-index: 3;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .hiw-chip-card-label { font-size: 10px; color: #4b5563; margin-bottom: 2px; }
+    .hiw-chip-card-val   { font-size: 13px; font-weight: 600; color: #22c55e; }
+    .hiw-chip-icon {
+      position: absolute; z-index: 3;
+      width: 40px; height: 40px;
+      background: #0172af;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 6px rgba(1,114,175,0.18);
+    }
+
+  </style>
+</head>
+<body>
+<div class="container-border"></div>
+
+
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+  <a href="#" class="nav-logo">
+    <img src="assets/logo.svg" alt="Opining" height="28" />
+  </a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel">
+          <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+          <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+          <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+          <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+        </div>
+      </div>
+    </div>
+    <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel">
+          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+          <a href="company.html" data-i18n="nav.company">Company</a>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-lang-sel">
+      <button class="nav-lang-btn" aria-label="Language">
+        <img id="langFlagImg" src="" alt="" class="lang-flag-img" />
+      </button>
+      <div class="nav-lang-menu" id="langMenu">
+        <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+          <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+        </button>
+        <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+          <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+        </button>
+      </div>
+    </div>
+    <a href="login.html" class="btn-outline" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-primary" data-i18n="nav.cta">Contact sales</a>
+  </div>
+  <div class="nav-mobile-right">
+    <div class="nav-mobile-lang-btn">
+      <div class="nav-lang-sel">
+        <button class="nav-lang-btn" onclick="toggleMobileLangMenu(event)" aria-label="Language">
+          <img id="mobileLangFlagImg" src="" alt="" class="lang-flag-img" />
+        </button>
+        <div class="nav-lang-menu nav-lang-menu--mobile" id="mobileLangMenu">
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+            <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+          </button>
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+            <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+      <span class="ham-line ham-top"></span>
+      <span class="ham-line ham-mid"></span>
+      <span class="ham-line ham-bot"></span>
+    </button>
+  </div>
+</div>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+      </div>
+    </div>
+  </div>
+  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        <a href="company.html" data-i18n="nav.company">Company</a>
+      </div>
+    </div>
+  </div>
+  <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <a href="login.html" class="btn-hero-secondary" style="justify-content:center" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-hero-primary" style="justify-content:center" data-i18n="nav.cta">Contact sales</a>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-icon"><svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16.0001 9.37635C12.3421 9.37635 9.37662 12.3419 9.37662 16C9.37662 19.6581 12.342 22.6236 16 22.6237C18.0149 22.6237 19.8197 21.7237 21.0344 20.3039L27.3741 27.254C27.0541 27.5775 26.7205 27.8872 26.3741 28.1825L20.3847 21.6163L24.8925 29.3044C24.4681 29.5887 24.0293 29.8531 23.5775 30.0965L19.4804 23.109L22.0677 30.8106C21.5181 31.036 20.9531 31.2317 20.3749 31.3957L18.1934 24.9016L18.9771 31.7247C18.3407 31.8444 17.6912 31.9265 17.0307 31.9685L16.3432 25.9833L15.8014 32C15.0803 31.9912 14.3708 31.9347 13.6757 31.8336L14.1457 26.6147L12.566 31.6318C11.8085 31.4661 11.0711 31.2467 10.3579 30.9779L11.6886 26.7513L9.4808 30.6171C8.72332 30.2787 7.99693 29.8832 7.30716 29.436L9.05038 26.3837L6.71083 29.0299C5.99153 28.5161 5.31653 27.9443 4.69273 27.3212L6.58279 25.1834L4.26352 26.8755C3.62571 26.1874 3.04761 25.4432 2.53756 24.651L3.93866 23.6288L2.35208 24.3559C0.860216 21.924 7.45699e-06 19.0628 0 16.0006C7.45699e-06 7.16378 7.16346 0 16.0001 0V9.37635ZM29.4016 24.7447C29.1835 25.0783 28.9533 25.4033 28.7116 25.719L21.0748 20.2563C21.3305 19.9518 21.5592 19.624 21.7574 19.2766L29.4016 24.7447ZM30.8756 21.9043C30.7492 22.2223 30.6131 22.5353 30.4674 22.8428L21.8759 19.0595C22.0328 18.7585 22.1674 18.4439 22.2774 18.1181L30.8756 21.9043ZM31.7646 18.7506C31.7159 19.0319 31.6597 19.3106 31.5965 19.5867L22.3883 17.7549C22.4628 17.483 22.5205 17.2042 22.56 16.9195L31.7646 18.7506ZM31.9956 15.6222C31.9985 15.748 32 15.8742 32 16.0006C32 16.0879 31.9993 16.1749 31.9979 16.2618H22.6183C22.6216 16.1749 22.6234 16.0877 22.6234 16C22.6234 15.8732 22.6197 15.7472 22.6126 15.6222H31.9956ZM31.6177 12.508C31.6577 12.6879 31.6947 12.869 31.7287 13.0511L22.5291 14.8811C22.4979 14.6977 22.4592 14.5168 22.4133 14.3389L31.6177 12.508ZM30.6371 9.52878C30.7118 9.69753 30.7838 9.86771 30.8527 10.0395L22.1864 13.6293C22.1199 13.4561 22.0465 13.2863 21.9663 13.1204L30.6371 9.52878ZM29.0919 6.80009C29.1983 6.9511 29.302 7.10412 29.4032 7.25886L21.605 12.4697C21.5062 12.3131 21.401 12.1609 21.2898 12.0135L29.0919 6.80009ZM27.046 4.42498C27.1797 4.55258 27.3111 4.68241 27.4404 4.81453L20.8093 11.4458C20.6822 11.3117 20.5495 11.1827 20.4117 11.0595L27.046 4.42498ZM24.6695 2.55018C24.8248 2.65051 24.9784 2.75346 25.1299 2.85895L19.9181 10.6592C19.7694 10.55 19.616 10.4467 19.4582 10.3499L24.6695 2.55018ZM21.8822 1.11597C22.0542 1.18403 22.2249 1.25496 22.394 1.32876L18.8034 9.99724C18.6366 9.91924 18.466 9.84795 18.292 9.78374L21.8822 1.11597ZM18.8677 0.256344C19.05 0.289335 19.2313 0.325368 19.4114 0.364489L17.5812 9.56629C17.4028 9.52259 17.2214 9.4862 17.0377 9.45726L18.8677 0.256344Z" fill="currentColor"/></svg></span>
+      <span data-i18n="hero.badge">Voor afhaal- en bezorgrestaurants</span>
+    </div>
+    <h1 data-i18n="hero.h1">Launch Your Online Restaurant Today</h1>
+    <p data-i18n="hero.p">Start saving by eliminating marketplace commission fees and create your own food order website in minutes.</p>
+    <div class="hero-ctas">
+      <a href="contact.html" class="btn-hero-primary" data-i18n="hero.cta1">Contact sales</a>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <div class="hero-img-box">
+      <picture>
+        <source media="(max-width: 768px)" srcset="assets/hero-mobile-sushi.jpg" />
+        <img src="assets/hero-sushi.jpg" alt="Restaurant food" class="hero-img" />
+      </picture>
+      <div class="hero-img-overlay">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.0001 9.37635C12.3421 9.37635 9.37662 12.3419 9.37662 16C9.37662 19.6581 12.342 22.6236 16 22.6237C18.0149 22.6237 19.8197 21.7237 21.0344 20.3039L27.3741 27.254C27.0541 27.5775 26.7205 27.8872 26.3741 28.1825L20.3847 21.6163L24.8925 29.3044C24.4681 29.5887 24.0293 29.8531 23.5775 30.0965L19.4804 23.109L22.0677 30.8106C21.5181 31.036 20.9531 31.2317 20.3749 31.3957L18.1934 24.9016L18.9771 31.7247C18.3407 31.8444 17.6912 31.9265 17.0307 31.9685L16.3432 25.9833L15.8014 32C15.0803 31.9912 14.3708 31.9347 13.6757 31.8336L14.1457 26.6147L12.566 31.6318C11.8085 31.4661 11.0711 31.2467 10.3579 30.9779L11.6886 26.7513L9.4808 30.6171C8.72332 30.2787 7.99693 29.8832 7.30716 29.436L9.05038 26.3837L6.71083 29.0299C5.99153 28.5161 5.31653 27.9443 4.69273 27.3212L6.58279 25.1834L4.26352 26.8755C3.62571 26.1874 3.04761 25.4432 2.53756 24.651L3.93866 23.6288L2.35208 24.3559C0.860216 21.924 7.45699e-06 19.0628 0 16.0006C7.45699e-06 7.16378 7.16346 0 16.0001 0V9.37635ZM29.4016 24.7447C29.1835 25.0783 28.9533 25.4033 28.7116 25.719L21.0748 20.2563C21.3305 19.9518 21.5592 19.624 21.7574 19.2766L29.4016 24.7447ZM30.8756 21.9043C30.7492 22.2223 30.6131 22.5353 30.4674 22.8428L21.8759 19.0595C22.0328 18.7585 22.1674 18.4439 22.2774 18.1181L30.8756 21.9043ZM31.7646 18.7506C31.7159 19.0319 31.6597 19.3106 31.5965 19.5867L22.3883 17.7549C22.4628 17.483 22.5205 17.2042 22.56 16.9195L31.7646 18.7506ZM31.9956 15.6222C31.9985 15.748 32 15.8742 32 16.0006C32 16.0879 31.9993 16.1749 31.9979 16.2618H22.6183C22.6216 16.1749 22.6234 16.0877 22.6234 16C22.6234 15.8732 22.6197 15.7472 22.6126 15.6222H31.9956ZM31.6177 12.508C31.6577 12.6879 31.6947 12.869 31.7287 13.0511L22.5291 14.8811C22.4979 14.6977 22.4592 14.5168 22.4133 14.3389L31.6177 12.508ZM30.6371 9.52878C30.7118 9.69753 30.7838 9.86771 30.8527 10.0395L22.1864 13.6293C22.1199 13.4561 22.0465 13.2863 21.9663 13.1204L30.6371 9.52878ZM29.0919 6.80009C29.1983 6.9511 29.302 7.10412 29.4032 7.25886L21.605 12.4697C21.5062 12.3131 21.401 12.1609 21.2898 12.0135L29.0919 6.80009ZM27.046 4.42498C27.1797 4.55258 27.3111 4.68241 27.4404 4.81453L20.8093 11.4458C20.6822 11.3117 20.5495 11.1827 20.4117 11.0595L27.046 4.42498ZM24.6695 2.55018C24.8248 2.65051 24.9784 2.75346 25.1299 2.85895L19.9181 10.6592C19.7694 10.55 19.616 10.4467 19.4582 10.3499L24.6695 2.55018ZM21.8822 1.11597C22.0542 1.18403 22.2249 1.25496 22.394 1.32876L18.8034 9.99724C18.6366 9.91924 18.466 9.84795 18.292 9.78374L21.8822 1.11597ZM18.8677 0.256344C19.05 0.289335 19.2313 0.325368 19.4114 0.364489L17.5812 9.56629C17.4028 9.52259 17.2214 9.4862 17.0377 9.45726L18.8677 0.256344Z" fill="white"/></svg>
+        <h3 class="hero-img-label" data-i18n="hero.img_label">Geef jouw restaurant dezelfde tech als de grote merken</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hatch-divider">
+  <span class="built-by-label" data-i18n="hero.built_by">built by professionals</span>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-section">
+  <div class="hiw-inner">
+    <div class="hiw-text-half">
+      <div class="badge" data-i18n="hiw.badge">Simple Setup</div>
+      <h2 data-i18n="hiw.h2">How it works</h2>
+      <p data-i18n="hiw.p">Getting started is easy. Contact us and we take care of everything — from website setup to menu configuration.</p>
+      <div class="hiw-steps">
+        <div class="hiw-step active" onclick="toggleStep(this)">
+          <div class="hiw-step-row">
+            <div class="hiw-num-wrap"><span class="hiw-num">01</span></div>
+            <span class="hiw-step-title" data-i18n="hiw.step1_title">Get in touch with us</span>
+          </div>
+          <p class="hiw-step-desc" data-i18n="hiw.step1_desc">Reach out via the contact form. Tell us about your restaurant and we'll get back to you within one business day.</p>
+          <div class="hiw-step-panel"></div>
+        </div>
+        <div class="hiw-step" onclick="toggleStep(this)">
+          <div class="hiw-step-row">
+            <div class="hiw-num-wrap"><span class="hiw-num">02</span></div>
+            <span class="hiw-step-title" data-i18n="hiw.step2_title">We build your website and menu</span>
+          </div>
+          <p class="hiw-step-desc" data-i18n="hiw.step2_desc">We set up your branded ordering website and configure your full menu. You don't have to do a thing — we handle it all.</p>
+          <div class="hiw-step-panel"></div>
+        </div>
+        <div class="hiw-step" onclick="toggleStep(this)">
+          <div class="hiw-step-row">
+            <div class="hiw-num-wrap"><span class="hiw-num">03</span></div>
+            <span class="hiw-step-title" data-i18n="hiw.step3_title">Start receiving orders</span>
+          </div>
+          <p class="hiw-step-desc" data-i18n="hiw.step3_desc">Once everything is live, customers can order directly from your restaurant. Manage all incoming orders from your dashboard.</p>
+          <div class="hiw-step-panel"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hiw-visual-half">
+      <div style="height:100%;padding:24px 24px 24px 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="assets/hiw-image4.png" alt="" style="width:auto;height:100%;display:block;border-radius:6px;object-fit:contain;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE GRID -->
+<div class="feat-grid-section">
+  <h2 class="feat-grid-heading" data-i18n="feat.heading">Valuable tools that power your restaurant</h2>
+  <div class="feat-grid">
+
+    <!-- Card 1: Order website -->
+    <div class="feat-card">
+      <div class="feat-card-body">
+        <h3 data-i18n="feat.card1_title">Your own order website</h3>
+        <p data-i18n="feat.card1_desc">A branded storefront where customers order directly from you — no marketplace, no commission.</p>
+        <a href="#" class="feat-card-btn" onclick="openFpop('fpop-1');return false;" data-i18n="feat.card1_btn">Meer info</a>
+      </div>
+      <div class="feat-card-visual" style="padding: 0 32px; align-items: flex-end;">
+        <img src="assets/bestelwebsite-card.png" alt="Bestelwebsite" style="width:100%;object-fit:contain;display:block;" />
+      </div>
+    </div>
+
+    <!-- Card 2: Payment methods -->
+    <div class="feat-card">
+      <div class="feat-card-body">
+        <h3 data-i18n="feat.card2_title">All payment methods, fully integrated</h3>
+        <p data-i18n="feat.card2_desc">Every major payment method built in. Let customers pay the way they prefer — seamlessly.</p>
+        <a href="#" class="feat-card-btn" onclick="openFpop('fpop-2');return false;" data-i18n="feat.card2_btn">Meer info</a>
+      </div>
+      <div class="feat-card-visual">
+        <img src="assets/payments-card.png" alt="Payment methods" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+    </div>
+
+    <!-- Card 3: Loyalty -->
+    <div class="feat-card">
+      <div class="feat-card-body">
+        <h3 data-i18n="feat.card3_title">Customer loyalty program</h3>
+        <p data-i18n="feat.card3_desc">Keep customers coming back with a built-in loyalty rewards system tied directly to your brand.</p>
+        <a href="#" class="feat-card-btn" onclick="openFpop('fpop-3');return false;" data-i18n="feat.card3_btn">Meer info</a>
+      </div>
+      <div class="feat-card-visual" style="padding: 0 32px 32px; align-items: flex-end;">
+        <img src="assets/loyaltypoints-card5.png" alt="Loyalty program" style="width:100%;object-fit:contain;display:block;" />
+      </div>
+    </div>
+
+    <!-- Card 4: Hardware support -->
+    <div class="feat-card">
+      <div class="feat-card-body">
+        <h3 data-i18n="feat.card4_title">Hardware support</h3>
+        <p data-i18n="feat.card4_desc">Wij ondersteunen een breed scala aan hardware — van tablets tot bonnenprinters — zodat jouw keuken soepel draait.</p>
+        <a href="#" class="feat-card-btn" onclick="openFpop('fpop-4');return false;" data-i18n="feat.card4_btn">Meer info</a>
+      </div>
+      <div class="feat-card-visual" style="padding: 0 32px 32px; align-items: flex-end;">
+        <picture>
+          <source media="(min-width: 768px)" srcset="assets/hardware-card-desktop.png" />
+          <img src="assets/hardware-card.png" alt="Hardware support" style="width:100%;object-fit:contain;display:block;" />
+        </picture>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ALL IN ONE FEATURES -->
+<section class="features-top">
+  <div class="section-inner">
+    <div class="badge" data-i18n="features.badge">Ontworpen om te converteren</div>
+    <div class="section-title" data-i18n="features.title">Your website could be driving more online sales.</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1243_503)">
+<path d="M11.5 5.75C12.8807 5.75 14 4.63071 14 3.25C14 1.86929 12.8807 0.75 11.5 0.75C10.1193 0.75 9 1.86929 9 3.25C9 4.63071 10.1193 5.75 11.5 5.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 8.25H14C15.6569 8.25 17 9.59315 17 11.25C17 11.8023 16.5523 12.25 16 12.25H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M5.5 9.75C6.88071 9.75 8 8.63071 8 7.25C8 5.86929 6.88071 4.75 5.5 4.75C4.11929 4.75 3 5.86929 3 7.25C3 8.63071 4.11929 9.75 5.5 9.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<mask id="mask0_1243_503" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="11" width="11" height="6">
+<path d="M0 14.75C0 13.0931 1.34315 11.75 3 11.75H8C9.65685 11.75 11 13.0931 11 14.75V15.75C11 16.3023 10.5523 16.75 10 16.75H1C0.447715 16.75 0 16.3023 0 15.75V14.75Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1243_503)">
+<path d="M0 14.75C0 13.0931 1.34315 11.75 3 11.75H8C9.65685 11.75 11 13.0931 11 14.75V15.75C11 16.3023 10.5523 16.75 10 16.75H1C0.447715 16.75 0 16.3023 0 15.75V14.75Z" stroke="currentColor" stroke-width="3"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1243_503">
+<rect width="18" height="17" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+        </div>
+        <div class="feature-card-body">
+          <h4 data-i18n="features.f1_title">Turn more visitors into paying customers</h4>
+          <p data-i18n="features.f1_desc">Opining is designed to turn browsers into buyers, just like the top restaurant brands.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_32569_1521)"><path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z" stroke="currentColor" stroke-width="1.6875" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.125V3.375M9 14.625V16.875M1.125 9H3.375M14.625 9H16.875M3.29625 3.29625L4.8825 4.8825M13.1175 13.1175L14.7037 14.7037M3.29625 14.7037L4.8825 13.1175M13.1175 4.8825L14.7037 3.29625" stroke="currentColor" stroke-width="1.6875" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_32569_1521"><rect width="18" height="18" fill="white"/></clipPath></defs></svg>
+        </div>
+        <div class="feature-card-body">
+          <h4 data-i18n="features.f2_title">Beautiful, familiar designs that guests love</h4>
+          <p data-i18n="features.f2_desc">A great-looking website that's easy to navigate keeps guests engaged and drives more orders.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_32569_1539b)"><path d="M0.875 9.625L3.35569 7.14431C3.96441 6.53559 4.89436 6.38468 5.66433 6.76967L6.58567 7.23033C7.35564 7.61532 8.28559 7.46441 8.89431 6.85569L13.125 2.625" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.875 0.875V11.125C0.875 12.2296 1.77043 13.125 2.875 13.125H13.125" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.625 2.625H13.125V6.125" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_32569_1539b"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>
+        </div>
+        <div class="feature-card-body">
+          <h4 data-i18n="features.f3_title">Continuously optimized by our experts</h4>
+          <p data-i18n="features.f3_desc">Our team constantly tests and refines your online presence to help you sell more, every day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- QUOTE -->
+<div class="testimonial-section" id="cases">
+  <div class="testimonial-quotes-wrap">
+    <div class="testimonial-item">
+      <div class="testimonial-logo testimonial-logo--biryani"><img src="assets/biryani-house-logo.png" alt="Biryani House" style="height:32px;width:auto;display:block;" /></div>
+      <p class="testimonial-text">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+      <a href="#" class="testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+
+    <div class="cta-content">
+      <h2 class="cta-title" data-i18n-html="cta.title">Ready to launch your<br>restaurant online?</h2>
+      <p class="cta-sub" data-i18n="cta.sub">Join restaurants that save on commission fees and take control of their own online orders.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="cta-btn-primary" data-i18n="cta.btn1">Plan a demo</a>
+        <a href="pricing.html" class="cta-btn-outline" data-i18n="cta.btn2">See pricing</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-hatch"></div>
+  <div class="footer-body">
+    <div class="footer-top">
+      <a href="index.html" class="footer-logo"><img src="assets/logo.svg" alt="Opining" height="28" /></a>
+      <div class="footer-contact-items">
+        <span class="footer-contact-badge">info@opiningstore.com</span>
+        <span class="footer-contact-badge">+31 10 307 2651</span>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#word-gevonden" class="footer-group-link"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#vindbaarheid" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a></li>
+          <li><a href="binnenkort.html#reviewreacties" data-i18n="footer.l_reviewreacties">Reviewreacties</a></li>
+          <li><a href="binnenkort.html#social-media" data-i18n="footer.l_social_media">Socialmediaberichten</a></li>
+          <li><a href="binnenkort.html#bedrijfsvermeldingen" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a></li>
+          <li><a href="binnenkort.html#advertenties" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#verkoop-direct" class="footer-group-link"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#afhalen" data-i18n="footer.l_afhalen">Click &amp; Collect</a></li>
+          <li><a href="binnenkort.html#bezorging" data-i18n="footer.l_bezorging">Bezorging</a></li>
+          <li><a href="binnenkort.html#marktplaatsen" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a></li>
+          <li><a href="binnenkort.html#upsells" data-i18n="footer.l_upsells">Upsells</a></li>
+          <li><a href="binnenkort.html#catering" data-i18n="footer.l_catering">Catering</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#bestelzuil" data-i18n="footer.l_bestelzuil">Bestelzuil</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#qr-bestellen" data-i18n="footer.l_qr_bestellen">QR-bestellen</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+          <li><a href="binnenkort.html#whatsapp" data-i18n="footer.l_whatsapp">Bestellen via WhatsApp</a><span class="footer-new" data-i18n="footer.new">Nieuw</span></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <a href="binnenkort.html#klanten-terug" class="footer-group-link"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul>
+          <li><a href="binnenkort.html#klantinzichten" data-i18n="footer.l_klantinzichten">Klantinzichten</a></li>
+          <li><a href="index.html#fpop-3" data-i18n="footer.l_loyaliteit">Loyaliteitsprogramma</a></li>
+          <li><a href="binnenkort.html#campagnes" data-i18n="footer.l_campagnes">Marketingcampagnes</a></li>
+          <li><a href="binnenkort.html#pushberichten" data-i18n="footer.l_pushberichten">Pushberichten</a></li>
+          <li><a href="binnenkort.html#drukwerk" data-i18n="footer.l_drukwerk">Drukwerk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-grid footer-grid--sub">
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.compare">Vergelijk</h4>
+        <ul>
+          <li><a href="binnenkort.html#vergelijk-sitedish">Opining vs Sitedish</a></li>
+          <li><a href="binnenkort.html#vergelijk-foodticket">Opining vs Foodticket</a></li>
+          <li><a href="binnenkort.html#vergelijk-sides">Opining vs SIDES</a></li>
+          <li><a href="binnenkort.html#vergelijk-deliverix">Opining vs Deliverix</a></li>
+          <li><a href="binnenkort.html#vergelijk-orderbilly">Opining vs OrderBilly</a></li>
+          <li><a href="binnenkort.html#vergelijk-smartendr">Opining vs Smartendr</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.l_kennisbank">Kennisbank</h4>
+        <ul>
+          <li><a href="binnenkort.html#blog" data-i18n="footer.l_blog">Blog</a></li>
+          <li><a href="index.html#cases" data-i18n="footer.l_klantverhalen">Klantverhalen</a></li>
+          <li><a href="binnenkort.html#productupdates" data-i18n="footer.l_productupdates">Productupdates</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4 data-i18n="footer.l_over">Over Opining</h4>
+        <ul>
+          <li><a href="pricing.html" data-i18n="footer.l_prijzen">Prijzen</a></li>
+          <li><a href="company.html" data-i18n="footer.l_verhaal">Ons verhaal</a></li>
+          <li><a href="binnenkort.html#vacatures" data-i18n="footer.l_vacatures">Vacatures</a></li>
+          <li><a href="binnenkort.html#tip" data-i18n="footer.l_tip">Tip Opining</a></li>
+          <li><a href="contact.html" data-i18n="footer.l_contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Opining. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="privacy.html" data-i18n="footer.privacy">Privacybeleid</a>
+        <a href="voorwaarden.html" data-i18n="footer.terms">Algemene voorwaarden</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/opining/" class="footer-social-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/129104160/" class="footer-social-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP STICKY ── -->
+<a href="https://wa.me/31103072651" class="wa-sticky" target="_blank" rel="noopener" aria-label="WhatsApp ons">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ── FEATURE POPUPS ── -->
+
+<!-- Popup 1: Bestelwebsite / Biryani House -->
+<div class="fpop-overlay" id="fpop-1">
+  <div class="fpop-card">
+    <button class="fpop-close" onclick="closeFpop('fpop-1')">×</button>
+    <div class="fpop-header">
+      <div class="fpop-header-left">
+        <h2 data-i18n="fpop1.h2">Jouw eigen bestelwebsite</h2>
+        <p data-i18n="fpop1.p">Een op maat gemaakte bestelwebsite voor jouw restaurant. Klanten bestellen direct bij jou — geen derde partijen, geen commissie.</p>
+        <div class="fpop-btns">
+          <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+          <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+        </div>
+      </div>
+    </div>
+    <div class="fpop-visual">
+      <img src="assets/bestelwebsite-card.png" alt="Bestelwebsite" style="padding: 32px 32px 0;" />
+    </div>
+    <div class="fpop-features">
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h2l2 7h6l1.5-4.5H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="13" r="1" fill="currentColor"/></svg></div></div>
+        <div class="feature-card-body"><h4>Direct bestellen</h4><p>Klanten bestellen direct bij jou — geen tussenpersoon, geen commissie per bestelling.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Eigen branding</h4><p>Volledig op jouw merk afgestemd — logo, kleuren en sfeer die passen bij jouw restaurant.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Menu beheer</h4><p>Menu eenvoudig aanpassen via het dashboard — live wijzigingen zonder technische kennis.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polyline points="2 12 6 7 9 10 11 8 14 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11 4 14 4 14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Hogere conversie</h4><p>Geoptimaliseerde UX die bezoekers omzet naar kopende klanten — net als de grote merken.</p></div>
+      </div>
+    </div>
+    <div class="fpop-testimonial">
+      <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
+      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="fpop-cta">
+      <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
+      <div class="fpop-cta-btns">
+        <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+        <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup 2: Betalingen / Bel Pizza -->
+<div class="fpop-overlay" id="fpop-2">
+  <div class="fpop-card">
+    <button class="fpop-close" onclick="closeFpop('fpop-2')">×</button>
+    <div class="fpop-header">
+      <div class="fpop-header-left">
+        <h2 data-i18n="fpop2.h2">Alle betaalmethodes, volledig geïntegreerd</h2>
+        <p data-i18n="fpop2.p">Elke populaire betaalmethode ingebouwd. Laat klanten betalen zoals ze willen — naadloos en snel.</p>
+        <div class="fpop-btns">
+          <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+          <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+        </div>
+      </div>
+    </div>
+    <div class="fpop-visual">
+      <img src="assets/payments-card.png" alt="Betalingen" />
+    </div>
+    <div class="fpop-features">
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 7h12" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+        <div class="feature-card-body"><h4>Alle betaalmethodes</h4><p>iDEAL, creditcard, Bancontact, Apple Pay en meer — allemaal ingebouwd zonder extra koppelingen.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L3 4.5v4C3 11.5 5.5 14 8 14s5-2.5 5-5.5v-4L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 8l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Veilige transacties</h4><p>Gecertificeerde betaalinfrastructuur — jij en je klanten kunnen rekenen op betrouwbare transacties.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12l3-6 3 4 2-3 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Inzicht in betalingen</h4><p>Overzicht van alle betalingen per dag, week of maand — direct zichtbaar in je dashboard.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M3 5h7M3 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+        <div class="feature-card-body"><h4>Geen losse koppelingen</h4><p>Alles in één platform — geen aparte betaalintegraties of externe providers nodig.</p></div>
+      </div>
+    </div>
+    <div class="fpop-testimonial">
+      <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
+      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="fpop-cta">
+      <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
+      <div class="fpop-cta-btns">
+        <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+        <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup 3: Loyaliteit / Nori -->
+<div class="fpop-overlay" id="fpop-3">
+  <div class="fpop-card">
+    <button class="fpop-close" onclick="closeFpop('fpop-3')">×</button>
+    <div class="fpop-header">
+      <div class="fpop-header-left">
+        <h2 data-i18n="fpop3.h2">Loyaliteitsprogramma voor vaste klanten</h2>
+        <p data-i18n="fpop3.p">Houd klanten betrokken met een ingebouwd beloningssysteem, direct gekoppeld aan jouw merk.</p>
+        <div class="fpop-btns">
+          <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+          <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+        </div>
+      </div>
+    </div>
+    <div class="fpop-visual">
+      <img src="assets/loyaltypoints-card5.png" alt="Loyaliteit" style="padding: 32px;" />
+    </div>
+    <div class="fpop-features">
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.6L14 6.3l-3 2.9.7 4.1L8 11.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Punten sparen</h4><p>Klanten sparen automatisch punten bij elke bestelling — zonder extra stappen voor jou of hen.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 018 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="7" width="12" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Eigen beloningen</h4><p>Stel zelf in welke beloningen en kortingen klanten kunnen verdienen — volledig aanpasbaar.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 10c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 13l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Loyaliteitsdata</h4><p>Bekijk wie het meest bestelt, wat werkt, en waar je kunt groeien — inzichtelijk in je dashboard.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12 5c0-2.2-1.8-4-4-4S4 2.8 4 5c0 3 4 7 4 7s4-4 4-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="5" r="1.5" fill="currentColor"/></svg></div></div>
+        <div class="feature-card-body"><h4>Meer herhaalaankopen</h4><p>Klanten die sparen komen terug. Verhoog retentie zonder extra marketingkosten.</p></div>
+      </div>
+    </div>
+    <div class="fpop-testimonial">
+      <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
+      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="fpop-cta">
+      <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
+      <div class="fpop-cta-btns">
+        <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+        <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup 4: Hardware / Burgers Frites -->
+<div class="fpop-overlay" id="fpop-4">
+  <div class="fpop-card">
+    <button class="fpop-close" onclick="closeFpop('fpop-4')">×</button>
+    <div class="fpop-header">
+      <div class="fpop-header-left">
+        <h2 data-i18n="fpop4.h2">Hardware ondersteuning</h2>
+        <p data-i18n="fpop4.p">Wij ondersteunen een breed scala aan hardware — van tablets tot bonnenprinters — zodat jouw keuken soepel draait.</p>
+        <div class="fpop-btns">
+          <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+          <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+        </div>
+      </div>
+    </div>
+    <div class="fpop-visual">
+      <img src="assets/hardware-card-desktop.png" alt="Hardware" style="padding: 32px;" />
+    </div>
+    <div class="fpop-features">
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 15h6M8 12v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Printer & POS</h4><p>Compatibel met populaire keukenprinters en POS-systemen — werkt met wat je al hebt.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg></div></div>
+        <div class="feature-card-body"><h4>Plug-and-play</h4><p>Binnen enkele minuten klaar — geen techneut nodig, gewoon aansluiten en bestellen.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 0110 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 8c0 1.1.4 2 1 2.8M13 8c0 1.1-.4 2-1 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/></svg></div></div>
+        <div class="feature-card-body"><h4>Snelle support</h4><p>We staan klaar als er iets misgaat — zodat jouw keuken nooit stil staat.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="9" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="6" width="4" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Meerdere apparaten</h4><p>Gebruik tablets en printers tegelijk — schaalbaar voor grotere keukens en drukke diensten.</p></div>
+      </div>
+    </div>
+    <div class="fpop-testimonial">
+      <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
+      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="fpop-cta">
+      <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
+      <div class="fpop-cta-btns">
+        <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+        <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Story popup: Biryani House -->
+<div class="fpop-overlay" id="tpop-biryani">
+  <div class="fpop-card">
+    <button class="fpop-close" onclick="closeFpop('tpop-biryani')">×</button>
+    <div class="fpop-header">
+      <div class="fpop-header-left">
+        <h2>Hoe Biryani House commissiekosten verlaagde met een eigen bestelplatform</h2>
+        <p>Thomas van der Berg, eigenaar van Biryani House in Rotterdam, stapte over van externe platforms naar Opining en zag direct resultaat. Minder commissie, meer controle en een betere ervaring voor zijn gasten.</p>
+        <div class="fpop-btns">
+          <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+          <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+        </div>
+      </div>
+    </div>
+    <div class="fpop-visual">
+      <img src="assets/Desktop-briyani-website.png" alt="Biryani House website" />
+    </div>
+    <div class="fpop-features">
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Snel live</h4><p>Eigen bestelwebsite opgezet en live binnen één werkdag — zonder technische kennis.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M2 5h8M2 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="11" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 11h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Geen commissie</h4><p>Geen kosten per bestelling meer — elke euro gaat direct naar het restaurant.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Eigen merkervaring</h4><p>Hogere klanttevredenheid door een bestelpagina die volledig aansluit bij het merk.</p></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12l3-6 3 4 2-3 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="feature-card-body"><h4>Volledig inzicht</h4><p>Bestellingen, omzet en klantdata overzichtelijk via het Opining dashboard.</p></div>
+      </div>
+    </div>
+    <div class="fpop-testimonial">
+      <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
+      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+    </div>
+    <div class="fpop-cta">
+      <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
+      <div class="fpop-cta-btns">
+        <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
+        <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyFooterEmail(btn) {
+    navigator.clipboard.writeText('info@opiningstore.com').then(function() {
+      btn.classList.add('copied');
+      btn.querySelector('span').textContent = 'Gekopieerd!';
+      setTimeout(function() {
+        btn.classList.remove('copied');
+        btn.querySelector('span').textContent = 'info@opiningstore.com';
+      }, 2000);
+    });
+  }
+
+  function openFpop(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    el.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeFpop(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('open');
+    document.body.style.overflow = '';
+    if (location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  // Nav links such as index.html#fpop-1 open the matching popup
+  function openFpopFromHash() {
+    document.querySelectorAll('.fpop-overlay.open').forEach(function(o) {
+      if ('#' + o.id !== location.hash) closeFpop(o.id);
+    });
+    if (/^#fpop-\d$/.test(location.hash)) openFpop(location.hash.slice(1));
+  }
+  window.addEventListener('hashchange', openFpopFromHash);
+  openFpopFromHash();
+
+  function openLightbox(src) {
+    var lb = document.createElement('div');
+    lb.className = 'img-lightbox';
+    lb.innerHTML = '<button class="img-lightbox-close" aria-label="Sluiten">×</button><img src="' + src + '" />';
+    lb.addEventListener('click', function(e) {
+      if (e.target === lb || e.target.classList.contains('img-lightbox-close')) lb.remove();
+    });
+    document.body.appendChild(lb);
+  }
+  document.querySelectorAll('.fpop-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeFpop(overlay.id);
+    });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.fpop-overlay.open').forEach(function(o) {
+        closeFpop(o.id);
+      });
+    }
+  });
+
+  // Swipe-down to close on mobile
+  document.querySelectorAll('.fpop-overlay').forEach(function(overlay) {
+    var card = overlay.querySelector('.fpop-card');
+    var startY = 0, startScrollTop = 0, dragging = false, dy = 0;
+
+    overlay.addEventListener('touchstart', function(e) {
+      startY = e.touches[0].clientY;
+      startScrollTop = overlay.scrollTop;
+      dragging = false;
+      dy = 0;
+    }, { passive: true });
+
+    overlay.addEventListener('touchmove', function(e) {
+      dy = e.touches[0].clientY - startY;
+      if (startScrollTop === 0 && dy > 10) {
+        dragging = true;
+        card.style.transition = 'none';
+        card.style.transform = 'translateY(' + Math.max(0, dy) + 'px)';
+        var progress = Math.min(dy / 250, 1);
+        overlay.style.background = 'rgba(30,30,40,' + (0.45 * (1 - progress * 0.8)) + ')';
+      }
+    }, { passive: true });
+
+    overlay.addEventListener('touchend', function() {
+      if (!dragging) return;
+      if (dy > 120) {
+        card.style.transition = 'transform 0.25s ease';
+        card.style.transform = 'translateY(110%)';
+        overlay.style.transition = 'opacity 0.25s ease';
+        overlay.style.opacity = '0';
+        setTimeout(function() {
+          closeFpop(overlay.id);
+          card.style.transform = '';
+          card.style.transition = '';
+          overlay.style.opacity = '';
+          overlay.style.transition = '';
+          overlay.style.background = '';
+        }, 250);
+      } else {
+        card.style.transition = 'transform 0.3s cubic-bezier(0.4,0,0.2,1)';
+        card.style.transform = 'translateY(0)';
+        overlay.style.background = '';
+        setTimeout(function() { card.style.transform = ''; card.style.transition = ''; }, 300);
+      }
+      dragging = false;
+      dy = 0;
+    }, { passive: true });
+  });
+</script>
+
+<script>
+  function toggleStep(clickedEl) {
+    var steps = Array.from(document.querySelectorAll('.hiw-step'));
+    var newIdx = steps.indexOf(clickedEl);
+    if (clickedEl.classList.contains('active')) return;
+    var panels = document.querySelectorAll('.hiw-v-panel');
+    panels.forEach(function(p, i) {
+      if (i === newIdx) {
+        p.classList.add('active');
+        p.classList.remove('leaving');
+      } else if (p.classList.contains('active')) {
+        p.classList.add('leaving');
+        p.classList.remove('active');
+        setTimeout(function() { p.classList.remove('leaving'); }, 400);
+      }
+    });
+    var closingDesc = null, openingDesc = null, openingH = 0;
+    steps.forEach(function(s) {
+      var desc = s.querySelector('.hiw-step-desc');
+      if (s === clickedEl) {
+        openingH = desc.scrollHeight;
+        desc.style.maxHeight = '0px';
+        desc.style.opacity = '0';
+        desc.style.marginTop = '0px';
+        s.classList.add('active');
+        openingDesc = desc;
+      } else if (s.classList.contains('active')) {
+        desc.style.transition = 'none';
+        desc.style.maxHeight = desc.scrollHeight + 'px';
+        desc.offsetHeight;
+        desc.style.transition = '';
+        s.classList.remove('active');
+        closingDesc = desc;
+      }
+    });
+    requestAnimationFrame(function() {
+      if (closingDesc) { closingDesc.style.maxHeight = '0px'; closingDesc.style.opacity = '0'; closingDesc.style.marginTop = '0px'; }
+      if (openingDesc) { openingDesc.style.maxHeight = openingH + 'px'; openingDesc.style.opacity = '1'; openingDesc.style.marginTop = '8px'; }
+    });
+  }
+
+
+  (function() {
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var sun = document.getElementById('themeIconSun');
+      var moon = document.getElementById('themeIconMoon');
+      var label = document.getElementById('themeLabel');
+      if (theme === 'dark') {
+        if (sun) sun.style.display = 'block';
+        if (moon) moon.style.display = 'none';
+        if (label) label.textContent = 'Light mode';
+      } else {
+        if (sun) sun.style.display = 'none';
+        if (moon) moon.style.display = 'block';
+        if (label) label.textContent = 'Dark mode';
+      }
+      localStorage.setItem('opining-theme', theme);
+    }
+    window.toggleTheme = function() {
+      var current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    };
+    applyTheme(localStorage.getItem('opining-theme') || 'light');
+  })();
+</script>
+</body>
+</html>
+

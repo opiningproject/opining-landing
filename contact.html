@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Sales – Opining</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
+  <script src="js/i18n.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <style>
+    /* ── BACKGROUND COLUMN GRID ── */
+    .reg-bg-grid {
+      position: fixed;
+      top: 0; bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, var(--max-w));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .reg-bg-grid > div:nth-child(2) { border-left: 1px solid #E5EDF5; }
+    .reg-bg-grid > div:nth-child(3) { border-left: 1px solid #E5EDF5; border-right: 1px solid #E5EDF5; }
+
+    /* ── TRANSPARENT NAV ── */
+    nav {
+      position: static !important;
+      background: transparent !important;
+      border-bottom: 1px solid #E5EDF5 !important;
+    }
+    nav.scrolled {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    nav .nav-links,
+    nav .btn-primary {
+      display: none !important;
+    }
+    nav .nav-hamburger,
+    nav .nav-mobile-right,
+    nav .nav-mobile {
+      display: none !important;
+    }
+    nav .nav-actions {
+      display: flex !important;
+    }
+    nav .nav-logo { transition: opacity 0.2s; }
+    nav .nav-logo:hover { opacity: 0.5; }
+
+    /* ── PAGE ── */
+    .reg-page {
+      min-height: calc(100vh - 72px);
+      padding: 56px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+    .reg-page-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CARD ── */
+    .reg-card {
+      width: 600px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 32px;
+    }
+
+    /* ── STEP INDICATOR ── */
+    .reg-steps {
+      display: flex;
+      gap: 4px;
+      padding: 0;
+      margin-bottom: 32px;
+    }
+    .reg-step {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+    .reg-step.active { background: var(--blue); }
+    .reg-step.done { background: var(--blue); }
+    .reg-step-top { display: none; }
+    .reg-step-divider { display: none; }
+
+    /* ── FORM WRAP ── */
+    .reg-form-wrap { padding: 0; margin-top: 0; }
+
+    .reg-form-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .reg-form-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── FIELDS ── */
+    .reg-field {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .reg-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .reg-input,
+    .reg-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .reg-input::placeholder { color: var(--muted); }
+    .reg-input:focus,
+    .reg-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-light);
+    }
+    .reg-select-wrap { position: relative; }
+    .reg-select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px; height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.80078 0.799805L4.80078 4.7998L0.800781 0.799805' stroke='%23555555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+    }
+    .reg-select { padding-right: 32px; cursor: pointer; }
+
+    /* ── TEXTAREA ── */
+    .reg-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .reg-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+    .reg-textarea::placeholder { color: var(--muted); }
+    .reg-label-sub { font-size: 12px; font-weight: 400; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* ── ACTIONS ── */
+    .reg-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+    .reg-actions-split {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 32px;
+    }
+    .reg-btn-back {
+      background: none;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      padding: 0;
+      transition: color 0.15s;
+    }
+    .reg-btn-back:hover { color: var(--text); }
+    .reg-btn-next {
+      background: #1b1b1b;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-btn);
+      height: 42px;
+      padding: 0 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.01em;
+      transition: background 0.15s;
+    }
+    .reg-btn-next:hover { background: var(--blue); }
+
+    /* ── PANELS ── */
+    .reg-panel { display: none; }
+    .reg-panel.active { display: block; }
+
+    /* ── SUCCESS PANEL ── */
+    .reg-success-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .reg-success-text {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      max-width: 340px;
+      margin: 0 auto 32px;
+    }
+    .reg-success-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .reg-link-home {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .reg-link-home:hover { color: var(--text); text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    .reg-footer {
+      background: #fff;
+      border-top: 1px solid #E5EDF5;
+      position: relative;
+      z-index: 100;
+    }
+    .reg-footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 32px 24px;
+    }
+    .reg-footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .reg-footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .reg-footer-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: -0.01em;
+    }
+    .reg-footer-link:hover { text-decoration: underline; }
+    .reg-footer-copy {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    @media (max-width: 640px) {
+      .reg-footer-inner { padding: 32px 24px; flex-direction: column; gap: 32px; }
+      .reg-footer-right { align-items: flex-start; }
+    }
+
+    /* ── DARK MODE ── */
+    html[data-theme="dark"] .reg-card { background: #0f172a; border-color: #1e293b; }
+    html[data-theme="dark"] .reg-steps { border-bottom-color: #1e293b; }
+    html[data-theme="dark"] .reg-step-divider { background: #1e293b; }
+    html[data-theme="dark"] .reg-step-dot { border-color: #1e293b; background: #0f172a; }
+    html[data-theme="dark"] .reg-input,
+    html[data-theme="dark"] .reg-select { background: #0f172a; border-color: #1e293b; color: #f1f5f9; }
+    html[data-theme="dark"] .reg-input::placeholder { color: #475569; }
+    html[data-theme="dark"] .reg-success-icon { background: rgba(1,114,175,0.15); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .reg-page { padding: 32px 0 64px; }
+      .reg-page-inner { padding: 0 24px; }
+      .reg-card { width: 100%; padding: 24px; }
+      .reg-steps { display: none; }
+      .reg-form-wrap { padding: 0; margin-top: 0; }
+      .reg-field { grid-template-columns: 1fr; gap: 6px; margin-bottom: 20px; }
+      .reg-step { padding: 16px 6px 14px; }
+      .reg-step-label { font-size: 11px; }
+      /* 2 stripes aligned with card edges */
+      .reg-bg-grid > div { border: none !important; }
+      .reg-bg-grid::before,
+      .reg-bg-grid::after {
+        content: '';
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 1px;
+        background: #E5EDF5;
+      }
+      .reg-bg-grid::before { left: 24px; }
+      .reg-bg-grid::after { right: 24px; }
+    }
+
+    /* ── CALENDAR ── */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .cal-month-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .cal-nav { display: flex; gap: 4px; }
+    .cal-nav-btn {
+      width: 30px; height: 30px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    .cal-nav-btn:hover { border-color: var(--blue); }
+    .cal-days {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .cal-day {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .cal-day:hover { border-color: var(--blue); }
+    .cal-day.selected { border-color: var(--blue); background: var(--blue-light); }
+    .cal-day.disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+    .cal-day-name {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cal-day-num {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .cal-day.selected .cal-day-name,
+    .cal-day.selected .cal-day-num { color: var(--blue); }
+
+    .cal-tz {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .cal-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 4px;
+    }
+    .cal-slot {
+      padding: 10px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      letter-spacing: -0.01em;
+    }
+    .cal-slot:hover { border-color: var(--blue); }
+    .cal-slot.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .cal-slot-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0; grid-column: span 3; }
+  </style>
+</head>
+<body>
+<div class="container-border"></div>
+
+<!-- BACKGROUND COLUMN LINES -->
+<div class="reg-bg-grid" aria-hidden="true">
+  <div></div><div></div><div></div><div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.svg" alt="Opining" height="28" />
+  </a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel">
+          <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+          <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+          <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+          <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+        </div>
+      </div>
+    </div>
+    <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel">
+          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+          <a href="company.html" data-i18n="nav.company">Company</a>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-lang-sel">
+      <button class="nav-lang-btn" aria-label="Language">
+        <img id="langFlagImg" src="" alt="" class="lang-flag-img" />
+      </button>
+      <div class="nav-lang-menu" id="langMenu">
+        <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+          <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+        </button>
+        <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+          <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+        </button>
+      </div>
+    </div>
+    <a href="login.html" class="btn-outline" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-primary" data-i18n="nav.cta">Contact sales</a>
+  </div>
+  <div class="nav-mobile-right">
+    <div class="nav-mobile-lang-btn">
+      <div class="nav-lang-sel">
+        <button class="nav-lang-btn" onclick="toggleMobileLangMenu(event)" aria-label="Language">
+          <img id="mobileLangFlagImg" src="" alt="" class="lang-flag-img" />
+        </button>
+        <div class="nav-lang-menu nav-lang-menu--mobile" id="mobileLangMenu">
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+            <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+          </button>
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+            <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+      <span class="ham-line ham-top"></span>
+      <span class="ham-line ham-mid"></span>
+      <span class="ham-line ham-bot"></span>
+    </button>
+  </div>
+</div>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+      </div>
+    </div>
+  </div>
+  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        <a href="company.html" data-i18n="nav.company">Company</a>
+      </div>
+    </div>
+  </div>
+  <a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <a href="login.html" class="btn-hero-secondary" style="justify-content:center" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-hero-primary" style="justify-content:center" data-i18n="nav.cta">Contact sales</a>
+  </div>
+</div>
+</nav>
+
+<!-- REGISTER PAGE -->
+<div class="reg-page">
+  <div class="reg-page-inner">
+  <div class="reg-card">
+
+    <!-- Step indicator -->
+    <div class="reg-steps">
+      <div class="reg-step active" data-step="1">
+        <div class="reg-step-top">
+          <span class="reg-step-num">01</span>
+          <span class="reg-step-label" data-i18n="cs.step1">Je e-mail</span>
+        </div>
+      </div>
+      <div class="reg-step-divider"></div>
+      <div class="reg-step" data-step="2">
+        <div class="reg-step-top">
+          <span class="reg-step-num">02</span>
+          <span class="reg-step-label" data-i18n="cs.step2">Je gegevens</span>
+        </div>
+      </div>
+      <div class="reg-step-divider"></div>
+      <div class="reg-step" data-step="3">
+        <div class="reg-step-top">
+          <span class="reg-step-num">03</span>
+          <span class="reg-step-label" data-i18n="cs.step3">Laten we praten</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-form-wrap">
+
+      <!-- Step 1: Email + Country -->
+      <div class="reg-panel active" id="panel-1">
+        <h2 class="reg-form-title" data-i18n="cs.s1_title">Hoe kunnen we je helpen?</h2>
+        <p class="reg-form-subtitle" data-i18n="cs.s1_sub">We hebben eerst een paar gegevens nodig.</p>
+
+        <div class="reg-field">
+          <label class="reg-label" for="reg-email" data-i18n="cs.email_label">E-mailadres</label>
+          <input class="reg-input" type="email" id="reg-email" placeholder="julia@example.com" autocomplete="email" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-country" data-i18n="cs.country_label">Land/regio</label>
+          <div class="reg-select-wrap">
+            <select class="reg-select" id="reg-country">
+              <option value="NL" selected>Nederland</option>
+              <option value="BE">België</option>
+              <option value="DE">Duitsland</option>
+              <option value="FR">Frankrijk</option>
+              <option value="GB">Verenigd Koninkrijk</option>
+              <option value="other">Anders</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reg-actions">
+          <button class="reg-btn-next" onclick="goToStep(2)">
+            <span data-i18n="cs.next">Doorgaan</span>
+            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Contact details -->
+      <div class="reg-panel" id="panel-2">
+        <h2 class="reg-form-title" data-i18n="cs.s2_title">Hoe kunnen we je bereiken?</h2>
+        <p class="reg-form-subtitle" data-i18n="cs.s2_sub">Geef je contactgegevens door.</p>
+
+        <div class="reg-field">
+          <label class="reg-label" for="reg-firstname" data-i18n="cs.firstname">Voornaam</label>
+          <input class="reg-input" type="text" id="reg-firstname" placeholder="Thomas" autocomplete="given-name" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-lastname" data-i18n="cs.lastname">Achternaam</label>
+          <input class="reg-input" type="text" id="reg-lastname" placeholder="van der Berg" autocomplete="family-name" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-phone" data-i18n="cs.phone">Telefoonnummer</label>
+          <input class="reg-input" type="tel" id="reg-phone" placeholder="+31 6 12345678" autocomplete="tel" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-website">
+            <span data-i18n="cs.website">Website</span>
+            <span class="reg-label-sub" data-i18n="cs.optional">Optioneel</span>
+          </label>
+          <input class="reg-input" type="url" id="reg-website" placeholder="https://jouwbedrijf.nl" autocomplete="url" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-company" data-i18n="cs.company">Bedrijfsnaam</label>
+          <input class="reg-input" type="text" id="reg-company" placeholder="Jouw bedrijf" autocomplete="organization" />
+        </div>
+        <div class="reg-field" style="align-items: flex-start; padding-top: 4px;">
+          <label class="reg-label" for="reg-message">
+            <span data-i18n="cs.message">Wil je nog iets kwijt?</span>
+            <span class="reg-label-sub" data-i18n="cs.optional">Optioneel</span>
+          </label>
+          <textarea class="reg-textarea" id="reg-message" placeholder="Bijvoorbeeld over je project, planning of andere wensen."></textarea>
+        </div>
+
+        <div class="reg-actions-split">
+          <button class="reg-btn-back" onclick="goToStep(1)" data-i18n="cs.back">Terug</button>
+          <button class="reg-btn-next" onclick="goToStep(3)">
+            <span data-i18n="cs.submit">Verzenden</span>
+            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Schedule -->
+      <div class="reg-panel" id="panel-3">
+        <h2 class="reg-form-title" data-i18n="cs.s3_title">Selecteer een datum en tijd</h2>
+        <p class="reg-form-subtitle" data-i18n="cs.s3_sub">Boek een gesprek van 15 minuten met een van onze medewerkers. We bespreken je onderneming en hoe Opining je kan helpen.</p>
+
+        <div class="cal-header">
+          <span class="cal-month-label" id="cal-month-label"></span>
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="calShift(-7)" aria-label="Vorige week">
+              <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="cal-nav-btn" onclick="calShift(7)" aria-label="Volgende week">
+              <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cal-days" id="cal-days"></div>
+
+        <div class="cal-tz">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
+          Europe/Amsterdam
+        </div>
+
+        <div class="cal-slots" id="cal-slots">
+          <span class="cal-slot-empty">Selecteer eerst een datum</span>
+        </div>
+
+        <div class="reg-actions-split" style="margin-top: 24px;">
+          <button class="reg-btn-back" onclick="goToStep(2)" data-i18n="cs.back">Terug</button>
+          <button class="reg-btn-next" id="cal-submit" onclick="goToStep(4)" disabled style="opacity:0.45; cursor:not-allowed;">
+            <span data-i18n="cs.book">Een afspraak maken</span>
+            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="reg-panel" id="panel-4">
+        <div class="reg-success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12.5L9.5 18L20 7" stroke="#0172AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="reg-form-title" style="text-align:center; margin-bottom: 12px;" data-i18n="cs.success_title">Afspraak bevestigd!</h2>
+        <p class="reg-success-text">
+          <span data-i18n="cs.success_text">Bedankt! Je ontvangt een bevestiging op</span> <strong id="reg-email-display" style="color:var(--text);"></strong>.
+        </p>
+        <div class="reg-success-cta">
+          <a href="index.html" class="btn-primary" data-i18n="cs.back_home">Terug naar home</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="reg-footer">
+  <div class="reg-footer-inner">
+    <div class="reg-footer-left">
+      <a href="index.html"><img src="assets/logo.svg" alt="Opining" height="28" /></a>
+      <a href="index.html" class="reg-footer-link">
+        <span data-i18n="cs.footer_site">Ga naar onze volledige website</span>
+        <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="reg-footer-right">
+      <a href="privacy.html" class="reg-footer-link" data-i18n="cs.footer_privacy">Privacy en voorwaarden</a>
+      <span class="reg-footer-copy">© 2026 Opining</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var currentStep = 1;
+
+  function goToStep(step) {
+    if (step > currentStep) {
+      if (currentStep === 1) {
+        var email = document.getElementById('reg-email').value.trim();
+        if (!email || !email.includes('@')) {
+          shake(document.getElementById('reg-email'));
+          return;
+        }
+      }
+      if (currentStep === 2) {
+        var fn = document.getElementById('reg-firstname').value.trim();
+        var ln = document.getElementById('reg-lastname').value.trim();
+        var phone = document.getElementById('reg-phone').value.trim();
+        var company = document.getElementById('reg-company').value.trim();
+        if (!fn) { shake(document.getElementById('reg-firstname')); return; }
+        if (!ln) { shake(document.getElementById('reg-lastname')); return; }
+        if (!phone) { shake(document.getElementById('reg-phone')); return; }
+        if (!company) { shake(document.getElementById('reg-company')); return; }
+      }
+    }
+
+    var steps = document.querySelectorAll('.reg-step');
+    if (steps[currentStep - 1]) {
+      steps[currentStep - 1].classList.remove('active');
+      if (step > currentStep) steps[currentStep - 1].classList.add('done');
+    }
+
+    document.getElementById('panel-' + currentStep).classList.remove('active');
+    document.getElementById('panel-' + step).classList.add('active');
+
+    if (steps[step - 1]) {
+      steps[step - 1].classList.remove('done');
+      steps[step - 1].classList.add('active');
+    }
+
+    currentStep = step;
+
+    if (step === 3) {
+      calInit();
+    }
+    if (step === 4) {
+      var em = document.getElementById('reg-email').value.trim();
+      document.getElementById('reg-email-display').textContent = em;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function shake(el) {
+    el.style.borderColor = '#ef4444';
+    el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.1)';
+    el.focus();
+    setTimeout(function() {
+      el.style.borderColor = '';
+      el.style.boxShadow = '';
+    }, 2000);
+  }
+
+  document.querySelectorAll('.reg-input').forEach(function(inp) {
+    inp.addEventListener('input', function() {
+      this.style.borderColor = '';
+      this.style.boxShadow = '';
+    });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && currentStep < 3) goToStep(currentStep + 1);
+  });
+
+  /* ── CALENDAR ── */
+  var calStartDate = null;
+  var calSelectedDate = null;
+  var calSelectedSlot = null;
+  var DAY_NAMES = ['ZO','MA','DI','WO','DO','VR','ZA'];
+  var MONTH_NAMES = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+
+  function calInit() {
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    calStartDate = new Date(today);
+    calSelectedDate = null;
+    calSelectedSlot = null;
+    calRender();
+  }
+
+  function calShift(days) {
+    calStartDate.setDate(calStartDate.getDate() + days);
+    calSelectedSlot = null;
+    calRender();
+    renderSlots();
+  }
+
+  function calRender() {
+    var today = new Date(); today.setHours(0,0,0,0);
+    var label = MONTH_NAMES[calStartDate.getMonth()] + ' ' + calStartDate.getFullYear();
+    document.getElementById('cal-month-label').textContent = label;
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(calStartDate); d.setDate(d.getDate() + i);
+      var isPast = d < today;
+      var isSelected = calSelectedDate && d.toDateString() === calSelectedDate.toDateString();
+      html += '<div class="cal-day' + (isPast ? ' disabled' : '') + (isSelected ? ' selected' : '') + '" onclick="calSelectDay(this,' + d.getTime() + ')">';
+      html += '<span class="cal-day-name">' + DAY_NAMES[d.getDay()] + '</span>';
+      html += '<span class="cal-day-num">' + d.getDate() + '</span>';
+      html += '</div>';
+    }
+    document.getElementById('cal-days').innerHTML = html;
+  }
+
+  function calSelectDay(el, ts) {
+    calSelectedDate = new Date(ts);
+    calSelectedSlot = null;
+    calRender();
+    renderSlots();
+  }
+
+  function renderSlots() {
+    if (!calSelectedDate) return;
+    var slots = [];
+    for (var h = 9; h < 17; h++) {
+      for (var m = 0; m < 60; m += 15) {
+        slots.push((h < 10 ? '0' : '') + h + ':' + (m === 0 ? '00' : m));
+      }
+    }
+    var html = '';
+    slots.forEach(function(s) {
+      var sel = calSelectedSlot === s ? ' selected' : '';
+      html += '<div class="cal-slot' + sel + '" onclick="calSelectSlot(this,\'' + s + '\')">' + s + '</div>';
+    });
+    document.getElementById('cal-slots').innerHTML = html;
+  }
+
+  function calSelectSlot(el, slot) {
+    calSelectedSlot = slot;
+    document.querySelectorAll('.cal-slot').forEach(function(s) { s.classList.remove('selected'); });
+    el.classList.add('selected');
+    var btn = document.getElementById('cal-submit');
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+  }
+</script>
+
+</body>
+</html>

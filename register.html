@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page.title.register">Account maken – Opining</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
+  <script src="js/i18n.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <style>
+    /* ── BACKGROUND COLUMN GRID ── */
+    .reg-bg-grid { display: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: relative !important;
+      background: #fff !important;
+      border-bottom: 1px solid #E5EDF5 !important;
+      z-index: 100 !important;
+    }
+    nav.scrolled { background: #fff !important; box-shadow: none !important; }
+    nav .nav-links, nav .btn-primary { display: none !important; }
+    nav .nav-hamburger, nav .nav-mobile-right, nav .nav-mobile { display: none !important; }
+    nav .nav-actions { display: flex !important; align-items: center; }
+    nav .nav-actions > a { display: none !important; }
+    nav .nav-logo { transition: opacity 0.2s; }
+    nav .nav-logo:hover { opacity: 0.5; }
+
+    /* ── PAGE ── */
+    .reg-page {
+      min-height: calc(100vh - 72px);
+      padding: 56px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+    .reg-page-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CARD ── */
+    .reg-card {
+      width: 450px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 32px;
+    }
+
+    /* ── STEP INDICATOR ── */
+    .reg-steps {
+      display: flex;
+      gap: 4px;
+      padding: 0;
+      margin-bottom: 32px;
+    }
+    .reg-step {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+    .reg-step.active { background: var(--blue); }
+    .reg-step.done { background: var(--blue); }
+    .reg-step-top { display: none; }
+    .reg-step-divider { display: none; }
+
+    /* ── FORM WRAP ── */
+    .reg-form-wrap { padding: 0; margin-top: 0; }
+
+    .reg-form-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .reg-form-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── FIELDS ── */
+    .reg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .reg-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .reg-input,
+    .reg-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .reg-input::placeholder { color: var(--muted); }
+    .reg-input:focus,
+    .reg-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-light);
+    }
+    .reg-select-wrap { position: relative; }
+    .reg-select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px; height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.80078 0.799805L4.80078 4.7998L0.800781 0.799805' stroke='%23555555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+    }
+    .reg-select { padding-right: 32px; cursor: pointer; }
+
+    /* ── ADDRESS AUTOCOMPLETE ── */
+    .reg-address-wrap { position: relative; }
+    .reg-address-suggestions {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      z-index: 20;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .reg-address-suggestions.open { display: block; }
+    .reg-address-suggestion {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .reg-address-suggestion:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .reg-address-suggestion:hover,
+    .reg-address-suggestion.highlighted { background: #f3f6fa; }
+    html[data-theme="dark"] .reg-address-suggestions { background: #0f172a; border-color: #1e293b; }
+    html[data-theme="dark"] .reg-address-suggestion:not(:last-child) { border-bottom-color: #1e293b; }
+    html[data-theme="dark"] .reg-address-suggestion:hover,
+    html[data-theme="dark"] .reg-address-suggestion.highlighted { background: #0c1f35; }
+
+    /* ── ACTIONS ── */
+    .reg-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+    .reg-actions-split {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 32px;
+    }
+    .reg-btn-back {
+      background: none;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      padding: 0;
+      transition: color 0.15s;
+    }
+    .reg-btn-back:hover { color: var(--text); }
+    .reg-btn-next {
+      background: #1b1b1b;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-btn);
+      height: 42px;
+      padding: 0 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.01em;
+      transition: background 0.15s;
+    }
+    .reg-btn-next:hover { background: var(--blue); }
+
+    /* ── WHITE BACKGROUND ── */
+    body { background: #fff; }
+
+    /* ── TWO-COL FIELD ROW ── */
+    .reg-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .reg-field-row .reg-input,
+    .reg-field-row .reg-select { width: 100%; }
+    .reg-field-full { margin-bottom: 10px; }
+    .reg-field-full .reg-input,
+    .reg-field-full .reg-select { width: 100%; }
+    .reg-billing-label {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      margin: 20px 0 12px;
+    }
+    @media (max-width: 640px) {
+      .reg-field-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── PASSWORD WRAP ── */
+    .reg-input-wrap { position: relative; }
+    .reg-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+    }
+    .reg-eye:hover { color: var(--text); }
+    .reg-input-wrap .reg-input { padding-right: 44px; }
+
+    /* ── PANELS ── */
+    .reg-panel { display: none; }
+    .reg-panel.active { display: block; }
+
+    /* ── SUCCESS PANEL ── */
+    .reg-success-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .reg-success-text {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      max-width: 340px;
+      margin: 0 auto 32px;
+    }
+    .reg-success-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ── FOOTER ── */
+    .reg-footer {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .reg-footer a,
+    .reg-footer span {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .reg-footer a:hover { color: var(--text); }
+
+    /* ── PAYMENT OPTIONS ── */
+    .pay-options-list {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pay-option-wrap { border-bottom: 1.5px solid var(--border); }
+    .pay-option-wrap:last-child { border-bottom: none; }
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s;
+    }
+    .pay-option.selected { background: #fff; }
+    .pay-radio { flex-shrink: 0; line-height: 0; }
+    .pay-radio .radio-on { display: none; }
+    .pay-radio .radio-off { display: block; }
+    .pay-option.selected .pay-radio .radio-on { display: block; }
+    .pay-option.selected .pay-radio .radio-off { display: none; }
+    .pay-option-label { flex: 1; }
+    .pay-option-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .pay-option-icons { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .pay-option-icons img { height: 24px; width: auto; object-fit: contain; }
+    .pay-dropdown {
+      display: block;
+      background: #f9fafb;
+      text-align: center;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-top: 0;
+      padding-bottom: 0;
+      transition: max-height 0.28s ease, opacity 0.22s ease, padding-top 0.28s ease, padding-bottom 0.28s ease;
+    }
+
+    .pay-dropdown-icon { margin: 0 auto 10px; opacity: 0.45; }
+    .pay-dropdown-text {
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.6;
+      margin: 0 auto;
+    }
+    html[data-theme="dark"] .pay-options-list { border-color: #1e293b; }
+    html[data-theme="dark"] .pay-option { background: #0f172a; border-bottom-color: #1e293b; }
+    html[data-theme="dark"] .pay-option.selected { background: #0c1f35; }
+    html[data-theme="dark"] .pay-dropdown { background: #0a1628; border-bottom-color: #1e293b; }
+    html[data-theme="dark"] .pay-dropdown-text { color: #94a3b8; }
+
+    /* ── DARK MODE ── */
+    html[data-theme="dark"] .reg-card { background: #0f172a; border-color: #1e293b; }
+    html[data-theme="dark"] .reg-input,
+    html[data-theme="dark"] .reg-select { background: #0f172a; border-color: #1e293b; color: #f1f5f9; }
+    html[data-theme="dark"] .reg-input::placeholder { color: #475569; }
+    html[data-theme="dark"] .reg-success-icon { background: rgba(1,114,175,0.15); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .reg-page { padding: 32px 0 64px; }
+      .reg-page-inner { padding: 0 24px; }
+      .reg-card { width: 100%; padding: 0; background: transparent; border: none; border-radius: 0; overflow: visible; }
+      .reg-steps { display: none; }
+      .reg-form-wrap { padding: 0; margin-top: 0; }
+      .reg-field { grid-template-columns: 1fr; gap: 6px; margin-bottom: 20px; }
+      .reg-bg-grid > div { border: none !important; }
+      .reg-bg-grid::before,
+      .reg-bg-grid::after {
+        content: '';
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 1px;
+        background: #E5EDF5;
+      }
+      .reg-bg-grid::before { left: 24px; }
+      .reg-bg-grid::after { right: 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container-border"></div>
+
+<!-- BACKGROUND COLUMN LINES -->
+<div class="reg-bg-grid" aria-hidden="true">
+  <div></div><div></div><div></div><div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.svg" alt="Opining" height="28" />
+  </a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel">
+          <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+          <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+          <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+          <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+        </div>
+      </div>
+    </div>
+    <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel">
+          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+          <a href="company.html" data-i18n="nav.company">Company</a>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-lang-sel">
+      <button class="nav-lang-btn" aria-label="Language">
+        <img id="langFlagImg" src="" alt="" class="lang-flag-img" />
+      </button>
+      <div class="nav-lang-menu" id="langMenu">
+        <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+          <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+        </button>
+        <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+          <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+        </button>
+      </div>
+    </div>
+    <a href="login.html" class="btn-outline" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-primary" data-i18n="nav.cta">Contact sales</a>
+  </div>
+  <div class="nav-mobile-right">
+    <div class="nav-mobile-lang-btn">
+      <div class="nav-lang-sel">
+        <button class="nav-lang-btn" onclick="toggleMobileLangMenu(event)" aria-label="Language">
+          <img id="mobileLangFlagImg" src="" alt="" class="lang-flag-img" />
+        </button>
+        <div class="nav-lang-menu nav-lang-menu--mobile" id="mobileLangMenu">
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('en', event)" data-lang="en">
+            <img src="assets/flag-en.svg" alt="EN" class="lang-flag-img" />
+          </button>
+          <button class="lang-menu-item lang-menu-item--icon" onclick="selectLang('nl', event)" data-lang="nl">
+            <img src="assets/flag-nl.svg" alt="NL" class="lang-flag-img" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+      <span class="ham-line ham-top"></span>
+      <span class="ham-line ham-mid"></span>
+      <span class="ham-line ham-bot"></span>
+    </button>
+  </div>
+</div>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
+        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
+        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
+        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+      </div>
+    </div>
+  </div>
+  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
+  <div class="nav-drop">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel">
+        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        <a href="company.html" data-i18n="nav.company">Company</a>
+      </div>
+    </div>
+  </div>
+  <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <a href="login.html" class="btn-hero-secondary" style="justify-content:center" data-i18n="nav.signin">Sign in</a>
+    <a href="contact.html" class="btn-hero-primary" style="justify-content:center" data-i18n="nav.cta">Contact sales</a>
+  </div>
+</div>
+</nav>
+
+<!-- REGISTER PAGE -->
+<div class="reg-page">
+  <div class="reg-page-inner">
+  <div class="reg-card">
+
+    <!-- Step indicator -->
+    <div class="reg-steps">
+      <div class="reg-step active" data-step="1"></div>
+      <div class="reg-step" data-step="2"></div>
+      <div class="reg-step" data-step="3"></div>
+    </div>
+
+    <div class="reg-form-wrap">
+
+      <!-- Step 1: Business info -->
+      <div class="reg-panel active" id="panel-1">
+        <h2 class="reg-form-title" style="margin-bottom: 32px;" data-i18n="reg.step1_title">Bedrijfsinformatie</h2>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-storename" data-i18n="reg.storename_label">Bedrijfsnaam</label>
+          <input class="reg-input" type="text" id="reg-storename" placeholder="Pizzeria Roma" data-i18n-ph="reg.storename_ph" autocomplete="organization" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-kvk" data-i18n="reg.kvk_label">KvK-nummer</label>
+          <input class="reg-input" type="text" id="reg-kvk" placeholder="12345678" data-i18n-ph="reg.kvk_ph" autocomplete="off" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-address" data-i18n="reg.address_label">Adres van je bedrijf</label>
+          <div class="reg-address-wrap">
+            <input class="reg-input" type="text" id="reg-address" placeholder="Bijv. Ceintuurbaan" data-i18n-ph="reg.address_ph" autocomplete="off" />
+            <div class="reg-address-suggestions" id="reg-address-suggestions"></div>
+          </div>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-delivery-method" data-i18n="reg.delivery_label">Gewenste bestelmogelijkheden</label>
+          <div class="reg-select-wrap">
+            <select class="reg-select" id="reg-delivery-method">
+              <option value="" disabled selected data-i18n="reg.delivery_select">Selecteer...</option>
+              <option value="both" data-i18n="reg.delivery_both">Bezorgen en afhalen</option>
+              <option value="delivery" data-i18n="reg.delivery_delivery">Alleen bezorgen</option>
+              <option value="pickup" data-i18n="reg.delivery_pickup">Alleen afhalen</option>
+            </select>
+          </div>
+        </div>
+        <div class="reg-actions">
+          <button class="reg-btn-next" onclick="goToStep(2)" style="width: 100%; justify-content: center;">
+            <span data-i18n="reg.continue">Doorgaan</span>
+            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Owner info + account -->
+      <div class="reg-panel" id="panel-2">
+        <h2 class="reg-form-title" style="margin-bottom: 32px;" data-i18n="reg.step2_title">Je Opining-account maken</h2>
+
+        <div class="reg-field">
+          <label class="reg-label" for="reg-firstname-s1" data-i18n="reg.firstname_label">Voornaam</label>
+          <input class="reg-input" type="text" id="reg-firstname-s1" placeholder="Thomas" data-i18n-ph="reg.firstname_ph" autocomplete="given-name" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-lastname-s1" data-i18n="reg.lastname_label">Achternaam</label>
+          <input class="reg-input" type="text" id="reg-lastname-s1" placeholder="van der Berg" data-i18n-ph="reg.lastname_ph" autocomplete="family-name" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-email" data-i18n="reg.email_label">E-mailadres</label>
+          <input class="reg-input" type="email" id="reg-email" placeholder="julia@example.com" data-i18n-ph="reg.email_ph" autocomplete="email" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-phone" data-i18n="reg.phone_label">Contactnummer</label>
+          <input class="reg-input" type="tel" id="reg-phone" placeholder="06 12345678" data-i18n-ph="reg.phone_ph" autocomplete="tel" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-password" data-i18n="reg.password_label">Wachtwoord</label>
+          <div class="reg-input-wrap">
+            <input class="reg-input" type="password" id="reg-password" autocomplete="new-password" />
+            <button class="reg-eye" id="reg-eye-btn" type="button" aria-label="Wachtwoord tonen" data-i18n-aria="reg.eye_aria" onclick="toggleRegPassword()">
+              <svg id="reg-eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12C1 12 5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-password2" data-i18n="reg.password2_label">Bevestig wachtwoord</label>
+          <div class="reg-input-wrap">
+            <input class="reg-input" type="password" id="reg-password2" autocomplete="new-password" />
+            <button class="reg-eye" id="reg-eye-btn2" type="button" aria-label="Wachtwoord tonen" data-i18n-aria="reg.eye_aria" onclick="toggleRegPassword2()">
+              <svg id="reg-eye-icon2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12C1 12 5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="reg-actions">
+          <button class="reg-btn-next" onclick="goToStep(3)" style="width: 100%; justify-content: center;">
+            <span data-i18n="reg.continue">Doorgaan</span>
+            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Activate account -->
+      <div class="reg-panel" id="panel-3">
+        <h2 class="reg-form-title" style="margin-bottom: 24px;" data-i18n="reg.step3_title">Activeer je account</h2>
+
+        <div class="pay-options-list">
+        <!-- SEPA option -->
+        <div class="pay-option-wrap">
+          <div class="pay-option selected" id="pay-opt-sepa" onclick="selectPayment('sepa')">
+            <div class="pay-radio">
+              <svg class="radio-on" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#0172AF"/><circle cx="12" cy="12" r="4" fill="white"/></svg>
+              <svg class="radio-off" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11.5" stroke="#CDCDCD"/></svg>
+            </div>
+            <div class="pay-option-label">
+              <div class="pay-option-name" data-i18n="reg.pay_sepa_name">Incasso</div>
+            </div>
+            <div class="pay-option-icons">
+              <img src="assets/payment-methods/SEPA-Register.png" alt="SEPA" height="24">
+            </div>
+          </div>
+          <div class="pay-dropdown" id="pay-drop-sepa">
+            <p class="pay-dropdown-text" data-i18n="reg.pay_sepa_desc">Je wordt omgeleid naar SEPA om je aankoop af te ronden.</p>
+          </div>
+        </div>
+
+        <!-- Creditcard option -->
+        <div class="pay-option-wrap">
+          <div class="pay-option" id="pay-opt-card" onclick="selectPayment('card')">
+            <div class="pay-radio">
+              <svg class="radio-on" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#0172AF"/><circle cx="12" cy="12" r="4" fill="white"/></svg>
+              <svg class="radio-off" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11.5" stroke="#CDCDCD"/></svg>
+            </div>
+            <div class="pay-option-label">
+              <div class="pay-option-name" data-i18n="reg.pay_card_name">Creditcard</div>
+            </div>
+            <div class="pay-option-icons">
+              <img src="assets/payment-methods/Visa-Register.png" alt="Visa" height="24">
+              <img src="assets/payment-methods/MasterCard-Register.png" alt="Mastercard" height="24">
+            </div>
+          </div>
+          <div class="pay-dropdown" id="pay-drop-card">
+            <p class="pay-dropdown-text" data-i18n="reg.pay_card_desc">Je wordt omgeleid naar Creditcard om je aankoop af te ronden.</p>
+          </div>
+        </div>
+        </div><!-- /.pay-options-list -->
+
+        <div class="reg-field" id="reg-holder-field" style="margin-top: 20px;">
+          <label class="reg-label" for="reg-holder" data-i18n="reg.holder_label">Naam rekeninghouder</label>
+          <input class="reg-input" type="text" id="reg-holder" name="account_holder" placeholder="Voor- en achternaam" data-i18n-ph="reg.holder_ph" autocomplete="off" />
+        </div>
+
+        <div class="reg-field" id="reg-iban-field" style="margin-top: 20px;">
+          <label class="reg-label" for="reg-iban" data-i18n="reg.iban_label">IBAN</label>
+          <input class="reg-input" type="text" id="reg-iban" placeholder="NL00 BANK 0000 0000 00" data-i18n-ph="reg.iban_ph" autocomplete="off" />
+          <input type="hidden" id="reg-bic" name="bic" />
+          <p id="reg-bic-hint" style="display:none; font-size:13px; color:var(--muted); margin-top:8px; letter-spacing:-0.01em;"></p>
+        </div>
+
+        <div class="reg-field" style="margin-top: 20px;">
+          <label class="reg-label" for="reg-btw"><span data-i18n="reg.btw_label">BTW-nummer</span> <span style="color: var(--muted); font-weight: 400;" data-i18n="reg.btw_optional">(optioneel)</span></label>
+          <input class="reg-input" type="text" id="reg-btw" placeholder="NL000000000B01" data-i18n-ph="reg.btw_ph" autocomplete="off" />
+        </div>
+
+        <div class="reg-actions" style="margin-top: 24px;">
+          <button class="reg-btn-next" onclick="goToStep(4)" style="width: 100%; justify-content: center;">
+            <span data-i18n="reg.activate_btn">Activeer je account</span>
+            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p style="font-size:14px; color:var(--muted); text-align:center; margin-top:16px; line-height:1.6; letter-spacing:-0.01em; padding: 0 24px;">
+          <span data-i18n="reg.billing_note_pre">Betaling van €35 per maand incl. btw start vanaf</span> <span id="start-date"></span>. <span data-i18n="reg.billing_note_post">Elk moment opzegbaar.</span>
+        </p>
+      </div>
+
+      <!-- Success -->
+      <div class="reg-panel" id="panel-4">
+        <div class="reg-success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12.5L9.5 18L20 7" stroke="#0172AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="reg-form-title" id="reg-success-title" style="text-align:center; margin-bottom: 12px;">Welkom!</h2>
+        <p class="reg-success-text" data-i18n-html="reg.success_text">
+          Uw account is aangemaakt en u kunt nu inloggen in je account. Mocht je vragen hebben kun je ons altijd bereiken via WhatsApp of telefoon op <strong>+31 10 307 2651</strong>.
+        </p>
+        <div class="reg-success-cta">
+          <a href="index.html" class="btn-primary" data-i18n="reg.success_cta">Ga naar uw dashboard</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="reg-footer">
+  <span>© 2026 Opining</span>
+  <a href="privacy.html" data-i18n="cs.footer_privacy">Privacy en voorwaarden</a>
+</div>
+
+<script>
+  document.getElementById('reg-password').addEventListener('input', function() {
+    document.getElementById('reg-eye-btn').style.display = this.value ? 'flex' : 'none';
+  });
+  document.getElementById('reg-password2').addEventListener('input', function() {
+    document.getElementById('reg-eye-btn2').style.display = this.value ? 'flex' : 'none';
+  });
+
+  function toggleRegPassword() {
+    var inp = document.getElementById('reg-password');
+    var icon = document.getElementById('reg-eye-icon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+      inp.type = 'password';
+      icon.innerHTML = '<path d="M1 12C1 12 5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>';
+    }
+  }
+
+  function toggleRegPassword2() {
+    var inp = document.getElementById('reg-password2');
+    var icon = document.getElementById('reg-eye-icon2');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+      inp.type = 'password';
+      icon.innerHTML = '<path d="M1 12C1 12 5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>';
+    }
+  }
+
+  window.regSetSuccessTitle = function() {
+    var el = document.getElementById('reg-success-title');
+    if (!el) return;
+    var lang = localStorage.getItem('lang') || 'nl';
+    var t = (window.TRANSLATIONS && window.TRANSLATIONS[lang]) || {};
+    var template = t['reg.success_title_template'] || 'Welkom, {name}';
+    var name = document.getElementById('reg-storename').value.trim();
+    el.textContent = name ? template.replace('{name}', name) : template.replace(', {name}', '').replace(' {name}', '');
+  };
+
+  window.regSetStartDate = function() {
+    var el = document.getElementById('start-date');
+    if (!el) return;
+    var lang = localStorage.getItem('lang') || 'nl';
+    var monthsByLang = {
+      nl: ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],
+      en: ['January','February','March','April','May','June','July','August','September','October','November','December']
+    };
+    var months = monthsByLang[lang] || monthsByLang.nl;
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    el.textContent = lang === 'en'
+      ? months[next.getMonth()] + ' ' + next.getDate() + ', ' + next.getFullYear()
+      : next.getDate() + ' ' + months[next.getMonth()] + ' ' + next.getFullYear();
+  };
+  window.regSetStartDate();
+
+  var selectedPayment = 'sepa';
+
+  function openDropdown(el) {
+    el.style.maxHeight = el.scrollHeight + 48 + 'px';
+    el.style.opacity = '1';
+    el.style.paddingTop = '24px';
+    el.style.paddingBottom = '24px';
+  }
+
+  function closeDropdown(el) {
+    el.style.maxHeight = '0';
+    el.style.opacity = '0';
+    el.style.paddingTop = '0';
+    el.style.paddingBottom = '0';
+  }
+
+  function selectPayment(method) {
+    selectedPayment = method;
+    document.querySelectorAll('.pay-option').forEach(function(o) { o.classList.remove('selected'); });
+    document.querySelectorAll('.pay-dropdown').forEach(function(d) { closeDropdown(d); });
+    document.getElementById('pay-opt-' + method).classList.add('selected');
+    var drop = document.getElementById('pay-drop-' + method);
+    drop.offsetHeight; // force reflow so transition has a painted from-state
+    openDropdown(drop);
+    ['reg-holder-field', 'reg-iban-field'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = (method === 'sepa') ? '' : 'none';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var sepa = document.getElementById('pay-drop-sepa');
+    sepa.style.transition = 'none';
+    sepa.style.maxHeight = '200px';
+    sepa.style.opacity = '1';
+    sepa.style.paddingTop = '24px';
+    sepa.style.paddingBottom = '24px';
+    document.getElementById('pay-opt-sepa').classList.add('selected');
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        sepa.style.transition = '';
+      });
+    });
+
+    // #step2 or #step3 skips straight to that panel for preview
+    var hash = window.location.hash;
+    var stepParam = hash === '#step2' ? '2' : hash === '#step3' ? '3' : null;
+    if (stepParam === '2' || stepParam === '3') {
+      var target = parseInt(stepParam);
+      var panels = document.querySelectorAll('.reg-panel');
+      var steps = document.querySelectorAll('.reg-step');
+      panels.forEach(function(p) { p.style.display = 'none'; });
+      steps.forEach(function(s, i) {
+        s.classList.remove('active');
+        if (i < target - 1) s.classList.add('done');
+      });
+      document.getElementById('panel-' + target).style.display = 'block';
+      if (steps[target - 1]) steps[target - 1].classList.add('active');
+      currentStep = target;
+    }
+  });
+
+  var currentStep = 1;
+
+  function goToStep(step) {
+    if (step > currentStep) {
+      if (currentStep === 2) {
+        var email = document.getElementById('reg-email').value.trim();
+        if (!email || !email.includes('@')) {
+          shake(document.getElementById('reg-email'));
+          return;
+        }
+        var pw = document.getElementById('reg-password').value;
+        if (!pw || pw.length < 8) {
+          shake(document.getElementById('reg-password'));
+          return;
+        }
+        var pw2 = document.getElementById('reg-password2').value;
+        if (pw2 !== pw) {
+          shake(document.getElementById('reg-password2'));
+          return;
+        }
+      }
+    }
+
+    var steps = document.querySelectorAll('.reg-step');
+    if (steps[currentStep - 1]) {
+      steps[currentStep - 1].classList.remove('active');
+      if (step > currentStep) steps[currentStep - 1].classList.add('done');
+    }
+
+    document.getElementById('panel-' + currentStep).classList.remove('active');
+    document.getElementById('panel-' + step).classList.add('active');
+
+    if (steps[step - 1]) {
+      steps[step - 1].classList.remove('done');
+      steps[step - 1].classList.add('active');
+    }
+
+    currentStep = step;
+
+    if (step === 4) {
+      document.querySelector('.reg-steps').style.display = 'none';
+      window.regSetSuccessTitle();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  (function() {
+    var addressInput = document.getElementById('reg-address');
+    var suggestionsBox = document.getElementById('reg-address-suggestions');
+    var debounceTimer = null;
+    var currentController = null;
+    var highlightedIndex = -1;
+
+    function closeSuggestions() {
+      suggestionsBox.classList.remove('open');
+      suggestionsBox.innerHTML = '';
+      highlightedIndex = -1;
+    }
+
+    function updateHighlight(items) {
+      items.forEach(function(it, i) {
+        it.classList.toggle('highlighted', i === highlightedIndex);
+      });
+    }
+
+    function renderSuggestions(docs) {
+      suggestionsBox.innerHTML = '';
+      highlightedIndex = -1;
+      if (!docs.length) { closeSuggestions(); return; }
+      docs.forEach(function(doc) {
+        var item = document.createElement('div');
+        item.className = 'reg-address-suggestion';
+        item.textContent = doc.weergavenaam;
+        item.addEventListener('mousedown', function(e) {
+          e.preventDefault();
+          addressInput.value = doc.weergavenaam;
+          closeSuggestions();
+        });
+        suggestionsBox.appendChild(item);
+      });
+      suggestionsBox.classList.add('open');
+    }
+
+    function fetchSuggestions(query) {
+      if (currentController) currentController.abort();
+      currentController = new AbortController();
+      var url = 'https://api.pdok.nl/bzk/locatieserver/search/v3_1/suggest?q=' + encodeURIComponent(query) + '&fq=type:adres&rows=6';
+      fetch(url, { signal: currentController.signal })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          var docs = (data.response && data.response.docs) || [];
+          renderSuggestions(docs);
+        })
+        .catch(function() {});
+    }
+
+    addressInput.addEventListener('input', function() {
+      var query = this.value.trim();
+      clearTimeout(debounceTimer);
+      if (query.length < 3) { closeSuggestions(); return; }
+      debounceTimer = setTimeout(function() { fetchSuggestions(query); }, 250);
+    });
+
+    addressInput.addEventListener('keydown', function(e) {
+      var items = suggestionsBox.querySelectorAll('.reg-address-suggestion');
+      if (!suggestionsBox.classList.contains('open') || !items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        highlightedIndex = Math.min(highlightedIndex + 1, items.length - 1);
+        updateHighlight(items);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        highlightedIndex = Math.max(highlightedIndex - 1, 0);
+        updateHighlight(items);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (highlightedIndex >= 0 && items[highlightedIndex]) {
+          addressInput.value = items[highlightedIndex].textContent;
+        }
+        closeSuggestions();
+      } else if (e.key === 'Escape') {
+        closeSuggestions();
+      }
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!addressInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+        closeSuggestions();
+      }
+    });
+  })();
+
+  // Derive the bank's BIC from a Dutch IBAN in the background.
+  // For NL IBANs the 4-letter bank code (positions 5-8) maps deterministically to a BIC.
+  var NL_BANK_BIC = {
+    ABNA: ['ABN AMRO', 'ABNANL2A'],       ABNC: ['ABN AMRO Clearing', 'ABNCNL2A'],
+    ADYB: ['Adyen', 'ADYBNL2A'],          ASNB: ['ASN Bank', 'ASNBNL21'],
+    ATBA: ['Amsterdam Trade Bank', 'ATBANL2A'], BCIT: ['Intesa Sanpaolo', 'BCITNL2A'],
+    BITS: ['Yoursafe', 'BITSNL2A'],       BKCH: ['Bank of China', 'BKCHNL2R'],
+    BNGH: ['BNG Bank', 'BNGHNL2G'],       BNPA: ['BNP Paribas', 'BNPANL2A'],
+    BOFA: ['Bank of America', 'BOFANLNX'], BUNQ: ['bunq', 'BUNQNL2A'],
+    CITI: ['Citibank', 'CITINL2X'],       COBA: ['Commerzbank', 'COBANL2X'],
+    DEUT: ['Deutsche Bank', 'DEUTNL2N'],  DHBN: ['DHB Bank', 'DHBNNL2R'],
+    DNIB: ['NIBC', 'DNIBNL2G'],           FBHL: ['Credit Europe Bank', 'FBHLNL2A'],
+    FVLB: ['Van Lanschot', 'FVLBNL22'],   HAND: ['Handelsbanken', 'HANDNL2A'],
+    HSBC: ['HSBC', 'HSBCNL2A'],           ICBK: ['ICBC', 'ICBKNL2A'],
+    INGB: ['ING', 'INGBNL2A'],            ISBK: ['Isbank', 'ISBKNL2A'],
+    KNAB: ['Knab', 'KNABNL2H'],           KRED: ['KBC Bank', 'KREDNL2X'],
+    LOYD: ['Lloyds Bank', 'LOYDNL2A'],    MHCB: ['Mizuho Bank', 'MHCBNL2A'],
+    MOYO: ['Moneyou', 'MOYONL21'],        NNBA: ['Nationale-Nederlanden', 'NNBANL2G'],
+    NWAB: ['Ned. Waterschapsbank', 'NWABNL2G'], RABO: ['Rabobank', 'RABONL2U'],
+    RBRB: ['RegioBank', 'RBRBNL21'],      SNSB: ['SNS Bank', 'SNSBNL2A'],
+    TRIO: ['Triodos Bank', 'TRIONL2U'],   ZWLB: ['Zwitserleven', 'ZWLBNL21']
+  };
+
+  function detectBic() {
+    var ibanEl = document.getElementById('reg-iban');
+    var bicEl = document.getElementById('reg-bic');
+    var hintEl = document.getElementById('reg-bic-hint');
+    if (!ibanEl || !bicEl || !hintEl) return;
+    var raw = (ibanEl.value || '').toUpperCase().replace(/[\s]/g, '');
+    var match = null;
+    if (/^NL\d{2}[A-Z]{4}/.test(raw)) {
+      match = NL_BANK_BIC[raw.substring(4, 8)] || null;
+    }
+    if (match) {
+      bicEl.value = match[1];
+      hintEl.textContent = '✓ ' + match[0] + ' · BIC ' + match[1];
+      hintEl.style.display = '';
+    } else {
+      bicEl.value = '';
+      hintEl.textContent = '';
+      hintEl.style.display = 'none';
+    }
+  }
+
+  (function() {
+    var ibanEl = document.getElementById('reg-iban');
+    if (ibanEl) ibanEl.addEventListener('input', detectBic);
+  })();
+
+  function shake(el) {
+    el.style.borderColor = '#ef4444';
+    el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.1)';
+    el.focus();
+    setTimeout(function() {
+      el.style.borderColor = '';
+      el.style.boxShadow = '';
+    }, 2000);
+  }
+
+  document.querySelectorAll('.reg-input').forEach(function(inp) {
+    inp.addEventListener('input', function() {
+      this.style.borderColor = '';
+      this.style.boxShadow = '';
+    });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && currentStep < 4) goToStep(currentStep + 1);
+  });
+</script>
+
+</body>
+</html>

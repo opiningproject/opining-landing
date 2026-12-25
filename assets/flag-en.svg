@@ -1,0 +1,39 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_278_164)">
+<mask id="mask0_278_164" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+<path d="M200 400C310.457 400 400 310.457 400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200C0 310.457 89.5431 400 200 400Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_278_164)">
+<path d="M-102.33 -25.0095H502.33V424.515H-102.33V-25.0095Z" fill="#00247D"/>
+</g>
+<mask id="mask1_278_164" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+<path d="M200 400C310.457 400 400 310.457 400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200C0 310.457 89.5431 400 200 400Z" fill="white"/>
+</mask>
+<g mask="url(#mask1_278_164)">
+<path d="M434.64 424.513L199.999 250.008L-34.8079 424.513H-102.33V374.135L132.397 199.752L-102.33 25.1325V-25.0095H-34.8059L199.999 149.493L434.643 -25.0095H502.33V25.1249L267.602 199.752L502.33 374.124V424.513H434.64Z" fill="white"/>
+</g>
+<mask id="mask2_278_164" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+<path d="M200 400C310.457 400 400 310.457 400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200C0 310.457 89.5431 400 200 400Z" fill="white"/>
+</mask>
+<g mask="url(#mask2_278_164)">
+<path d="M-57.3415 424.513H-102.33L177.632 215.125L-102.33 8.49648V-25.0095L178.339 182.351L457.26 -25.0095H502.33L221.594 182.409L502.33 391.007V424.513L223.397 215.861L-57.3415 424.513Z" fill="#CF142B"/>
+</g>
+<mask id="mask3_278_164" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+<path d="M200 400C310.457 400 400 310.457 400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200C0 310.457 89.5431 400 200 400Z" fill="white"/>
+</mask>
+<g mask="url(#mask3_278_164)">
+<path d="M254.883 438H145.118V254.634H-129.296V144.87H145.118V-34H254.883V144.87H529.297V254.634H254.883V438Z" fill="white"/>
+</g>
+<mask id="mask4_278_164" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+<path d="M200 400C310.457 400 400 310.457 400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200C0 310.457 89.5431 400 200 400Z" fill="white"/>
+</mask>
+<g mask="url(#mask4_278_164)">
+<path d="M232.93 438H167.07V232.682H-129.296V166.823H167.07V-34H232.93V166.823H529.297V232.682H232.93V438Z" fill="#CF142B"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_278_164">
+<rect width="400" height="400" fill="white"/>
+</clipPath>
+</defs>
+</svg>
