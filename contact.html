@@ -10,20 +10,6 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/nav.js" defer></script>
   <style>
-    /* ── BACKGROUND COLUMN GRID ── */
-    .reg-bg-grid {
-      position: fixed;
-      top: 0; bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(100%, var(--max-w));
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .reg-bg-grid > div:nth-child(2) { border-left: 1px solid #E5EDF5; }
-    .reg-bg-grid > div:nth-child(3) { border-left: 1px solid #E5EDF5; border-right: 1px solid #E5EDF5; }
 
     /* ── TRANSPARENT NAV ── */
     nav {
@@ -330,17 +316,6 @@
       .reg-step { padding: 16px 6px 14px; }
       .reg-step-label { font-size: 11px; }
       /* 2 stripes aligned with card edges */
-      .reg-bg-grid > div { border: none !important; }
-      .reg-bg-grid::before,
-      .reg-bg-grid::after {
-        content: '';
-        position: absolute;
-        top: 0; bottom: 0;
-        width: 1px;
-        background: #E5EDF5;
-      }
-      .reg-bg-grid::before { left: 24px; }
-      .reg-bg-grid::after { right: 24px; }
     }
 
     /* ── CALENDAR ── */
@@ -442,12 +417,7 @@
   </style>
 </head>
 <body>
-<div class="container-border"></div>
 
-<!-- BACKGROUND COLUMN LINES -->
-<div class="reg-bg-grid" aria-hidden="true">
-  <div></div><div></div><div></div><div></div>
-</div>
 
 <!-- NAV -->
 <nav>

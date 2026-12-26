@@ -99,13 +99,6 @@
     .section-title.center { text-align: center; }
 
     /* ── FEATURES GRID ── */
-    .features-top { padding-bottom: 80px; background: #fff; }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      margin: 0;
-    }
     .feature-card {
       display: flex; flex-direction: column; gap: 16px;
       padding: 32px;
@@ -667,8 +660,6 @@
       .hero-inner { padding: 0; }
 
       .section-title { margin-bottom: 24px; }
-      .features-top { padding-left: 0; padding-right: 0; padding-bottom: 80px; }
-      .features-grid { grid-template-columns: 1fr; }
       .feature-card { padding: 32px 0; }
       .feature-card:nth-child(n+2) { border-left: none; }
 
@@ -708,7 +699,6 @@
     }
 
     @media (max-width: 480px) {
-      .features-grid { grid-template-columns: 1fr; gap: 28px; }
       .kf-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 32px; }
     }
@@ -774,6 +764,80 @@
       .feat-visual--hardware img { height: 200px; }
     }
     @media (max-width: 768px) and (max-height: 660px) { .feat-row { position: static; min-height: 0; } }
+
+    /* ── ALSO IN OPINING ── */
+    .also { padding: 88px 0 80px; background: #fff; overflow: hidden; }
+    .also-head { max-width: var(--max-w); margin: 0 auto 28px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .also-head h2 { font-size: 32px; font-weight: 500; line-height: 1.25; letter-spacing: -0.06em; }
+    .also-arrows { display: flex; gap: 8px; }
+    .also-arrow { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; color: #000; border: 1px solid #e5e7eb; border-radius: 50%; cursor: pointer; transition: opacity .2s; }
+    .also-arrow:disabled { opacity: .35; cursor: default; }
+    /* starts in line with the page, runs off the right edge of the screen */
+    .also-track { --side: max(24px, calc(50% - 576px)); position: relative; z-index: 51; display: flex; gap: 24px; padding: 6px var(--side); scroll-padding: 0 var(--side); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .also-track::-webkit-scrollbar { display: none; }
+    .also-card { flex: 0 0 340px; height: 420px; display: flex; flex-direction: column; align-items: flex-start; padding: 32px 32px 0; border-radius: 16px; overflow: hidden; scroll-snap-align: start; transition: transform .25s; }
+    .also-card h3 { font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: -0.03em; }
+    .also-card--brown { background: #2f2621; color: #fff; }
+    .also-card--dark { background: #222; color: #fff; }
+    .also-card--sand { background: #ddd4c8; color: #2b2622; }
+    .also-card--green { background: #cfdcc6; color: #1f2a1c; }
+    .also-go { width: 32px; height: 32px; margin-top: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(0,0,0,.09); transition: transform .25s; }
+    .also-card--brown .also-go, .also-card--dark .also-go { background: rgba(255,255,255,.18); }
+    @media (hover: hover) { .also-card:hover { transform: scale(1.01); } .also-card:hover .also-go { transform: rotate(-45deg); } }
+    .also-art { width: 100%; flex: 1; min-height: 0; margin-top: 24px; display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; letter-spacing: -0.02em; }
+    .also-art b { font-weight: 600; }
+    .also-art small { font-size: 12px; color: #6b7280; }
+    .also-art em, .also-art i { font-style: normal; }
+    .also-mail { flex: 1; background: #fff; color: #000; border-radius: 18px 18px 0 0; overflow: hidden; text-align: center; }
+    .also-mail-top { padding: 12px; }
+    .also-mail-top img { height: 24px; display: block; margin: 0 auto; }
+    .also-mail-img { width: 100%; height: 84px; object-fit: cover; display: block; }
+    .also-mail-body { padding: 12px 14px 20px; }
+    .also-mail-body b { display: block; font-size: 15px; }
+    .also-mail-body small { display: block; margin: 2px 0 10px; }
+    .also-pill { display: inline-block; padding: 7px 18px; background: #0b0b0b; color: #fff; border-radius: 999px; font-weight: 500; font-size: 12px; }
+    .also-panel { padding: 16px; background: #fff; color: #000; border-radius: 18px; }
+    .also-panel--cut { flex: 1; padding-bottom: 0; border-radius: 18px 18px 0 0; }
+    .also-switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #eee; }
+    .also-switch i { width: 34px; height: 20px; flex-shrink: 0; border-radius: 999px; background: #0b0b0b; position: relative; }
+    .also-switch i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+    .also-dish { display: flex; align-items: center; gap: 12px; }
+    .also-dish + .also-dish { margin-top: 12px; }
+    .also-dish img { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+    .also-dish b, .also-dish small { display: block; }
+    .also-dish em { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: #e2a84b; font-size: 11px; font-weight: 500; }
+    .also-label { display: block; margin: 14px 0 8px; }
+    .also-opt { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+    .also-opt small { margin-left: auto; }
+    .also-opt i { width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid #cfcfcf; border-radius: 6px; color: #fff; display: flex; align-items: center; justify-content: center; }
+    .also-opt.on i { background: #0b0b0b; border-color: #0b0b0b; }
+    .also-opt svg { width: 12px; height: 12px; }
+    .also-stats { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 32px; padding: 18px; border: 1px solid #3a3a3a; border-radius: 18px; background: #2c2c2c; }
+    .also-stats small { color: #b5b5b5; }
+    .also-stats > b { font-size: 26px; line-height: 1.3; letter-spacing: -0.04em; }
+    .also-bars { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
+    .also-bars i { flex: 1; border-radius: 6px; background: #585858; }
+    .also-bars .top { background: #fff; }
+    .also-days { display: flex; gap: 8px; margin-top: 8px; font-size: 11px; color: #b5b5b5; text-align: center; }
+    .also-days span { flex: 1; }
+    .also-person { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #fff; color: #000; border-radius: 16px; }
+    .also-person + .also-person { margin-top: 8px; }
+    .also-person:nth-child(2) { opacity: .75; }
+    .also-person:nth-child(3) { opacity: .5; }
+    .also-person small { margin-left: auto; color: #4b5563; }
+    .also-person i, .also-driver i { width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #1f2a1c; color: #fff; font-size: 11px; font-weight: 500; }
+    .also-map { position: relative; flex: 1; min-height: 0; margin-bottom: 32px; border-radius: 18px; overflow: hidden; background: #3b312b; }
+    .also-map > svg { display: block; width: 100%; }
+    .also-driver { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; color: #000; border-radius: 14px; }
+    .also-driver i { background: #2f2621; }
+    .also-driver b, .also-driver small { display: block; line-height: 1.35; }
+    .also-driver em { margin-left: auto; padding: 2px 9px; border-radius: 999px; background: #dcefd8; color: #1d5a2a; font-size: 11px; font-weight: 500; }
+    @media (max-width: 768px) {
+      .also { padding: 56px 0; }
+      .also-head h2 { font-size: 26px; }
+      .also-track { gap: 14px; }
+      .also-card { flex-basis: 292px; padding: 26px 24px 0; }
+    }
 
     /* ── HIW TERMINAL ILLUSTRATION ── */
     .hiw-term-wrap {
@@ -851,7 +915,6 @@
   </style>
 </head>
 <body>
-<div class="container-border"></div>
 
 
 <!-- NAV -->
@@ -1144,60 +1207,83 @@
   </div>
 </div>
 
-<!-- ALL IN ONE FEATURES -->
-<section class="features-top">
-  <div class="section-inner">
-    <div class="badge" data-i18n="features.badge">Ontworpen om te converteren</div>
-    <div class="section-title" data-i18n="features.title">Your website could be driving more online sales.</div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon-box">
-          <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_1243_503)">
-<path d="M11.5 5.75C12.8807 5.75 14 4.63071 14 3.25C14 1.86929 12.8807 0.75 11.5 0.75C10.1193 0.75 9 1.86929 9 3.25C9 4.63071 10.1193 5.75 11.5 5.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.5 8.25H14C15.6569 8.25 17 9.59315 17 11.25C17 11.8023 16.5523 12.25 16 12.25H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M5.5 9.75C6.88071 9.75 8 8.63071 8 7.25C8 5.86929 6.88071 4.75 5.5 4.75C4.11929 4.75 3 5.86929 3 7.25C3 8.63071 4.11929 9.75 5.5 9.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<mask id="mask0_1243_503" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="11" width="11" height="6">
-<path d="M0 14.75C0 13.0931 1.34315 11.75 3 11.75H8C9.65685 11.75 11 13.0931 11 14.75V15.75C11 16.3023 10.5523 16.75 10 16.75H1C0.447715 16.75 0 16.3023 0 15.75V14.75Z" fill="white"/>
-</mask>
-<g mask="url(#mask0_1243_503)">
-<path d="M0 14.75C0 13.0931 1.34315 11.75 3 11.75H8C9.65685 11.75 11 13.0931 11 14.75V15.75C11 16.3023 10.5523 16.75 10 16.75H1C0.447715 16.75 0 16.3023 0 15.75V14.75Z" stroke="currentColor" stroke-width="3"/>
-</g>
-</g>
-<defs>
-<clipPath id="clip0_1243_503">
-<rect width="18" height="17" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<!-- ALSO IN OPINING -->
+<section class="also">
+  <div class="also-head">
+    <h2 data-i18n="also.title">Ook in Opining</h2>
+    <div class="also-arrows"><button type="button" class="also-arrow" data-step="-1" aria-label="Vorige" data-i18n-aria="aria.prev"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button><button type="button" class="also-arrow" data-step="1" aria-label="Volgende" data-i18n-aria="aria.next"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="also-track">
+      <a class="also-card also-card--brown" href="binnenkort.html#campagnes">
+        <h3 data-i18n="also.c1">Stuur je klanten een e-mail met een actie</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <div class="also-mail">
+            <div class="also-mail-top"><img src="assets/biryani-house-logo.png" alt="" /></div>
+            <img class="also-mail-img" src="assets/plat-biryani.jpg" alt="" />
+            <div class="also-mail-body"><b data-i18n="also.mail_h">We hebben je gemist!</b><small data-i18n="also.mail_p">Dit weekend € 5 korting op je bestelling.</small><span class="also-pill" data-i18n="also.mail_b">Bestel nu</span></div>
+          </div>
         </div>
-        <div class="feature-card-body">
-          <h4 data-i18n="features.f1_title">Turn more visitors into paying customers</h4>
-          <p data-i18n="features.f1_desc">Opining is designed to turn browsers into buyers, just like the top restaurant brands.</p>
+      </a>
+      <a class="also-card also-card--sand" href="binnenkort.html">
+        <h3 data-i18n="also.c2">Zet zelf acties en kortingen aan</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <div class="also-panel">
+            <div class="also-switch"><b data-i18n="also.deal">Bestel 1, krijg 1 gratis</b><i></i></div>
+            <div class="also-dish"><img src="assets/plat-biryani.jpg" alt="" /><div><b>Chicken Biryani</b><small data-i18n="also.p1">€ 16,50</small><em data-i18n="also.free">1 gratis</em></div></div>
+            <div class="also-dish"><img src="assets/plat-curry.jpg" alt="" /><div><b>Chicken Tikka Biryani</b><small data-i18n="also.p2">€ 17,95</small><em data-i18n="also.free">1 gratis</em></div></div>
+          </div>
         </div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-box">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_32569_1521)"><path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z" stroke="currentColor" stroke-width="1.6875" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1.125V3.375M9 14.625V16.875M1.125 9H3.375M14.625 9H16.875M3.29625 3.29625L4.8825 4.8825M13.1175 13.1175L14.7037 14.7037M3.29625 14.7037L4.8825 13.1175M13.1175 4.8825L14.7037 3.29625" stroke="currentColor" stroke-width="1.6875" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_32569_1521"><rect width="18" height="18" fill="white"/></clipPath></defs></svg>
+      </a>
+      <a class="also-card also-card--dark" href="binnenkort.html">
+        <h3 data-i18n="also.c3">Zie in één oogopslag hoe je zaak draait</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <div class="also-stats">
+            <small data-i18n="also.week">Omzet deze week</small>
+            <b data-i18n="also.sales">€ 2.335</b>
+            <div class="also-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:63%"></i><i style="height:86%"></i><i class="top" style="height:100%"></i><i style="height:74%"></i></div>
+            <div class="also-days"><span data-i18n="also.d0">ma</span><span data-i18n="also.d1">di</span><span data-i18n="also.d2">wo</span><span data-i18n="also.d3">do</span><span data-i18n="also.d4">vr</span><span data-i18n="also.d5">za</span><span data-i18n="also.d6">zo</span></div>
+          </div>
         </div>
-        <div class="feature-card-body">
-          <h4 data-i18n="features.f2_title">Beautiful, familiar designs that guests love</h4>
-          <p data-i18n="features.f2_desc">A great-looking website that's easy to navigate keeps guests engaged and drives more orders.</p>
+      </a>
+      <a class="also-card also-card--sand" href="binnenkort.html#upsells">
+        <h3 data-i18n="also.c4">Laat gasten extra's kiezen bij hun gerecht</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <div class="also-panel also-panel--cut">
+            <div class="also-dish"><img src="assets/plat-biryani.jpg" alt="" /><div><b>Chicken Biryani</b><small data-i18n="also.p1">€ 16,50</small></div></div>
+            <b class="also-label" data-i18n="also.extra">Maak het compleet</b>
+            <div class="also-opt on"><i><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.500 6.300l2.300 2.300 4.700-5" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span data-i18n="also.o1">Raita</span><small data-i18n="also.o1p">+ € 2,50</small></div>
+            <div class="also-opt on"><i><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.500 6.300l2.300 2.300 4.700-5" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span data-i18n="also.o2">Naan met knoflook</span><small data-i18n="also.o2p">+ € 3,50</small></div>
+            <div class="also-opt"><i></i><span data-i18n="also.o3">Extra pittig</span><small data-i18n="also.o3p">Gratis</small></div>
+          </div>
         </div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-box">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_32569_1539b)"><path d="M0.875 9.625L3.35569 7.14431C3.96441 6.53559 4.89436 6.38468 5.66433 6.76967L6.58567 7.23033C7.35564 7.61532 8.28559 7.46441 8.89431 6.85569L13.125 2.625" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.875 0.875V11.125C0.875 12.2296 1.77043 13.125 2.875 13.125H13.125" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.625 2.625H13.125V6.125" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_32569_1539b"><rect width="14" height="14" fill="white"/></clipPath></defs></svg>
+      </a>
+      <a class="also-card also-card--green" href="binnenkort.html#klantinzichten">
+        <h3 data-i18n="also.c5">Weet wie je vaste klanten zijn</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <div class="also-people">
+            <div class="also-person"><i>NB</i><b>Nina B.</b><small data-i18n="also.n0">24 bestellingen</small></div>
+            <div class="also-person"><i>RW</i><b>Ruben W.</b><small data-i18n="also.n1">18 bestellingen</small></div>
+            <div class="also-person"><i>EP</i><b>Emma P.</b><small data-i18n="also.n2">15 bestellingen</small></div>
+          </div>
         </div>
-        <div class="feature-card-body">
-          <h4 data-i18n="features.f3_title">Continuously optimized by our experts</h4>
-          <p data-i18n="features.f3_desc">Our team constantly tests and refines your online presence to help you sell more, every day.</p>
+      </a>
+      <a class="also-card also-card--brown" href="binnenkort.html#bezorging">
+        <h3 data-i18n="also.c6">Houd overzicht over je eigen bezorgers</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <div class="also-map">
+            <svg viewBox="0 0 276 230" fill="none"><path d="M-10 70H290M-10 160H290M50-10V240M205-10V240M50 70L130-10" stroke="#4b413a" stroke-width="10"/><path d="M50 120V70H205" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/><circle cx="50" cy="120" r="9" fill="#fff"/><circle cx="50" cy="120" r="4" fill="#2f2621"/><path d="M205 62c-11-13-17-20-17-29a17 17 0 0 1 34 0c0 9-6 16-17 29z" fill="#fff"/><circle cx="205" cy="33" r="6" fill="#2f2621"/></svg>
+            <div class="also-driver"><i>YA</i><div><b>Youssef A.</b><small data-i18n="also.driver">4 bezorgingen</small></div><em data-i18n="also.active">Actief</em></div>
+          </div>
         </div>
-      </div>
-    </div>
+      </a>
   </div>
 </section>
-
 
 <!-- QUOTE -->
 <div class="testimonial-section" id="cases">
@@ -1590,6 +1676,24 @@
     var copy = track.firstElementChild.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     track.appendChild(copy);
+  })();
+
+  (function() {
+    var track = document.querySelector('.also-track');
+    var arrows = document.querySelectorAll('.also-arrow');
+    function update() {
+      arrows[0].disabled = track.scrollLeft < 8;
+      arrows[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    }
+    arrows.forEach(function(b) {
+      b.addEventListener('click', function() {
+        var step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+        track.scrollBy({ left: step * b.dataset.step, behavior: 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   })();
 
   function copyFooterEmail(btn) {

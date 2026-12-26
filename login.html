@@ -13,18 +13,6 @@
     /* ── WHITE BACKGROUND ── */
     body { background: #fff; }
 
-    /* ── BACKGROUND COLUMN GRID ── */
-    .reg-bg-grid {
-      position: fixed;
-      top: 0; bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(100%, var(--max-w));
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      pointer-events: none;
-      z-index: 0;
-    }
 
     /* ── NAV ── */
     nav {
@@ -258,27 +246,11 @@
       .reg-page { padding: 32px 0 64px; }
       .reg-page-inner { padding: 0 24px; }
       .reg-card { width: 100%; padding: 24px; }
-      .reg-bg-grid > div { border: none !important; }
-      .reg-bg-grid::before,
-      .reg-bg-grid::after {
-        content: '';
-        position: absolute;
-        top: 0; bottom: 0;
-        width: 1px;
-        background: #E5EDF5;
-      }
-      .reg-bg-grid::before { left: 24px; }
-      .reg-bg-grid::after { right: 24px; }
     }
   </style>
 </head>
 <body>
-<div class="container-border"></div>
 
-<!-- BACKGROUND COLUMN LINES -->
-<div class="reg-bg-grid" aria-hidden="true">
-  <div></div><div></div><div></div><div></div>
-</div>
 
 <!-- NAV -->
 <nav>

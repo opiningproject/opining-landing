@@ -10,8 +10,6 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/nav.js" defer></script>
   <style>
-    /* ── BACKGROUND COLUMN GRID ── */
-    .reg-bg-grid { display: none; }
 
     /* ── NAV ── */
     nav {
@@ -381,27 +379,11 @@
       .reg-steps { display: none; }
       .reg-form-wrap { padding: 0; margin-top: 0; }
       .reg-field { grid-template-columns: 1fr; gap: 6px; margin-bottom: 20px; }
-      .reg-bg-grid > div { border: none !important; }
-      .reg-bg-grid::before,
-      .reg-bg-grid::after {
-        content: '';
-        position: absolute;
-        top: 0; bottom: 0;
-        width: 1px;
-        background: #E5EDF5;
-      }
-      .reg-bg-grid::before { left: 24px; }
-      .reg-bg-grid::after { right: 24px; }
     }
   </style>
 </head>
 <body>
-<div class="container-border"></div>
 
-<!-- BACKGROUND COLUMN LINES -->
-<div class="reg-bg-grid" aria-hidden="true">
-  <div></div><div></div><div></div><div></div>
-</div>
 
 <!-- NAV -->
 <nav>
