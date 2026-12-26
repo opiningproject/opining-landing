@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Sales – Opining</title>
+  <title data-i18n="page.title.contact">Contact – Opining</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
   <script src="js/i18n.js" defer></script>
@@ -593,12 +593,12 @@
           <label class="reg-label" for="reg-country" data-i18n="cs.country_label">Land/regio</label>
           <div class="reg-select-wrap">
             <select class="reg-select" id="reg-country">
-              <option value="NL" selected>Nederland</option>
-              <option value="BE">België</option>
-              <option value="DE">Duitsland</option>
-              <option value="FR">Frankrijk</option>
-              <option value="GB">Verenigd Koninkrijk</option>
-              <option value="other">Anders</option>
+              <option value="NL" selected data-i18n="cs.c_nl">Nederland</option>
+              <option value="BE" data-i18n="cs.c_be">België</option>
+              <option value="DE" data-i18n="cs.c_de">Duitsland</option>
+              <option value="FR" data-i18n="cs.c_fr">Frankrijk</option>
+              <option value="GB" data-i18n="cs.c_gb">Verenigd Koninkrijk</option>
+              <option value="other" data-i18n="cs.c_other">Anders</option>
             </select>
           </div>
         </div>
@@ -633,18 +633,18 @@
             <span data-i18n="cs.website">Website</span>
             <span class="reg-label-sub" data-i18n="cs.optional">Optioneel</span>
           </label>
-          <input class="reg-input" type="url" id="reg-website" placeholder="https://jouwbedrijf.nl" autocomplete="url" />
+          <input class="reg-input" type="url" id="reg-website" placeholder="https://jouwbedrijf.nl" data-i18n-ph="cs.website_ph" autocomplete="url" />
         </div>
         <div class="reg-field">
           <label class="reg-label" for="reg-company" data-i18n="cs.company">Bedrijfsnaam</label>
-          <input class="reg-input" type="text" id="reg-company" placeholder="Jouw bedrijf" autocomplete="organization" />
+          <input class="reg-input" type="text" id="reg-company" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" />
         </div>
         <div class="reg-field" style="align-items: flex-start; padding-top: 4px;">
           <label class="reg-label" for="reg-message">
             <span data-i18n="cs.message">Wil je nog iets kwijt?</span>
             <span class="reg-label-sub" data-i18n="cs.optional">Optioneel</span>
           </label>
-          <textarea class="reg-textarea" id="reg-message" placeholder="Bijvoorbeeld over je project, planning of andere wensen."></textarea>
+          <textarea class="reg-textarea" id="reg-message" placeholder="Bijvoorbeeld over je project, planning of andere wensen." data-i18n-ph="cs.message_ph"></textarea>
         </div>
 
         <div class="reg-actions-split">
@@ -664,10 +664,10 @@
         <div class="cal-header">
           <span class="cal-month-label" id="cal-month-label"></span>
           <div class="cal-nav">
-            <button class="cal-nav-btn" onclick="calShift(-7)" aria-label="Vorige week">
+            <button class="cal-nav-btn" onclick="calShift(-7)" aria-label="Vorige week" data-i18n-aria="aria.prev_week">
               <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button class="cal-nav-btn" onclick="calShift(7)" aria-label="Volgende week">
+            <button class="cal-nav-btn" onclick="calShift(7)" aria-label="Volgende week" data-i18n-aria="aria.next_week">
               <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -681,7 +681,7 @@
         </div>
 
         <div class="cal-slots" id="cal-slots">
-          <span class="cal-slot-empty">Selecteer eerst een datum</span>
+          <span class="cal-slot-empty" data-i18n="cs.pick_date">Selecteer eerst een datum</span>
         </div>
 
         <div class="reg-actions-split" style="margin-top: 24px;">
@@ -807,8 +807,12 @@
   var calStartDate = null;
   var calSelectedDate = null;
   var calSelectedSlot = null;
-  var DAY_NAMES = ['ZO','MA','DI','WO','DO','VR','ZA'];
-  var MONTH_NAMES = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var DAY_NAMES = { nl: ['ZO','MA','DI','WO','DO','VR','ZA'], en: ['SUN','MON','TUE','WED','THU','FRI','SAT'] };
+  var MONTH_NAMES = {
+    nl: ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],
+    en: ['January','February','March','April','May','June','July','August','September','October','November','December']
+  };
+  document.addEventListener('langchange', function() { if (calStartDate) calRender(); });
 
   function calInit() {
     var today = new Date();
@@ -828,7 +832,8 @@
 
   function calRender() {
     var today = new Date(); today.setHours(0,0,0,0);
-    var label = MONTH_NAMES[calStartDate.getMonth()] + ' ' + calStartDate.getFullYear();
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'nl';
+    var label = MONTH_NAMES[lang][calStartDate.getMonth()] + ' ' + calStartDate.getFullYear();
     document.getElementById('cal-month-label').textContent = label;
     var html = '';
     for (var i = 0; i < 7; i++) {
@@ -836,7 +841,7 @@
       var isPast = d < today;
       var isSelected = calSelectedDate && d.toDateString() === calSelectedDate.toDateString();
       html += '<div class="cal-day' + (isPast ? ' disabled' : '') + (isSelected ? ' selected' : '') + '" onclick="calSelectDay(this,' + d.getTime() + ')">';
-      html += '<span class="cal-day-name">' + DAY_NAMES[d.getDay()] + '</span>';
+      html += '<span class="cal-day-name">' + DAY_NAMES[lang][d.getDay()] + '</span>';
       html += '<span class="cal-day-num">' + d.getDate() + '</span>';
       html += '</div>';
     }

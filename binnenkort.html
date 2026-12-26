@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex" />
-  <title>Binnenkort beschikbaar – Opining</title>
+  <title data-i18n="page.title.soon">Binnenkort beschikbaar – Opining</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
   <style>
@@ -207,7 +207,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-copy">© 2025 Opining. All rights reserved.</span>
+      <span class="footer-copy" data-i18n="footer.copy">© 2026 Opining. Alle rechten voorbehouden.</span>
       <div class="footer-legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacybeleid</a>
         <a href="voorwaarden.html" data-i18n="footer.terms">Algemene voorwaarden</a>
@@ -242,6 +242,7 @@
       window.scrollTo(0, 0);
     }
     window.addEventListener('hashchange', showName);
+    document.addEventListener('langchange', showName);
     showName();
   })();
 </script>

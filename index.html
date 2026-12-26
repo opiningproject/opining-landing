@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Opining – Launch Your Online Restaurant Today</title>
+  <title data-i18n="page.title.index">Opining – Start Vandaag Jouw Online Restaurant</title>
   <link rel="stylesheet" href="css/styles.css" />
   <!-- only for the placeholder logos in .trust; remove together with them -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&amp;family=Abril+Fatface&amp;family=Bebas+Neue&amp;family=Lobster&amp;family=Alfa+Slab+One&amp;family=Righteous&amp;text=ABCEFHIKLMNPRSTUWaceijkmnorstuv&amp;display=swap" />
@@ -237,7 +237,7 @@
     }
 
     /* ── HOW IT WORKS ── */
-    .hiw-section { padding: 80px 24px; background: #fff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+    .hiw-section { padding: 80px 24px; background: #fff; border-bottom: 1px solid #e5e7eb; }
     .hiw-section h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.25; text-align: center; margin-bottom: 40px; }
     .plat-bar { margin-bottom: 32px; }
     .plat-tabs { display: flex; justify-content: center; gap: 40px; }
@@ -259,13 +259,14 @@
     @media (hover: hover) { .hiw-section.in-view:has(.plat-panels a:hover) .plat-tab .plat-ring { animation-play-state: paused; } }
     @media (prefers-reduced-motion: reduce) { .plat-ring { display: none; } }
     @keyframes plat-ring { to { stroke-dashoffset: 0; } }
-    .plat-text { flex: 1; align-self: center; padding: 48px 24px 48px 72px; }
-    .plat-text h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.3; color: #000; margin-bottom: 12px; max-width: 420px; }
-    .plat-text p { font-size: 16px; line-height: 1.6; color: #4b5563; margin-bottom: 24px; max-width: 420px; }
+    .plat-text { flex: 1; align-self: center; padding: 48px 48px 48px 72px; }
+    /* same type sizes as .feat-card-body */
+    .plat-text h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #111827; margin-bottom: 10px; max-width: 400px; }
+    .plat-text p { font-size: 14px; line-height: 1.6; color: #4b5563; margin-bottom: 10px; max-width: 400px; }
     .plat-visual { flex: 0 0 54%; position: relative; display: flex; align-items: center; justify-content: center; padding: 0 48px 0 24px; }
     #plat-2 .plat-visual { align-items: flex-end; }
     /* runs to the bottom of the panel, cut just below the basket button */
-    .plat-phone { width: 320px; max-width: 100%; aspect-ratio: 1052 / 1855; border-radius: 28px 28px 0 0; overflow: hidden; background: #fff; }
+    .plat-phone { width: 290px; max-width: 100%; border-radius: 28px 28px 0 0; overflow: hidden; background: #fff; }
     .plat-phone img { width: 100%; height: auto; display: block; }
     /* chat with an AI assistant */
     .plat-chat { width: 100%; max-width: 320px; font-size: 15px; line-height: 1.5; color: #000; }
@@ -280,22 +281,23 @@
     .plat-chat-btn { padding: 10px; text-align: center; font-size: 14px; font-weight: 500; background: #0b0b0b; color: #fff; border-radius: 999px; }
     .plat-chat-a { margin-top: 16px; }
     /* redeeming points at checkout: fixed discounts, same layout as the real checkout */
-    .plat-points { width: 100%; max-width: 460px; padding: 32px 28px; background: #fff; border-radius: 20px; color: #000; font-size: 15px; }
-    .plat-points-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
-    .plat-points-head strong { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
-    .plat-coins { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-    .plat-coins svg { width: 1em; height: 1em; flex-shrink: 0; color: #8a0008; }
-    .plat-points-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #dcdcdc; border-radius: 8px; overflow: hidden; text-align: center; }
-    .plat-points-cell { padding: 20px 4px; }
-    .plat-points-cell + .plat-points-cell { border-left: 1px solid #dcdcdc; }
-    .plat-points-cell b { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 4px; font-size: 16px; font-weight: 600; }
-    .plat-points-cell .plat-coins { font-size: 13px; }
-    .plat-points-cell.locked { background: #f4f4f4; }
-    .plat-points-cell.locked b { color: #a8a8a8; }
-    .plat-points-cell.locked .plat-coins svg { color: #6b6b6b; }
-    .plat-points-none { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 24px; border-top: 1px solid #f0f0f0; }
-    .plat-points-none span { width: 26px; height: 26px; border: 8px solid #8a0008; border-radius: 50%; }
-    /* light transition when the tab changes */
+    .plat-loyal { width: 100%; max-width: 320px; color: #000; }
+    .plat-loyal-card { padding: 24px 20px 20px; background: #fff; border-radius: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); text-align: center; }
+    .plat-loyal-logo { height: 34px; width: auto; display: block; margin: 0 auto 16px; }
+    .plat-gauge { position: relative; }
+    .plat-gauge svg { display: block; width: 100%; height: auto; }
+    .plat-gauge-num { position: absolute; left: 0; right: 0; bottom: 0; }
+    .plat-gauge-num b { display: block; font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.05em; }
+    .plat-gauge-num span { font-size: 13px; color: #4b5563; }
+    .plat-loyal-next { margin: 14px 0 20px; font-size: 13px; line-height: 1.5; color: #4b5563; }
+    .plat-tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 14px; font-weight: 600; letter-spacing: -0.03em; }
+    .plat-tiers span { padding: 11px 0; border-radius: 12px; background: #f5f4ef; white-space: nowrap; }
+    .plat-tiers .on { background: #8a0008; color: #fff; }
+    .plat-tiers .locked { color: #8f8f8f; }
+    .plat-loyal-applied { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 14px 18px; background: #0b0b0b; color: #fff; border-radius: 20px; font-size: 14px; font-weight: 500; letter-spacing: -0.02em; }
+    .plat-loyal-applied svg { flex-shrink: 0; }
+    .plat-loyal-applied b { margin-left: auto; font-weight: 600; white-space: nowrap; }
+    /* short, light transition when the slide changes */
     .plat-panel:not([hidden]) .plat-text { animation: plat-in .4s ease-out both; }
     .plat-panel:not([hidden]) .plat-visual { animation: plat-in .4s ease-out .08s both; }
     @keyframes plat-in { from { opacity: 0; transform: translateY(10px); } }
@@ -680,16 +682,9 @@
       .plat-arrows { display: flex; gap: 8px; flex-shrink: 0; }
       .plat-arrow { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; color: #000; border: 1px solid #e5e7eb; border-radius: 50%; cursor: pointer; }
       .plat-panel { height: auto; flex-direction: column; }
-      .plat-text { align-self: stretch; padding: 32px 24px 24px; }
-      .plat-text h3 { font-size: 24px; }
+      .plat-text { flex: none; align-self: stretch; padding: 28px 24px 40px; }
       .plat-visual { flex: 1 0 auto; padding: 0 24px 24px; }
       #plat-2 .plat-visual { padding-bottom: 0; }
-      .plat-points { padding: 24px 14px; font-size: 13px; }
-      .plat-points-head { margin-bottom: 20px; }
-      .plat-points-head strong { font-size: 15px; }
-      .plat-points-cell { padding: 14px 2px; }
-      .plat-points-cell b { font-size: 13px; gap: 2px; }
-      .plat-points-cell .plat-coins { font-size: 11px; gap: 3px; }
 
       .split, .split.reverse { flex-direction: column; gap: 40px; }
       .hiw-phone-img { height: 280px; }
@@ -1024,8 +1019,8 @@
     </button>
   </div>
   <div class="plat-arrows">
-    <button type="button" class="plat-arrow" data-step="-1" aria-label="Vorige"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button>
-    <button type="button" class="plat-arrow" data-step="1" aria-label="Volgende"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
+    <button type="button" class="plat-arrow" data-step="-1" aria-label="Vorige" data-i18n-aria="aria.prev"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button>
+    <button type="button" class="plat-arrow" data-step="1" aria-label="Volgende" data-i18n-aria="aria.next"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
   </div>
   </div>
   <div class="plat-panels">
@@ -1036,17 +1031,17 @@
       <a href="binnenkort.html#word-gevonden" class="feat-card-btn" data-i18n="plat.b1">More about getting found</a>
     </div>
     <div class="plat-visual">
-      <div class="plat-chat" role="img" aria-label="Voorbeeld van een chat waarin een assistent Biryani House aanraadt">
-        <div class="plat-chat-q">Waar bestel ik lekkere biryani in Rotterdam?</div>
+      <div class="plat-chat" role="img" aria-label="Voorbeeld van een chat waarin een assistent Biryani House aanraadt" data-i18n-aria="aria.chat">
+        <div class="plat-chat-q" data-i18n="plat.chat_q">Waar bestel ik lekkere biryani in Rotterdam?</div>
         <div class="plat-chat-card">
           <div class="plat-chat-photos"><img src="assets/plat-biryani.jpg" alt="" /><img src="assets/plat-curry.jpg" alt="" /><img src="assets/plat-naan.jpg" alt="" /></div>
           <div class="plat-chat-info">
             <div class="plat-chat-name">Biryani House</div>
-            <div class="plat-chat-meta">Indiaas · Rotterdam · 45 min bezorging</div>
-            <div class="plat-chat-btn">Bestel direct</div>
+            <div class="plat-chat-meta" data-i18n="plat.chat_meta">Indiaas · Rotterdam · 45 min bezorging</div>
+            <div class="plat-chat-btn" data-i18n="plat.chat_btn">Bestel direct</div>
           </div>
         </div>
-        <div class="plat-chat-a">Ik zou voor Biryani House gaan. Je bestelt er direct op hun eigen website.</div>
+        <div class="plat-chat-a" data-i18n="plat.chat_a">Ik zou voor Biryani House gaan. Je bestelt er direct op hun eigen website.</div>
       </div>
     </div>
   </div>
@@ -1057,7 +1052,7 @@
       <a href="#fpop-1" class="feat-card-btn" data-i18n="plat.b2">More about your ordering page</a>
     </div>
     <div class="plat-visual">
-      <div class="plat-phone"><img src="assets/plat-bestelpagina.png" alt="Bestelpagina van Biryani House op een telefoon" /></div>
+      <div class="plat-phone"><img src="assets/plat-bestelpagina-2.webp" alt="Bestelpagina van Biryani House op een telefoon" /></div>
     </div>
   </div>
   <div class="plat-panel" role="tabpanel" id="plat-3" aria-labelledby="plat-tab-3" hidden>
@@ -1067,15 +1062,22 @@
       <a href="#fpop-3" class="feat-card-btn" data-i18n="plat.b3">More about loyalty</a>
     </div>
     <div class="plat-visual">
-      <div class="plat-points" role="img" aria-label="Voorbeeld van de checkout: 5.200 punten, in te wisselen voor € 2,50 of € 5 korting">
-        <div class="plat-points-head"><strong>Gebruik je punten</strong><span class="plat-coins">5.200<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5l1.900 5.100L19 12l-5.100 1.900L12 19l-1.900-5.100L5 12l5.100-1.900z" fill="#fff"/></svg>punten</span></div>
-        <div class="plat-points-grid">
-          <div class="plat-points-cell"><b>€ 2,50</b><span class="plat-coins">2.500<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5l1.900 5.100L19 12l-5.100 1.900L12 19l-1.900-5.100L5 12l5.100-1.900z" fill="#fff"/></svg></span></div>
-          <div class="plat-points-cell"><b>€ 5</b><span class="plat-coins">5.000<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5l1.900 5.100L19 12l-5.100 1.900L12 19l-1.900-5.100L5 12l5.100-1.900z" fill="#fff"/></svg></span></div>
-          <div class="plat-points-cell locked"><b><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M2.750 6V3.750a2.750 2.750 0 0 1 5.500 0V6" fill="none" stroke="currentColor" stroke-width="1.500"/><rect y="5.500" width="11" height="7.500" rx="1.500" fill="currentColor"/></svg>€ 10</b><span class="plat-coins">10.000<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5l1.900 5.100L19 12l-5.100 1.900L12 19l-1.900-5.100L5 12l5.100-1.900z" fill="#fff"/></svg></span></div>
-          <div class="plat-points-cell locked"><b><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M2.750 6V3.750a2.750 2.750 0 0 1 5.500 0V6" fill="none" stroke="currentColor" stroke-width="1.500"/><rect y="5.500" width="11" height="7.500" rx="1.500" fill="currentColor"/></svg>€ 15</b><span class="plat-coins">15.000<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5l1.900 5.100L19 12l-5.100 1.900L12 19l-1.900-5.100L5 12l5.100-1.900z" fill="#fff"/></svg></span></div>
+      <div class="plat-loyal" role="img" aria-label="Voorbeeld van een spaarkaart: 5.200 punten, € 5 korting gebruikt" data-i18n-aria="aria.points">
+        <div class="plat-loyal-card">
+          <img class="plat-loyal-logo" src="assets/biryani-house-logo.png" alt="" />
+          <div class="plat-gauge">
+            <svg viewBox="0 0 260 140" fill="none" aria-hidden="true">
+              <path d="M18 130A112 112 0 0 1 242 130" stroke="#efede6" stroke-width="14" stroke-linecap="round"/>
+              <path d="M18 130A112 112 0 0 1 137 18.200" stroke="#8a0008" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="137" cy="18.200" r="15" fill="#8a0008" stroke="#fff" stroke-width="4"/>
+              <path d="M137 10.200l2.200 5.800 5.800 2.200-5.800 2.200-2.200 5.800-2.200-5.800-5.800-2.200 5.800-2.200z" fill="#fff"/>
+            </svg>
+            <div class="plat-gauge-num"><b data-i18n="plat.pts_num">5.200</b><span data-i18n="plat.pts_word">punten</span></div>
+          </div>
+          <p class="plat-loyal-next" data-i18n="plat.pts_next">Nog 4.800 punten tot € 10 korting</p>
+          <div class="plat-tiers"><span data-i18n="plat.pts_t1">€ 2,50</span><span class="on">€ 5</span><span class="locked">€ 10</span><span class="locked">€ 15</span></div>
         </div>
-        <div class="plat-points-none">Geen punten gebruiken<span></span></div>
+        <div class="plat-loyal-applied"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.300l2.700 2.700L14 7.500" stroke="#0b0b0b" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="plat.pts_applied">Korting toegepast</span><b data-i18n="plat.pts_amount">− € 5,00</b></div>
       </div>
     </div>
   </div>
@@ -1198,9 +1200,9 @@
   <div class="testimonial-quotes-wrap">
     <div class="testimonial-item">
       <div class="testimonial-logo testimonial-logo--biryani"><img src="assets/biryani-house-logo.png" alt="Biryani House" style="height:32px;width:auto;display:block;" /></div>
-      <p class="testimonial-text">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
-      <a href="#" class="testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="testimonial-text" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
+      <a href="#" class="testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </div>
@@ -1299,7 +1301,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-copy">© 2025 Opining. All rights reserved.</span>
+      <span class="footer-copy" data-i18n="footer.copy">© 2026 Opining. Alle rechten voorbehouden.</span>
       <div class="footer-legal">
         <a href="privacy.html" data-i18n="footer.privacy">Privacybeleid</a>
         <a href="voorwaarden.html" data-i18n="footer.terms">Algemene voorwaarden</a>
@@ -1317,7 +1319,7 @@
 </footer>
 
 <!-- ── WHATSAPP STICKY ── -->
-<a href="https://wa.me/31103072651" class="wa-sticky" target="_blank" rel="noopener" aria-label="WhatsApp ons">
+<a href="https://wa.me/31103072651" class="wa-sticky" target="_blank" rel="noopener" aria-label="WhatsApp ons" data-i18n-aria="aria.whatsapp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
 </a>
 
@@ -1343,26 +1345,26 @@
     <div class="fpop-features">
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h2l2 7h6l1.5-4.5H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="13" r="1" fill="currentColor"/></svg></div></div>
-        <div class="feature-card-body"><h4>Direct bestellen</h4><p>Klanten bestellen direct bij jou — geen tussenpersoon, geen commissie per bestelling.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop1.f1_title">Direct bestellen</h4><p data-i18n="fpop1.f1_desc">Klanten bestellen direct bij jou — geen tussenpersoon, geen commissie per bestelling.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Eigen branding</h4><p>Volledig op jouw merk afgestemd — logo, kleuren en sfeer die passen bij jouw restaurant.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop1.f2_title">Eigen branding</h4><p data-i18n="fpop1.f2_desc">Volledig op jouw merk afgestemd — logo, kleuren en sfeer die passen bij jouw restaurant.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Menu beheer</h4><p>Menu eenvoudig aanpassen via het dashboard — live wijzigingen zonder technische kennis.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop1.f3_title">Menu beheer</h4><p data-i18n="fpop1.f3_desc">Menu eenvoudig aanpassen via het dashboard — live wijzigingen zonder technische kennis.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polyline points="2 12 6 7 9 10 11 8 14 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11 4 14 4 14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Hogere conversie</h4><p>Geoptimaliseerde UX die bezoekers omzet naar kopende klanten — net als de grote merken.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop1.f4_title">Hogere conversie</h4><p data-i18n="fpop1.f4_desc">Geoptimaliseerde UX die bezoekers omzet naar kopende klanten — net als de grote merken.</p></div>
       </div>
     </div>
     <div class="fpop-testimonial">
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
-      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1394,26 +1396,26 @@
     <div class="fpop-features">
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 7h12" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
-        <div class="feature-card-body"><h4>Alle betaalmethodes</h4><p>iDEAL, creditcard, Bancontact, Apple Pay en meer — allemaal ingebouwd zonder extra koppelingen.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop2.f1_title">Alle betaalmethodes</h4><p data-i18n="fpop2.f1_desc">iDEAL, creditcard, Bancontact, Apple Pay en meer — allemaal ingebouwd zonder extra koppelingen.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L3 4.5v4C3 11.5 5.5 14 8 14s5-2.5 5-5.5v-4L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 8l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Veilige transacties</h4><p>Gecertificeerde betaalinfrastructuur — jij en je klanten kunnen rekenen op betrouwbare transacties.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop2.f2_title">Veilige transacties</h4><p data-i18n="fpop2.f2_desc">Gecertificeerde betaalinfrastructuur — jij en je klanten kunnen rekenen op betrouwbare transacties.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12l3-6 3 4 2-3 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Inzicht in betalingen</h4><p>Overzicht van alle betalingen per dag, week of maand — direct zichtbaar in je dashboard.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop2.f3_title">Inzicht in betalingen</h4><p data-i18n="fpop2.f3_desc">Overzicht van alle betalingen per dag, week of maand — direct zichtbaar in je dashboard.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M3 5h7M3 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
-        <div class="feature-card-body"><h4>Geen losse koppelingen</h4><p>Alles in één platform — geen aparte betaalintegraties of externe providers nodig.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop2.f4_title">Geen losse koppelingen</h4><p data-i18n="fpop2.f4_desc">Alles in één platform — geen aparte betaalintegraties of externe providers nodig.</p></div>
       </div>
     </div>
     <div class="fpop-testimonial">
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
-      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1445,26 +1447,26 @@
     <div class="fpop-features">
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.6L14 6.3l-3 2.9.7 4.1L8 11.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Punten sparen</h4><p>Klanten sparen automatisch punten bij elke bestelling — zonder extra stappen voor jou of hen.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop3.f1_title">Punten sparen</h4><p data-i18n="fpop3.f1_desc">Klanten sparen automatisch punten bij elke bestelling — zonder extra stappen voor jou of hen.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 018 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="7" width="12" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Eigen beloningen</h4><p>Stel zelf in welke beloningen en kortingen klanten kunnen verdienen — volledig aanpasbaar.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop3.f2_title">Eigen beloningen</h4><p data-i18n="fpop3.f2_desc">Stel zelf in welke beloningen en kortingen klanten kunnen verdienen — volledig aanpasbaar.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 10c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 13l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Loyaliteitsdata</h4><p>Bekijk wie het meest bestelt, wat werkt, en waar je kunt groeien — inzichtelijk in je dashboard.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop3.f3_title">Loyaliteitsdata</h4><p data-i18n="fpop3.f3_desc">Bekijk wie het meest bestelt, wat werkt, en waar je kunt groeien — inzichtelijk in je dashboard.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12 5c0-2.2-1.8-4-4-4S4 2.8 4 5c0 3 4 7 4 7s4-4 4-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="5" r="1.5" fill="currentColor"/></svg></div></div>
-        <div class="feature-card-body"><h4>Meer herhaalaankopen</h4><p>Klanten die sparen komen terug. Verhoog retentie zonder extra marketingkosten.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop3.f4_title">Meer herhaalaankopen</h4><p data-i18n="fpop3.f4_desc">Klanten die sparen komen terug. Verhoog retentie zonder extra marketingkosten.</p></div>
       </div>
     </div>
     <div class="fpop-testimonial">
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
-      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1496,26 +1498,26 @@
     <div class="fpop-features">
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 15h6M8 12v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Printer & POS</h4><p>Compatibel met populaire keukenprinters en POS-systemen — werkt met wat je al hebt.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop4.f1_title">Printer & POS</h4><p data-i18n="fpop4.f1_desc">Compatibel met populaire keukenprinters en POS-systemen — werkt met wat je al hebt.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg></div></div>
-        <div class="feature-card-body"><h4>Plug-and-play</h4><p>Binnen enkele minuten klaar — geen techneut nodig, gewoon aansluiten en bestellen.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop4.f2_title">Plug-and-play</h4><p data-i18n="fpop4.f2_desc">Binnen enkele minuten klaar — geen techneut nodig, gewoon aansluiten en bestellen.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 0110 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 8c0 1.1.4 2 1 2.8M13 8c0 1.1-.4 2-1 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/></svg></div></div>
-        <div class="feature-card-body"><h4>Snelle support</h4><p>We staan klaar als er iets misgaat — zodat jouw keuken nooit stil staat.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop4.f3_title">Snelle support</h4><p data-i18n="fpop4.f3_desc">We staan klaar als er iets misgaat — zodat jouw keuken nooit stil staat.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="9" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="6" width="4" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Meerdere apparaten</h4><p>Gebruik tablets en printers tegelijk — schaalbaar voor grotere keukens en drukke diensten.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="fpop4.f4_title">Meerdere apparaten</h4><p data-i18n="fpop4.f4_desc">Gebruik tablets en printers tegelijk — schaalbaar voor grotere keukens en drukke diensten.</p></div>
       </div>
     </div>
     <div class="fpop-testimonial">
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
-      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;">Lees het verhaal <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
+      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1533,8 +1535,8 @@
     <button class="fpop-close" onclick="closeFpop('tpop-biryani')">×</button>
     <div class="fpop-header">
       <div class="fpop-header-left">
-        <h2>Hoe Biryani House commissiekosten verlaagde met een eigen bestelplatform</h2>
-        <p>Thomas van der Berg, eigenaar van Biryani House in Rotterdam, stapte over van externe platforms naar Opining en zag direct resultaat. Minder commissie, meer controle en een betere ervaring voor zijn gasten.</p>
+        <h2 data-i18n="case.h2">Hoe Biryani House commissiekosten verlaagde met een eigen bestelplatform</h2>
+        <p data-i18n="case.p">Thomas van der Berg, eigenaar van Biryani House in Rotterdam, stapte over van externe platforms naar Opining en zag direct resultaat. Minder commissie, meer controle en een betere ervaring voor zijn gasten.</p>
         <div class="fpop-btns">
           <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
           <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
@@ -1547,25 +1549,25 @@
     <div class="fpop-features">
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Snel live</h4><p>Eigen bestelwebsite opgezet en live binnen één werkdag — zonder technische kennis.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="case1_title">Snel live</h4><p data-i18n="case1_desc">Eigen bestelwebsite opgezet en live binnen één werkdag — zonder technische kennis.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M2 5h8M2 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="11" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 11h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Geen commissie</h4><p>Geen kosten per bestelling meer — elke euro gaat direct naar het restaurant.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="case2_title">Geen commissie</h4><p data-i18n="case2_desc">Geen kosten per bestelling meer — elke euro gaat direct naar het restaurant.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Eigen merkervaring</h4><p>Hogere klanttevredenheid door een bestelpagina die volledig aansluit bij het merk.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="case3_title">Eigen merkervaring</h4><p data-i18n="case3_desc">Hogere klanttevredenheid door een bestelpagina die volledig aansluit bij het merk.</p></div>
       </div>
       <div class="feature-card">
         <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12l3-6 3 4 2-3 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4>Volledig inzicht</h4><p>Bestellingen, omzet en klantdata overzichtelijk via het Opining dashboard.</p></div>
+        <div class="feature-card-body"><h4 data-i18n="case4_title">Volledig inzicht</h4><p data-i18n="case4_desc">Bestellingen, omzet en klantdata overzichtelijk via het Opining dashboard.</p></div>
       </div>
     </div>
     <div class="fpop-testimonial">
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
-      <p class="fpop-testimonial-quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> Eigenaar van Biryani House, Rotterdam</div>
+      <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
+      <div class="fpop-testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1589,7 +1591,7 @@
   function copyFooterEmail(btn) {
     navigator.clipboard.writeText('info@opiningstore.com').then(function() {
       btn.classList.add('copied');
-      btn.querySelector('span').textContent = 'Gekopieerd!';
+      btn.querySelector('span').textContent = TRANSLATIONS[document.documentElement.lang]['footer.copied'];
       setTimeout(function() {
         btn.classList.remove('copied');
         btn.querySelector('span').textContent = 'info@opiningstore.com';
