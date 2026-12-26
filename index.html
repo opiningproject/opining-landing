@@ -237,7 +237,7 @@
     }
 
     /* ── HOW IT WORKS ── */
-    .hiw-section { padding: 80px 24px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+    .hiw-section { padding: 80px 24px; background: #fff; }
     .hiw-section h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.25; text-align: center; margin-bottom: 40px; }
     .plat-bar { margin-bottom: 32px; }
     .plat-tabs { display: flex; justify-content: center; gap: 40px; }
@@ -714,38 +714,37 @@
     }
 
     /* ── FEAT GRID ── */
-    .feat-grid-section { background: #f5f4ef; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb; }
+    .feat-grid-section { position: relative; z-index: 51; background: #0a0a0a; color: #fff; border-radius: 32px 32px 0 0; padding-bottom: 24px; }
     .feat-grid-heading {
       text-align: center;
       font-size: 32px;
       font-weight: 500;
       letter-spacing: -0.06em;
-      padding: 80px 24px 48px;
+      padding: 80px 24px 56px;
       max-width: 640px;
       margin: 0 auto;
     }
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 24px;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
+    /* every row sticks below the nav, so the next one slides over it */
+    .feat-stack { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .feat-row {
+      display: grid; grid-template-columns: 1fr minmax(0, 600px); align-items: center; gap: 48px;
+      min-height: 493px; padding: 56px 0;
+      background: #0a0a0a; border-top: 1px solid #262626;
     }
-    .feat-card {
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .feat-card:nth-child(1) { grid-column: span 3; background: #fff; border: 1px solid #e5e7eb; }
-    .feat-card:nth-child(2) { grid-column: span 3; background: #fff; border: 1px solid #e5e7eb; }
-    .feat-card:nth-child(3) { grid-column: span 4; background: #fff; border: 1px solid #e5e7eb; }
-    .feat-card:nth-child(4) { grid-column: span 2; background: #fff; border: 1px solid #e5e7eb; }
-    .feat-card-body { padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 10px; }
-    .feat-card-body h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #111827; max-width: 400px; }
-    .feat-card-body p { font-size: 14px; color: #4b5563; line-height: 1.6; max-width: 400px; }
+    @media (min-height: 580px) { .feat-row { position: sticky; top: 73px; } }
+    .feat-row h3 { font-size: 28px; font-weight: 500; line-height: 1.25; letter-spacing: -0.05em; margin-bottom: 28px; }
+    .feat-row ul { list-style: none; margin-bottom: 32px; }
+    .feat-row li { display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; color: #ededed; }
+    .feat-row li + li { margin-top: 18px; }
+    .feat-row li svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .feat-row .feat-card-btn { background: #fff; color: #000; margin-top: 0; }
+    .feat-row .feat-card-btn:hover { background: #dcdcdc; }
+    .feat-visual { height: 380px; border-radius: 16px; overflow: hidden; background: #222; display: flex; align-items: center; justify-content: center; }
+    .feat-visual img { display: block; width: 100%; }
+    .feat-visual--bottom { align-items: flex-end; padding: 0 40px; }
+    .feat-visual--pad { padding: 0 32px; }
+    .feat-visual--hardware { background: #d9d9d9; }
+    .feat-visual--hardware img { width: auto; height: 340px; }
     .feat-card-btn {
       display: inline-flex; align-items: center; justify-content: center;
       margin-top: 6px;
@@ -759,21 +758,22 @@
       width: fit-content;
     }
     .feat-card-btn:hover { background: var(--blue); }
-    .feat-card-visual {
-      flex: 1;
-      min-height: 220px;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; position: relative;
-    }
 
     @media (max-width: 768px) {
-      .feat-grid { grid-template-columns: 1fr; }
-      .feat-card:nth-child(1),
-      .feat-card:nth-child(2),
-      .feat-card:nth-child(3),
-      .feat-card:nth-child(4) { grid-column: span 1; }
+      .feat-grid-section { border-radius: 24px 24px 0 0; }
       .feat-grid-heading { font-size: 26px; padding: 56px 24px 40px; }
+      .feat-row { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 28px; min-height: 594px; padding: 32px 0; }
+      .feat-row > div:first-child { order: 1; }
+      .feat-row h3 { font-size: 22px; margin-bottom: 18px; }
+      .feat-row ul { margin-bottom: 22px; }
+      .feat-row li { font-size: 15px; gap: 12px; }
+      .feat-row li + li { margin-top: 12px; }
+      .feat-visual { height: 220px; }
+      .feat-visual--bottom { padding: 0 24px; }
+      .feat-visual--pad { padding: 0 16px; }
+      .feat-visual--hardware img { height: 200px; }
     }
+    @media (max-width: 768px) and (max-height: 660px) { .feat-row { position: static; min-height: 0; } }
 
     /* ── HIW TERMINAL ILLUSTRATION ── */
     .hiw-term-wrap {
@@ -1087,54 +1087,58 @@
 <!-- FEATURE GRID -->
 <div class="feat-grid-section">
   <h2 class="feat-grid-heading" data-i18n="feat.heading">Valuable tools that power your restaurant</h2>
-  <div class="feat-grid">
+  <div class="feat-stack">
 
-    <!-- Card 1: Order website -->
-    <div class="feat-card">
-      <div class="feat-card-body">
+    <div class="feat-row">
+      <div>
         <h3 data-i18n="feat.card1_title">Your own order website</h3>
-        <p data-i18n="feat.card1_desc">A branded storefront where customers order directly from you — no marketplace, no commission.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v10h16V9M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 19v-5h4v5"/></svg><span data-i18n="feat.card1_li1">Klanten bestellen direct bij jou, zonder commissie</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.700 0 2-1.200 1.400-2.200-.8-1.400 0-2.800 1.600-2.800h2a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><path d="M7.500 12h.01M10 7.800h.01M15 8h.01"/></svg><span data-i18n="feat.card1_li2">In de stijl van je eigen merk</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="feat.card1_li3">Pas je menu zelf aan in het dashboard</span></li>
+        </ul>
         <a href="#" class="feat-card-btn" onclick="openFpop('fpop-1');return false;" data-i18n="feat.card1_btn">Meer info</a>
       </div>
-      <div class="feat-card-visual" style="padding: 0 32px; align-items: flex-end;">
-        <img src="assets/bestelwebsite-card.png" alt="Bestelwebsite" style="width:100%;object-fit:contain;display:block;" />
-      </div>
+      <div class="feat-visual feat-visual--bottom"><img src="assets/bestelwebsite-card.png" alt="Bestelwebsite" /></div>
     </div>
 
-    <!-- Card 2: Payment methods -->
-    <div class="feat-card">
-      <div class="feat-card-body">
+    <div class="feat-row">
+      <div>
         <h3 data-i18n="feat.card2_title">All payment methods, fully integrated</h3>
-        <p data-i18n="feat.card2_desc">Every major payment method built in. Let customers pay the way they prefer — seamlessly.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18M7 15h3"/></svg><span data-i18n="feat.card2_li1">iDEAL, creditcard, Bancontact, Apple Pay en meer</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="feat.card2_li2">Veilig betalen, zonder losse koppelingen</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i18n="feat.card2_li3">Al je betalingen in één overzicht</span></li>
+        </ul>
         <a href="#" class="feat-card-btn" onclick="openFpop('fpop-2');return false;" data-i18n="feat.card2_btn">Meer info</a>
       </div>
-      <div class="feat-card-visual">
-        <img src="assets/payments-card.png" alt="Payment methods" style="width:100%;height:100%;object-fit:cover;" />
-      </div>
+      <div class="feat-visual"><img src="assets/payments-card.png" alt="Betaalmethodes" /></div>
     </div>
 
-    <!-- Card 3: Loyalty -->
-    <div class="feat-card">
-      <div class="feat-card-body">
+    <div class="feat-row">
+      <div>
         <h3 data-i18n="feat.card3_title">Customer loyalty program</h3>
-        <p data-i18n="feat.card3_desc">Keep customers coming back with a built-in loyalty rewards system tied directly to your brand.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.500l1.300 3.200 3.200 1.300-3.200 1.300-1.300 3.200-1.300-3.200L7.500 12l3.200-1.300z"/></svg><span data-i18n="feat.card3_li1">Klanten sparen automatisch punten bij elke bestelling</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><path d="M8.500 8.500h.01"/></svg><span data-i18n="feat.card3_li2">Je bepaalt zelf welke korting ze krijgen</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-5.500 8-5.500s7 1.500 8 5.500"/></svg><span data-i18n="feat.card3_li3">Zie wie het vaakst bij je bestelt</span></li>
+        </ul>
         <a href="#" class="feat-card-btn" onclick="openFpop('fpop-3');return false;" data-i18n="feat.card3_btn">Meer info</a>
       </div>
-      <div class="feat-card-visual" style="padding: 0 32px 32px; align-items: flex-end;">
-        <img src="assets/loyaltypoints-card5.png" alt="Loyalty program" style="width:100%;object-fit:contain;display:block;" />
-      </div>
+      <div class="feat-visual feat-visual--pad"><img src="assets/loyaltypoints-card5.png" alt="Loyaliteitsprogramma" /></div>
     </div>
 
-    <!-- Card 4: Hardware support -->
-    <div class="feat-card">
-      <div class="feat-card-body">
+    <div class="feat-row">
+      <div>
         <h3 data-i18n="feat.card4_title">Hardware support</h3>
-        <p data-i18n="feat.card4_desc">Wij ondersteunen een breed scala aan hardware — van tablets tot bonnenprinters — zodat jouw keuken soepel draait.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v6H7z"/></svg><span data-i18n="feat.card4_li1">Werkt met populaire bonnenprinters en kassasystemen</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span data-i18n="feat.card4_li2">Gewoon aansluiten en bestellingen ontvangen</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M18 9h3v10h-4M8 16h2"/></svg><span data-i18n="feat.card4_li3">Gebruik tablets en printers tegelijk</span></li>
+        </ul>
         <a href="#" class="feat-card-btn" onclick="openFpop('fpop-4');return false;" data-i18n="feat.card4_btn">Meer info</a>
       </div>
-      <div class="feat-card-visual" style="padding: 0 32px 32px; align-items: flex-end;">
-        <img src="assets/hardware-sunmi.png" alt="Hardware support" style="width:100%;object-fit:contain;display:block;" />
-      </div>
+      <div class="feat-visual feat-visual--hardware"><img src="assets/hardware-sunmi.png" alt="Kassa met Opining" /></div>
     </div>
 
   </div>
