@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="light" />
   <title>Opining – Launch Your Online Restaurant Today</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <!-- only for the placeholder logos in .trust; remove together with them -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&amp;family=Abril+Fatface&amp;family=Bebas+Neue&amp;family=Lobster&amp;family=Alfa+Slab+One&amp;family=Righteous&amp;text=ABCEFHIKLMNPRSTUWaceijkmnorstuv&amp;display=swap" />
   <link rel="stylesheet" href="https://use.typekit.net/wjv3qwi.css" />
   <script src="js/i18n.js" defer></script>
   <script src="js/nav.js" defer></script>
@@ -15,7 +17,7 @@
     /* ── HERO ── */
     .hero {
       text-align: left;
-      padding: 72px 24px 24px;
+      padding: 72px 24px 48px;
     }
     .hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .hero-img-wrap { margin-top: 56px; padding: 0; }
@@ -45,6 +47,17 @@
       margin: 0;
     }
     .hero-eyebrow { margin-bottom: 16px; font-size: 14px; font-weight: 500; color: #000; }
+    /* ── TRUSTED BY ── */
+    .trust { display: flex; align-items: center; gap: 32px; max-width: 1152px; margin: 40px auto 0; }
+    .trust-label { flex-shrink: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .trust-logos { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+    .trust-track { display: flex; width: max-content; animation: trust-scroll 40s linear infinite; }
+    .trust-logos:hover .trust-track { animation-play-state: paused; }
+    .trust-group { display: flex; align-items: center; gap: 72px; padding-right: 72px; list-style: none; }
+    .trust-group li { height: 36px; display: flex; align-items: center; white-space: nowrap; line-height: 1; color: #8b8b8b; }
+    .trust-group img { height: 28px; width: auto; display: block; filter: grayscale(1); opacity: 0.55; }
+    @keyframes trust-scroll { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .trust-track { animation: none; } }
     .hero h1 {
       color: #000;
       font-size: 48px; font-weight: 500; line-height: 1.05;
@@ -224,7 +237,7 @@
     }
 
     /* ── HOW IT WORKS ── */
-    .hiw-section { padding: 0; background: #fff; border-bottom: 1px solid #e5e7eb; }
+    .hiw-section { padding: 0; background: #fff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
     .hiw-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; }
     .hiw-text-half { flex: 1; padding: 80px 24px 80px; display: flex; flex-direction: column; }
     .hiw-steps { margin-top: auto; margin-left: -24px; margin-right: -24px; }
@@ -610,6 +623,9 @@
       .hero { padding: 48px 24px 64px; background-image: none; }
       .hero-img-wrap { padding: 0; }
       .hero-img { aspect-ratio: 10 / 7; }
+      .trust { flex-direction: column; gap: 16px; margin-top: 32px; }
+      .trust-logos { flex: none; width: 100%; }
+      .trust-group { gap: 48px; padding-right: 48px; }
       .hero-img-overlay, .hero-img-box picture::after { display: none; }
       .hero h1 { font-size: 40px; }
     }
@@ -664,7 +680,7 @@
     }
 
     /* ── FEAT GRID ── */
-    .feat-grid-section { padding-bottom: 24px; }
+    .feat-grid-section { background: #f5f4ef; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb; }
     .feat-grid-heading {
       text-align: center;
       font-size: 32px;
@@ -677,13 +693,13 @@
     .feat-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
+      gap: 24px;
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
     }
     .feat-card {
-      border-radius: 6px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -930,10 +946,24 @@
       </div>
     </div>
   </div>
-</div>
-
-<div class="hatch-divider">
-  <span class="built-by-label" data-i18n="hero.built_by">built by professionals</span>
+  <!-- TRUSTED BY: made-up placeholder names, except Biryani House and Eethuis Lider. Replace with real customers before going live. -->
+  <div class="trust">
+    <span class="trust-label" data-i18n="trust.label">Vertrouwd door restaurants</span>
+    <div class="trust-logos">
+      <div class="trust-track" id="trustTrack">
+        <ul class="trust-group">
+          <li><img src="assets/eethuis-lider-logo.png" alt="Eethuis Lider" style="height:34px" /></li>
+          <li style="font-family:'Rye',serif;font-size:22px">BUNSMITH</li>
+          <li><img src="assets/biryani-house-logo.png" alt="Biryani House" style="height:36px" /></li>
+          <li style="font-family:'Abril Fatface',serif;font-size:25px">Wokkerij</li>
+          <li style="font-family:'Bebas Neue',serif;font-size:30px">SAKURI</li>
+          <li style="font-family:'Lobster',serif;font-size:27px">Pastanova</li>
+          <li style="font-family:'Alfa Slab One',serif;font-size:19px">FRIETKAMER</li>
+          <li style="font-family:'Righteous',serif;font-size:24px">Tacorita</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- HOW IT WORKS -->
@@ -1027,10 +1057,7 @@
         <a href="#" class="feat-card-btn" onclick="openFpop('fpop-4');return false;" data-i18n="feat.card4_btn">Meer info</a>
       </div>
       <div class="feat-card-visual" style="padding: 0 32px 32px; align-items: flex-end;">
-        <picture>
-          <source media="(min-width: 768px)" srcset="assets/hardware-card-desktop.png" />
-          <img src="assets/hardware-card.png" alt="Hardware support" style="width:100%;object-fit:contain;display:block;" />
-        </picture>
+        <img src="assets/hardware-sunmi.png" alt="Hardware support" style="width:100%;object-fit:contain;display:block;" />
       </div>
     </div>
 
@@ -1477,6 +1504,14 @@
 </div>
 
 <script>
+  // Second copy of the logos so the strip loops without a gap
+  (function() {
+    var track = document.getElementById('trustTrack');
+    var copy = track.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+  })();
+
   function copyFooterEmail(btn) {
     navigator.clipboard.writeText('info@opiningstore.com').then(function() {
       btn.classList.add('copied');

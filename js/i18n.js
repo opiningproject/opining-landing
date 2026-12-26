@@ -37,7 +37,7 @@ var TRANSLATIONS = {
     'hero.cta1':  'Contact sales',
     'hero.cta2':  'See pricing',
     'hero.img_label': 'Give your restaurant the same tech as the big brands',
-    'hero.built_by':  'built by professionals',
+    'trust.label': 'Trusted by restaurants',
 
     // HIW
     'hiw.badge':        'Simple Setup',
@@ -397,7 +397,7 @@ var TRANSLATIONS = {
     'hero.cta1':  'Contact sales',
     'hero.cta2':  'Bekijk prijzen',
     'hero.img_label': 'Geef jouw restaurant dezelfde tech als de grote merken',
-    'hero.built_by':  'gebouwd door professionals',
+    'trust.label': 'Vertrouwd door restaurants',
 
     // HIW
     'hiw.badge':       'Eenvoudig te starten',
