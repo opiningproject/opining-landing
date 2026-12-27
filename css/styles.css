@@ -366,17 +366,12 @@ section { padding: 80px 24px; }
 }
 
 /* ── FOOTER ── */
-.site-footer { border-top: 1px solid #e5e7eb; background: #fff; }
-.footer-hatch {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  height: 48px;
-  background: repeating-linear-gradient(45deg, transparent, transparent 6px, #e5e7eb 6px, #e5e7eb 7px);
-}
+/* white card in a black frame; the content lines up with the sections above */
+.site-footer { padding: 24px; background: #0a0a0a; }
+.steps + .site-footer { margin-top: -8px; padding-top: 8px; } /* overlap, so no white hairline shows between the two */
 .footer-body {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 56px 96px 40px;
+  padding: 64px max(32px, calc(50% - 576px)) 80px; /* room for the WhatsApp button below the last line */
+  background: #fff; border-radius: 16px;
 }
 .footer-cols {
   display: flex;
@@ -402,7 +397,7 @@ section { padding: 80px 24px; }
   font-size: 14px; color: var(--text);
   transition: color .15s;
 }
-.footer-social-link:hover { color: var(--blue); }
+.footer-social-link:hover { color: var(--muted); }
 .footer-social-link svg { flex-shrink: 0; }
 
 /* ── FOOTER MAIN LAYOUT ── */
@@ -411,25 +406,37 @@ section { padding: 80px 24px; }
 .footer-grid--sub { margin: 48px 0; padding-top: 40px; border-top: 1px solid var(--border); }
 .footer-group-link {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 16px; margin-bottom: 24px;
+  padding: 14px 16px; margin-bottom: 14px;
   background: #f5f5f5; border-radius: 8px;
   font-size: 15px; font-weight: 500; line-height: 1.4;
   transition: background .15s;
 }
 .footer-group-link:hover { background: #ebebeb; }
 .footer-group-link svg { flex-shrink: 0; }
-.footer-nav-col li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.footer-grid .footer-nav-col ul, .footer-grid--sub h4 { padding: 0 16px; }
+/* the whole row is the link: grey button with an arrow on hover */
+.footer-nav-col li { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 40px 10px 16px; border-radius: 8px; transition: background .15s; }
+.footer-nav-col li a::before { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.footer-nav-col li::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 14px; height: 12px; margin-top: -6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none' stroke='%23111827' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6H13M8 1L13 6L8 11'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transform: translateX(-6px); transition: opacity .15s, transform .15s; pointer-events: none;
+}
+.footer-nav-col li:focus-within { background: #f5f5f5; }
+.footer-nav-col li:focus-within::after { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .footer-nav-col li:hover { background: #f5f5f5; }
+  .footer-nav-col li:hover::after { opacity: 1; transform: none; }
+}
+.footer-grid--sub h4 { padding: 0 16px; }
 .footer-new { flex-shrink: 0; padding: 1px 6px; border: 1px solid var(--border); border-radius: 4px; font-size: 11px; font-weight: 600; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted); }
-.footer-legal a:hover { color: var(--blue); }
+.footer-legal a:hover { color: var(--text); }
 .footer-logo { display: flex; align-items: center; }
 .footer-contact-items { display: flex; gap: 8px 24px; }
 .footer-contact-badge { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
 .footer-nav-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-.footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.footer-nav-col ul li a { font-size: 14px; font-weight: 500; color: var(--text); transition: color .15s; }
-.footer-nav-col ul li a:hover { color: var(--blue); }
+.footer-nav-col ul { list-style: none; }
+.footer-nav-col ul li a { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text); }
 
 /* ── FOOTER EMAIL BTN ── */
 .footer-email-btn {
@@ -489,8 +496,8 @@ section { padding: 80px 24px; }
   .section-title { font-size: 26px; margin-bottom: 32px; }
 
   /* footer */
-  .footer-hatch { height: 32px; }
-  .footer-body { padding: 40px 24px 32px; }
+  .site-footer { padding: 16px; }
+  .footer-body { padding: 40px 24px 88px; }
   .footer-top { flex-direction: column; align-items: flex-start; }
   .footer-contact-items { flex-direction: column; }
   .footer-grid { grid-template-columns: 1fr; gap: 36px; }

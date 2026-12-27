@@ -22,7 +22,7 @@
     .hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .hero-img-wrap { margin-top: 56px; padding: 0; }
     .hero-img-box { position: relative; max-width: 1152px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
-    .hero-img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 34%; }
+    .hero-img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 34%; }
     /* soft shade so the caption stays readable over the sunlit table */
     .hero-img-box picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, rgba(0,0,0,0.75), transparent 45%); }
     .hero-img-overlay {
@@ -47,6 +47,66 @@
       margin: 0;
     }
     .hero-eyebrow { margin-bottom: 16px; font-size: 14px; font-weight: 500; color: #000; }
+    /* ── SERVICES ── */
+    .svc { padding: 48px 24px 104px; background: #fff; }
+    .svc h2 { max-width: 640px; margin: 0 auto 48px; text-align: center; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -0.06em; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1152px; margin: 0 auto; }
+    .svc-card { position: relative; display: flex; flex-direction: column; height: 400px; padding: 28px 28px 0; border-radius: 12px; background: #f5f5f5; overflow: hidden; }
+    .svc-card h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -0.04em; }
+    .svc-card h3 svg { flex-shrink: 0; transition: transform .2s; }
+    .svc-card > p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #525252; }
+    @media (hover: hover) { .svc-card:hover h3 svg { transform: translateX(4px); } }
+    .svc-art { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 24px; font-size: 12px; line-height: 1.4; letter-spacing: -0.02em; }
+    .svc-art b { font-weight: 500; }
+    .svc-art small { font-size: 11px; color: var(--muted); }
+    .svc-panel { background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+    .svc-cut { flex: 1; border-radius: 12px 12px 0 0; overflow: hidden; }
+    .svc-btn { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-radius: 999px; background: #1b1b1b; color: #fff; font-weight: 500; }
+    /* website */
+    .svc-bar { display: flex; align-items: center; gap: 5px; padding: 9px 12px; border-bottom: 1px solid #eee; }
+    .svc-bar i { width: 7px; height: 7px; border-radius: 50%; background: #dcdcdc; }
+    .svc-bar small { flex: 1; margin: 0 32px 0 10px; padding: 2px 0; border-radius: 999px; background: #f5f5f5; text-align: center; }
+    .svc-dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
+    .svc-dishes img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 6px; }
+    .svc-dishes b, .svc-dishes small { display: block; }
+    .svc-dishes b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .svc-basket { margin: 0 14px; }
+    /* QR */
+    .svc-qr { align-self: center; width: 188px; padding: 18px 24px 0; text-align: center; }
+    .svc-qr b { display: block; margin-bottom: 12px; font-size: 13px; }
+    .svc-qr svg { display: block; width: 100%; height: auto; }
+    /* hardware */
+    .svc-art--hw { margin: 8px -28px 0; }
+    .svc-art--hw img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
+    /* marketing */
+    .svc-note { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+    .svc-note + .svc-note { margin-top: 10px; }
+    .svc-note img { width: 38px; height: 38px; object-fit: cover; border-radius: 9px; flex-shrink: 0; }
+    .svc-note b, .svc-note small { display: block; }
+    .svc-note i { flex-shrink: 0; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #1b1b1b; color: #fff; }
+    /* POS */
+    .svc-pos { padding: 14px 14px 0; }
+    .svc-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
+    .svc-row i { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #f5f5f5; font-style: normal; font-size: 11px; font-weight: 500; }
+    .svc-row b { flex: 1; }
+    .svc-pos .svc-btn { margin-top: 14px; }
+    /* courier */
+    .svc-map { position: relative; margin: 0 -28px; flex: 1; }
+    .svc-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .svc-ride { position: absolute; left: 28px; right: 28px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+    .svc-ride b, .svc-ride small { display: block; }
+    .svc-ride em { padding: 3px 10px; border-radius: 999px; background: #e3f1e4; color: #1f6b2c; font-style: normal; font-size: 11px; font-weight: 500; white-space: nowrap; }
+    @media (max-width: 1000px) and (min-width: 769px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) {
+      .svc { padding: 24px 0 64px; }
+      .svc h2 { margin-bottom: 28px; padding: 0 24px; font-size: 28px; }
+      .svc-grid { display: flex; gap: 16px; padding: 0 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 24px; scrollbar-width: none; }
+      .svc-grid::-webkit-scrollbar { display: none; }
+      .svc-card { flex: 0 0 min(82%, 340px); height: 390px; padding: 24px 24px 0; scroll-snap-align: start; }
+      .svc-art--hw, .svc-map { margin-left: -24px; margin-right: -24px; }
+      .svc-ride { left: 24px; right: 24px; }
+    }
+
     /* ── TRUSTED BY ── */
     .trust { display: flex; align-items: center; gap: 32px; max-width: 1152px; margin: 40px auto 0; }
     .trust-label { flex-shrink: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
@@ -191,25 +251,26 @@
     .kf-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
     /* ── FAQ ── */
-    .faq-section { }
-    .faq-layout { display: flex; gap: 64px; align-items: flex-start; }
-    .faq-left { flex: 0 0 280px; }
-    .faq-left h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.06em; margin-bottom: 12px; }
-    .faq-left p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
-    .btn-contact {
-      display: inline-flex; align-items: center; gap: 6px;
-      border: 1.5px solid var(--border); border-radius: 8px;
-      padding: 9px 18px; font-size: 13px; font-weight: 500;
+    .faq { padding: 40px 24px 112px; background: #fff; }
+    .faq h2 { margin-bottom: 48px; text-align: center; font-size: 40px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.2; }
+    .faq-list { max-width: 1152px; margin: 0 auto; }
+    .faq-item { border-radius: 16px; }
+    .faq-item summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 24px; font-size: 20px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.35; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary svg { flex-shrink: 0; transition: transform .2s; }
+    .faq-item + .faq-item summary::before { content: ""; position: absolute; top: 0; left: 24px; right: 24px; border-top: 1px solid var(--border); }
+    .faq-item[open] { background: #f5f5f5; }
+    .faq-item[open] summary { padding-bottom: 12px; }
+    .faq-item[open] summary svg { transform: rotate(45deg); }
+    .faq-item[open] summary::before, .faq-item[open] + .faq-item summary::before { display: none; }
+    .faq-item p { max-width: 960px; padding: 0 24px 26px; font-size: 16px; line-height: 1.7; color: #525252; }
+    @media (max-width: 768px) {
+      .faq { padding: 24px 16px 72px; }
+      .faq h2 { margin-bottom: 28px; font-size: 28px; }
+      .faq-item summary { padding: 20px 16px; font-size: 17px; }
+      .faq-item + .faq-item summary::before { left: 16px; right: 16px; }
+      .faq-item p { padding: 0 16px 20px; font-size: 15px; }
     }
-    .faq-right { flex: 1; }
-    .faq-item { border-bottom: 1px solid var(--border); }
-    .faq-question {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 0; font-size: 14px; font-weight: 500; cursor: pointer;
-    }
-    .faq-question .icon { font-size: 18px; color: var(--muted); }
-    .faq-answer { padding: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.6; }
-    .faq-answer a { color: var(--blue); }
 
     /* ── NEWSLETTER ── */
     .newsletter { text-align: center; padding: 80px 24px; }
@@ -230,35 +291,39 @@
     }
 
     /* ── HOW IT WORKS ── */
-    .hiw-section { padding: 80px 24px; background: #fff; }
-    .hiw-section h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.25; text-align: center; margin-bottom: 40px; }
-    .plat-bar { margin-bottom: 32px; }
-    .plat-tabs { display: flex; justify-content: center; gap: 40px; }
-    .plat-arrows { display: none; }
-    .plat-tab { display: flex; align-items: center; gap: 12px; padding: 0; background: none; border: none; cursor: pointer; font: inherit; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; color: var(--muted); transition: color .2s; }
-    .plat-tab:hover, .plat-tab[aria-selected="true"] { color: #000; }
-    .plat-icon { position: relative; width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: background .2s, color .2s; }
-    .plat-tab[aria-selected="true"] .plat-icon { background: #1b1b1b; color: #fff; }
-    .plat-panel { max-width: 1152px; height: 604px; margin: 0 auto; display: flex; background: #f5f4ef; border-radius: 12px; overflow: hidden; }
-    /* all panels share one cell, so the page doesn't jump when the tab changes */
-    .plat-panels { display: grid; max-width: 1152px; margin: 0 auto; }
-    .plat-panels > .plat-panel { grid-area: 1 / 1; width: 100%; min-width: 0; }
-    .plat-panel[hidden] { display: flex; visibility: hidden; }
-    /* timer line around the active icon; the next tab follows when it is full */
-    .plat-ring { position: absolute; inset: -5px; width: 46px; height: 46px; fill: none; stroke: #1b1b1b; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-    .plat-tab[aria-selected="true"] .plat-ring { opacity: 1; animation: plat-ring 6s linear forwards paused; }
-    .hiw-section.in-view .plat-tab[aria-selected="true"] .plat-ring { animation-play-state: running; }
-    .hiw-section.in-view:has(.plat-panels :focus-visible) .plat-tab .plat-ring { animation-play-state: paused; }
-    @media (hover: hover) { .hiw-section.in-view:has(.plat-panels a:hover) .plat-tab .plat-ring { animation-play-state: paused; } }
-    @media (prefers-reduced-motion: reduce) { .plat-ring { display: none; } }
-    @keyframes plat-ring { to { stroke-dashoffset: 0; } }
-    .plat-text { flex: 1; align-self: center; padding: 48px 48px 48px 72px; }
-    /* same type sizes as .feat-card-body */
-    .plat-text h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #111827; margin-bottom: 10px; max-width: 400px; }
-    .plat-text p { font-size: 14px; line-height: 1.6; color: #4b5563; margin-bottom: 10px; max-width: 400px; }
-    .plat-visual { flex: 0 0 54%; position: relative; display: flex; align-items: center; justify-content: center; padding: 0 48px 0 24px; }
-    #plat-2 .plat-visual { align-items: flex-end; }
-    /* runs to the bottom of the panel, cut just below the basket button */
+    .steps { padding: 88px 24px; color: #fff; border-radius: 32px 32px 0 0; background: radial-gradient(90% 56% at 62% 42%, #26262e 0%, rgba(10,10,10,0) 100%) #0a0a0a; }
+    .steps h2 { max-width: 960px; margin: 0 auto 64px; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -0.06em; text-align: center; }
+    .steps-inner { max-width: 1152px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 88px; align-items: center; }
+    /* all sets lie on top of each other; the chosen one fades in */
+    .steps-media { display: grid; }
+    .steps-set { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+    .steps-set.on { opacity: 1; visibility: visible; }
+    .steps-tile { display: block; width: 100%; height: 364px; object-fit: cover; border-radius: 12px; overflow: hidden; }
+    .steps-tile--art { margin-top: 72px; display: flex; align-items: center; justify-content: center; padding: 0 20px; background: #f5f4ef; }
+    .steps-tile--art > div { flex-shrink: 0; }
+    .steps-tile--art .plat-chat { width: 300px; zoom: .78; }
+    .steps-tile--art .plat-phone { width: 178px; align-self: flex-start; margin-top: 24px; border-radius: 22px 22px 0 0; }
+    .steps-tile--art .plat-loyal { width: 312px; zoom: .75; }
+    .steps-list { list-style: none; }
+    .steps-list li { display: flex; align-items: baseline; gap: 24px; }
+    .steps-num { width: 24px; flex-shrink: 0; font-size: 16px; color: #e2a84b; }
+    .steps-list a { flex: 1; padding: 18px 0; font-size: 32px; line-height: 1.25; letter-spacing: -0.05em; color: #fff; border-bottom: 1px solid rgba(255,255,255,.28); transition: color .3s, border-color .3s; }
+    .steps-list li:last-child a { border-bottom-color: transparent; }
+    .steps-cta { display: inline-flex; align-items: center; height: 48px; margin: 32px 0 0 48px; padding: 0 26px; background: #fff; color: #000; border-radius: 999px; font-size: 15px; font-weight: 500; transition: background .15s; }
+    .steps-cta:hover { background: #dcdcdc; }
+    @media (min-width: 901px) { .steps-list li:not(.on) a { color: #8d8d95; } }
+    /* phones and small tablets: only the titles */
+    @media (max-width: 900px) {
+      .steps { padding: 64px 24px; }
+      .steps h2 { font-size: 30px; margin-bottom: 36px; }
+      .steps-media { display: none; }
+      .steps-inner { grid-template-columns: minmax(0, 1fr); }
+      .steps-list li { gap: 14px; }
+      .steps-list a { font-size: 24px; padding: 16px 0; }
+      .steps-cta { margin: 24px 0 0 38px; }
+    }
+    @media (max-width: 768px) { .steps { border-radius: 24px 24px 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .steps-set { transition: none; } }
     .plat-phone { width: 290px; max-width: 100%; border-radius: 28px 28px 0 0; overflow: hidden; background: #fff; }
     .plat-phone img { width: 100%; height: auto; display: block; }
     /* chat with an AI assistant */
@@ -272,7 +337,6 @@
     .plat-chat-name { font-size: 19px; font-weight: 500; letter-spacing: -0.03em; }
     .plat-chat-meta { font-size: 13px; color: #4b5563; margin-bottom: 12px; }
     .plat-chat-btn { padding: 10px; text-align: center; font-size: 14px; font-weight: 500; background: #0b0b0b; color: #fff; border-radius: 999px; }
-    .plat-chat-a { margin-top: 16px; }
     /* redeeming points at checkout: fixed discounts, same layout as the real checkout */
     .plat-loyal { width: 100%; max-width: 320px; color: #000; }
     .plat-loyal-card { padding: 24px 20px 20px; background: #fff; border-radius: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); text-align: center; }
@@ -290,11 +354,6 @@
     .plat-loyal-applied { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 14px 18px; background: #0b0b0b; color: #fff; border-radius: 20px; font-size: 14px; font-weight: 500; letter-spacing: -0.02em; }
     .plat-loyal-applied svg { flex-shrink: 0; }
     .plat-loyal-applied b { margin-left: auto; font-weight: 600; white-space: nowrap; }
-    /* short, light transition when the slide changes */
-    .plat-panel:not([hidden]) .plat-text { animation: plat-in .4s ease-out both; }
-    .plat-panel:not([hidden]) .plat-visual { animation: plat-in .4s ease-out .08s both; }
-    @keyframes plat-in { from { opacity: 0; transform: translateY(10px); } }
-    @media (prefers-reduced-motion: reduce) { .plat-panel .plat-text, .plat-panel .plat-visual { animation: none !important; } }
     .hiw-v-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hiw-v-panel {
       position: absolute; inset: 24px;
@@ -319,43 +378,28 @@
     .hiw-ping { animation: ping 1.4s ease-in-out infinite; }
 
 
-    /* ── TESTIMONIALS ── */
-    .testimonial-section {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid #e5e7eb;
-      background: #fff;
-    }
-    .testimonial-quotes-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    .testimonial-item {
-      display: flex;
-      text-align: center;
-      flex-direction: column;
-      align-items: center;
-      padding: 72px 0;
-    }
-    .testimonial-logo {
-      font-size: 20px; font-weight: 600; color: var(--text);
-      margin-bottom: 32px; letter-spacing: -0.01em;
-    }
-    .testimonial-logo--biryani { font-family: 'the-seasons', serif; font-size: 24px; }
-    .testimonial-text {
-      font-size: 24px; font-weight: 400;
-      letter-spacing: -0.02em; line-height: 1.55;
-      color: #374151; margin-bottom: 32px; max-width: 760px;
-    }
-    .testimonial-author { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-    .testimonial-author strong { color: var(--text); font-weight: 600; }
-    .testimonial-link {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 14px; font-weight: 500; color: var(--blue); text-decoration: none;
-    }
-    .testimonial-link:hover { text-decoration: underline; }
+    /* ── REVIEW ── */
+    .review { padding: 104px 24px 80px; background: #fff; }
+    .review-quote { max-width: 800px; margin: 0 auto; text-align: center; }
+    .review-quote blockquote { margin: 28px 0 32px; font-size: 30px; font-weight: 500; letter-spacing: -0.045em; line-height: 1.4; }
+    .review-by { display: inline-flex; align-items: center; gap: 12px; text-align: left; font-size: 14px; line-height: 1.5; }
+    .review-by strong { display: block; font-weight: 500; }
+    .review-by span span { color: var(--muted); font-size: 13px; }
+    .review-logo { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 50%; }
+    .review-logo img { width: 34px; height: auto; }
+    .review-case { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1152px; margin: 96px auto 0; padding: 40px; border: 1px solid var(--border); border-radius: 28px; }
+    .review-case strong { display: block; margin-bottom: 6px; font-size: 34px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.2; }
+    .review-case p { font-size: 17px; line-height: 1.5; color: var(--muted); }
+    .review-case p b { font-weight: 500; color: var(--text); }
+    .review-case button { flex-shrink: 0; padding: 12px 22px; border: 0; border-radius: 999px; background: #1b1b1b; color: #fff; font: 500 14px/1.5 inherit; font-family: inherit; cursor: pointer; transition: background .15s; }
+    .review-case button:hover { background: #3a3a3a; }
     @media (max-width: 768px) {
-      .testimonial-text { font-size: 18px; }
+      .review { padding: 64px 16px 48px; }
+      .review-quote blockquote { margin: 20px 0 24px; font-size: 22px; }
+      .review-case { flex-direction: column; align-items: flex-start; margin-top: 56px; padding: 24px; border-radius: 20px; }
+      .review-case strong { font-size: 28px; }
+      .review-case p { font-size: 15px; }
+      .review-case button { width: 100%; }
     }
 
     /* ── FEATURE POPUP MINI-CARDS ── */
@@ -512,6 +556,8 @@
       color: #374151; margin-bottom: 20px;
       max-width: 640px; margin-left: auto; margin-right: auto;
     }
+    .fpop-testimonial-quote::before { content: "\201C"; }
+    .fpop-testimonial-quote::after { content: "\201D"; }
     .fpop-testimonial-author { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .fpop-testimonial-author strong { color: var(--text); font-weight: 600; }
     .fpop-testimonial-link {
@@ -540,67 +586,6 @@
       .fpop-cta-btns { flex-direction: column; }
       .fpop-cta-btns a { width: 100%; text-align: center; }
     }
-    /* ── CTA ── */
-    .cta-section {
-      background: #fff;
-    }
-    .cta-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 80px 96px;
-      background: #fff;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-    .cta-content { position: relative; z-index: 1; }
-    .cta-title {
-      font-size: 40px;
-      font-weight: 500;
-      letter-spacing: -0.06em;
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 16px;
-    }
-    .cta-sub {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 440px;
-      margin: 0 auto 32px;
-      line-height: 1.6;
-    }
-    .cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; }
-    .cta-btn-primary {
-      background: #1b1b1b; color: #fff;
-      font-size: 14px; font-weight: 500;
-      padding: 11px 22px; border-radius: 999px;
-      transition: background .15s;
-    }
-    .cta-btn-primary:hover { background: var(--blue); }
-    .cta-btn-outline {
-      background: #fff; color: var(--text);
-      font-size: 14px; font-weight: 500;
-      padding: 11px 22px; border-radius: 999px;
-      border: 1.5px solid var(--border);
-      transition: border-color .15s, color .15s;
-    }
-    .cta-btn-outline:hover { border-color: var(--blue); color: var(--blue); }
-    .cta-icon {
-      position: absolute;
-      width: 48px; height: 48px;
-      background: #fff;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
-    }
-    @media (max-width: 768px) {
-      .cta-inner { padding: 64px 24px; }
-      .cta-title { font-size: 28px; }
-      .cta-icon { display: none; }
-      .cta-btns { flex-direction: column; }
-      .cta-btn-primary, .cta-btn-outline { width: 100%; text-align: center; }
-    }
-
     /* ── ALT SECTION BG ── */
     .bg-alt { }
 
@@ -663,19 +648,6 @@
       .feature-card { padding: 32px 0; }
       .feature-card:nth-child(n+2) { border-left: none; }
 
-      .hiw-section { padding: 56px 24px; }
-      .hiw-section h2 { font-size: 26px; margin-bottom: 28px; }
-      /* only the active tab, with arrows to go to the others */
-      .plat-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; padding-left: 5px; }
-      .plat-tabs { min-width: 0; }
-      .plat-tab { text-align: left; line-height: 1.2; }
-      .plat-tab[aria-selected="false"] { display: none; }
-      .plat-arrows { display: flex; gap: 8px; flex-shrink: 0; }
-      .plat-arrow { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; color: #000; border: 1px solid #e5e7eb; border-radius: 50%; cursor: pointer; }
-      .plat-panel { height: auto; flex-direction: column; }
-      .plat-text { flex: none; align-self: stretch; padding: 28px 24px 40px; }
-      .plat-visual { flex: 1 0 auto; padding: 0 24px 24px; }
-      #plat-2 .plat-visual { padding-bottom: 0; }
 
       .split, .split.reverse { flex-direction: column; gap: 40px; }
       .hiw-phone-img { height: 280px; }
@@ -683,9 +655,6 @@
       .split-visual { width: 100%; }
 
       .kf-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-
-      .faq-layout { flex-direction: column; gap: 32px; }
-      .faq-left { flex: none; }
 
       .newsletter { padding: 56px 24px; }
       .nl-form { flex-direction: column; }
@@ -704,7 +673,7 @@
     }
 
     /* ── FEAT GRID ── */
-    .feat-grid-section { position: relative; z-index: 51; background: #0a0a0a; color: #fff; border-radius: 32px 32px 0 0; padding-bottom: 24px; }
+    .feat-grid-section { background: #0a0a0a; color: #fff; border-radius: 32px 32px 0 0; padding-bottom: 24px; }
     .feat-grid-heading {
       text-align: center;
       font-size: 32px;
@@ -773,7 +742,7 @@
     .also-arrow { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; color: #000; border: 1px solid #e5e7eb; border-radius: 50%; cursor: pointer; transition: opacity .2s; }
     .also-arrow:disabled { opacity: .35; cursor: default; }
     /* starts in line with the page, runs off the right edge of the screen */
-    .also-track { --side: max(24px, calc(50% - 576px)); position: relative; z-index: 51; display: flex; gap: 24px; padding: 6px var(--side); scroll-padding: 0 var(--side); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .also-track { --side: max(24px, calc(50% - 576px)); position: relative; display: flex; gap: 24px; padding: 6px var(--side); scroll-padding: 0 var(--side); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
     .also-track::-webkit-scrollbar { display: none; }
     .also-card { flex: 0 0 340px; height: 420px; display: flex; flex-direction: column; align-items: flex-start; padding: 32px 32px 0; border-radius: 16px; overflow: hidden; scroll-snap-align: start; transition: transform .25s; }
     .also-card h3 { font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: -0.03em; }
@@ -1034,8 +1003,8 @@
   <div class="hero-img-wrap">
     <div class="hero-img-box">
       <picture>
-        <source media="(max-width: 768px)" srcset="assets/hero-smashhh-mobile.jpg" />
-        <img src="assets/hero-smashhh.jpg" alt="Hand met een telefoon boven een houten tafel" class="hero-img" />
+        <source media="(max-width: 768px)" srcset="assets/hero-smashhh-2-mobile.jpg" />
+        <img src="assets/hero-smashhh-2.jpg" alt="Hand met een telefoon boven een houten tafel" class="hero-img" width="1920" height="960" fetchpriority="high" />
       </picture>
       <div class="hero-img-overlay">
         <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.0001 9.37635C12.3421 9.37635 9.37662 12.3419 9.37662 16C9.37662 19.6581 12.342 22.6236 16 22.6237C18.0149 22.6237 19.8197 21.7237 21.0344 20.3039L27.3741 27.254C27.0541 27.5775 26.7205 27.8872 26.3741 28.1825L20.3847 21.6163L24.8925 29.3044C24.4681 29.5887 24.0293 29.8531 23.5775 30.0965L19.4804 23.109L22.0677 30.8106C21.5181 31.036 20.9531 31.2317 20.3749 31.3957L18.1934 24.9016L18.9771 31.7247C18.3407 31.8444 17.6912 31.9265 17.0307 31.9685L16.3432 25.9833L15.8014 32C15.0803 31.9912 14.3708 31.9347 13.6757 31.8336L14.1457 26.6147L12.566 31.6318C11.8085 31.4661 11.0711 31.2467 10.3579 30.9779L11.6886 26.7513L9.4808 30.6171C8.72332 30.2787 7.99693 29.8832 7.30716 29.436L9.05038 26.3837L6.71083 29.0299C5.99153 28.5161 5.31653 27.9443 4.69273 27.3212L6.58279 25.1834L4.26352 26.8755C3.62571 26.1874 3.04761 25.4432 2.53756 24.651L3.93866 23.6288L2.35208 24.3559C0.860216 21.924 7.45699e-06 19.0628 0 16.0006C7.45699e-06 7.16378 7.16346 0 16.0001 0V9.37635ZM29.4016 24.7447C29.1835 25.0783 28.9533 25.4033 28.7116 25.719L21.0748 20.2563C21.3305 19.9518 21.5592 19.624 21.7574 19.2766L29.4016 24.7447ZM30.8756 21.9043C30.7492 22.2223 30.6131 22.5353 30.4674 22.8428L21.8759 19.0595C22.0328 18.7585 22.1674 18.4439 22.2774 18.1181L30.8756 21.9043ZM31.7646 18.7506C31.7159 19.0319 31.6597 19.3106 31.5965 19.5867L22.3883 17.7549C22.4628 17.483 22.5205 17.2042 22.56 16.9195L31.7646 18.7506ZM31.9956 15.6222C31.9985 15.748 32 15.8742 32 16.0006C32 16.0879 31.9993 16.1749 31.9979 16.2618H22.6183C22.6216 16.1749 22.6234 16.0877 22.6234 16C22.6234 15.8732 22.6197 15.7472 22.6126 15.6222H31.9956ZM31.6177 12.508C31.6577 12.6879 31.6947 12.869 31.7287 13.0511L22.5291 14.8811C22.4979 14.6977 22.4592 14.5168 22.4133 14.3389L31.6177 12.508ZM30.6371 9.52878C30.7118 9.69753 30.7838 9.86771 30.8527 10.0395L22.1864 13.6293C22.1199 13.4561 22.0465 13.2863 21.9663 13.1204L30.6371 9.52878ZM29.0919 6.80009C29.1983 6.9511 29.302 7.10412 29.4032 7.25886L21.605 12.4697C21.5062 12.3131 21.401 12.1609 21.2898 12.0135L29.0919 6.80009ZM27.046 4.42498C27.1797 4.55258 27.3111 4.68241 27.4404 4.81453L20.8093 11.4458C20.6822 11.3117 20.5495 11.1827 20.4117 11.0595L27.046 4.42498ZM24.6695 2.55018C24.8248 2.65051 24.9784 2.75346 25.1299 2.85895L19.9181 10.6592C19.7694 10.55 19.616 10.4467 19.4582 10.3499L24.6695 2.55018ZM21.8822 1.11597C22.0542 1.18403 22.2249 1.25496 22.394 1.32876L18.8034 9.99724C18.6366 9.91924 18.466 9.84795 18.292 9.78374L21.8822 1.11597ZM18.8677 0.256344C19.05 0.289335 19.2313 0.325368 19.4114 0.364489L17.5812 9.56629C17.4028 9.52259 17.2214 9.4862 17.0377 9.45726L18.8677 0.256344Z" fill="white"/></svg>
@@ -1063,87 +1032,40 @@
   </div>
 </div>
 
-<!-- HOW IT WORKS -->
-<section class="hiw-section">
-  <h2 data-i18n="hiw.h2">One platform, from getting found to loyal customers</h2>
-  <div class="plat-bar">
-  <div class="plat-tabs" role="tablist">
-    <button type="button" class="plat-tab" role="tab" id="plat-tab-1" aria-controls="plat-1" aria-selected="true">
-      <span class="plat-icon"><svg class="plat-ring" viewBox="0 0 46 46" aria-hidden="true"><path pathLength="1" d="M23 1a22 22 0 0 1 0 44a22 22 0 0 1 0-44"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></span>
-      <span data-i18n="plat.tab1">Get found</span>
-    </button>
-    <button type="button" class="plat-tab" role="tab" id="plat-tab-2" aria-controls="plat-2" aria-selected="false" tabindex="-1">
-      <span class="plat-icon"><svg class="plat-ring" viewBox="0 0 46 46" aria-hidden="true"><path pathLength="1" d="M23 1a22 22 0 0 1 0 44a22 22 0 0 1 0-44"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg></span>
-      <span data-i18n="plat.tab2">Sell direct</span>
-    </button>
-    <button type="button" class="plat-tab" role="tab" id="plat-tab-3" aria-controls="plat-3" aria-selected="false" tabindex="-1">
-      <span class="plat-icon"><svg class="plat-ring" viewBox="0 0 46 46" aria-hidden="true"><path pathLength="1" d="M23 1a22 22 0 0 1 0 44a22 22 0 0 1 0-44"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v5h-5"/></svg></span>
-      <span data-i18n="plat.tab3">Bring customers back</span>
-    </button>
-  </div>
-  <div class="plat-arrows">
-    <button type="button" class="plat-arrow" data-step="-1" aria-label="Vorige" data-i18n-aria="aria.prev"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button>
-    <button type="button" class="plat-arrow" data-step="1" aria-label="Volgende" data-i18n-aria="aria.next"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
-  </div>
-  </div>
-  <div class="plat-panels">
-  <div class="plat-panel" role="tabpanel" id="plat-1" aria-labelledby="plat-tab-1">
-    <div class="plat-text">
-      <h3 data-i18n="plat.h1">Easy to find when someone nearby wants to order</h3>
-      <p data-i18n="plat.p1">You get your own website that guests can find through Google and social media.</p>
-      <a href="binnenkort.html#word-gevonden" class="feat-card-btn" data-i18n="plat.b1">More about getting found</a>
-    </div>
-    <div class="plat-visual">
-      <div class="plat-chat" role="img" aria-label="Voorbeeld van een chat waarin een assistent Biryani House aanraadt" data-i18n-aria="aria.chat">
-        <div class="plat-chat-q" data-i18n="plat.chat_q">Waar bestel ik lekkere biryani in Rotterdam?</div>
-        <div class="plat-chat-card">
-          <div class="plat-chat-photos"><img src="assets/plat-biryani.jpg" alt="" /><img src="assets/plat-curry.jpg" alt="" /><img src="assets/plat-naan.jpg" alt="" /></div>
-          <div class="plat-chat-info">
-            <div class="plat-chat-name">Biryani House</div>
-            <div class="plat-chat-meta" data-i18n="plat.chat_meta">Indiaas · Rotterdam · 45 min bezorging</div>
-            <div class="plat-chat-btn" data-i18n="plat.chat_btn">Bestel direct</div>
-          </div>
-        </div>
-        <div class="plat-chat-a" data-i18n="plat.chat_a">Ik zou voor Biryani House gaan. Je bestelt er direct op hun eigen website.</div>
-      </div>
-    </div>
-  </div>
-  <div class="plat-panel" role="tabpanel" id="plat-2" aria-labelledby="plat-tab-2" hidden>
-    <div class="plat-text">
-      <h3 data-i18n="plat.h2">More direct orders, without platform commission</h3>
-      <p data-i18n="plat.p2">Customers order on your own ordering page or with a QR code at the table.</p>
-      <a href="#fpop-1" class="feat-card-btn" data-i18n="plat.b2">More about your ordering page</a>
-    </div>
-    <div class="plat-visual">
-      <div class="plat-phone"><img src="assets/plat-bestelpagina-2.webp" alt="Bestelpagina van Biryani House op een telefoon" /></div>
-    </div>
-  </div>
-  <div class="plat-panel" role="tabpanel" id="plat-3" aria-labelledby="plat-tab-3" hidden>
-    <div class="plat-text">
-      <h3 data-i18n="plat.h3">Turn first-time customers into regulars</h3>
-      <p data-i18n="plat.p3">Customers earn points when they order and trade them for a fixed discount at checkout.</p>
-      <a href="#fpop-3" class="feat-card-btn" data-i18n="plat.b3">More about loyalty</a>
-    </div>
-    <div class="plat-visual">
-      <div class="plat-loyal" role="img" aria-label="Voorbeeld van een spaarkaart: 5.200 punten, € 5 korting gebruikt" data-i18n-aria="aria.points">
-        <div class="plat-loyal-card">
-          <img class="plat-loyal-logo" src="assets/biryani-house-logo.png" alt="" />
-          <div class="plat-gauge">
-            <svg viewBox="0 0 260 140" fill="none" aria-hidden="true">
-              <path d="M18 130A112 112 0 0 1 242 130" stroke="#efede6" stroke-width="14" stroke-linecap="round"/>
-              <path d="M18 130A112 112 0 0 1 137 18.200" stroke="#8a0008" stroke-width="14" stroke-linecap="round"/>
-              <circle cx="137" cy="18.200" r="15" fill="#8a0008" stroke="#fff" stroke-width="4"/>
-              <path d="M137 10.200l2.200 5.800 5.800 2.200-5.800 2.200-2.200 5.800-2.200-5.800-5.800-2.200 5.800-2.200z" fill="#fff"/>
-            </svg>
-            <div class="plat-gauge-num"><b data-i18n="plat.pts_num">5.200</b><span data-i18n="plat.pts_word">punten</span></div>
-          </div>
-          <p class="plat-loyal-next" data-i18n="plat.pts_next">Nog 4.800 punten tot € 10 korting</p>
-          <div class="plat-tiers"><span data-i18n="plat.pts_t1">€ 2,50</span><span class="on">€ 5</span><span class="locked">€ 10</span><span class="locked">€ 15</span></div>
-        </div>
-        <div class="plat-loyal-applied"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.300l2.700 2.700L14 7.500" stroke="#0b0b0b" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="plat.pts_applied">Korting toegepast</span><b data-i18n="plat.pts_amount">− € 5,00</b></div>
-      </div>
-    </div>
-  </div>
+<!-- SERVICES -->
+<section class="svc">
+  <h2 data-i18n="svc.h2">Alles wat je restaurant nodig heeft, op één plek</h2>
+  <div class="svc-grid">
+    <a class="svc-card" href="#" onclick="openFpop('fpop-1');return false;">
+      <h3><span data-i18n="svc.web">Bestelwebsite</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+      <p data-i18n="svc.web_p">Klanten bestellen direct bij jou, in de stijl van je eigen merk.</p>
+      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-cut"><div class="svc-bar"><i></i><i></i><i></i><small data-i18n="svc.web_u">jouwrestaurant.nl</small></div><div class="svc-dishes"><div><img src="assets/plat-biryani.jpg" alt="" loading="lazy" /><b>Biryani</b><small>€ 16,50</small></div><div><img src="assets/plat-curry.jpg" alt="" loading="lazy" /><b>Curry</b><small>€ 17,95</small></div><div><img src="assets/plat-naan.jpg" alt="" loading="lazy" /><b>Naan</b><small>€ 3,50</small></div></div><div class="svc-btn svc-basket"><span data-i18n="svc.web_b">Bekijk je bestelling</span><span>€ 37,95</span></div></div></div>
+    </a>
+    <a class="svc-card" href="binnenkort.html#qr-bestellen">
+      <h3><span data-i18n="svc.qr">QR-code</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+      <p data-i18n="svc.qr_p">Gasten scannen de code en openen meteen je menu.</p>
+      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-cut svc-qr"><b data-i18n="svc.qr_t">Scan en bestel</b><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d="M9 0h1v1h-1zM16 0h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM16 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM19 16h1v1h-1zM11 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM18 0h7v7h-7zM19 1v5h5v-5zM20 2h3v3h-3zM0 18h7v7h-7zM1 19v5h5v-5zM2 20h3v3h-3z" fill="#111" fill-rule="evenodd"/><g transform="translate(9.500 9.500) scale(.1714)" shape-rendering="auto"><path d="M17.5001 10.2554C13.4992 10.2554 10.2557 13.4989 10.2557 17.5C10.2557 21.5011 13.4991 24.7446 17.5 24.7446C19.7038 24.7446 21.6778 23.7602 23.0064 22.2074L29.9404 29.8091C29.5904 30.1628 29.2255 30.5017 28.8466 30.8247L22.2958 23.6429L27.2262 32.0517C26.762 32.3626 26.282 32.6519 25.7879 32.9181L21.3067 25.2755L24.1365 33.6991C23.5354 33.9456 22.9175 34.1596 22.2851 34.339L19.899 27.2362L20.7562 34.6989C20.0602 34.8298 19.3497 34.9197 18.6273 34.9656L17.8754 28.4193L17.2828 35C16.4941 34.9904 15.7181 34.9286 14.9578 34.818L15.4718 29.1099L13.744 34.5972C12.9155 34.416 12.109 34.1761 11.3289 33.8821L12.7844 29.2593L10.3696 33.4875C9.54113 33.1173 8.74664 32.6847 7.99221 32.1956L9.89885 28.8572L7.33996 31.7515C6.55324 31.1895 5.81496 30.5641 5.13268 29.8825L7.19992 27.5443L4.66323 29.3951C3.96562 28.6425 3.33332 27.8285 2.77546 26.962L4.30791 25.844L2.57259 26.6393C0.940861 23.9794 8.15608e-06 20.85 0 17.5007C8.15608e-06 7.83538 7.83504 0 17.5001 0V10.2554ZM32.158 27.0645C31.9194 27.4294 31.6677 27.7849 31.4033 28.1302L23.0506 22.1553C23.3302 21.8223 23.5803 21.4637 23.7971 21.0837L32.158 27.0645ZM33.7701 23.9579C33.632 24.3057 33.483 24.648 33.3237 24.9844L23.9267 20.8463C24.0984 20.5171 24.2456 20.1731 24.3659 19.8166L33.7701 23.9579ZM34.7425 20.5085C34.6893 20.8161 34.6278 21.121 34.5587 21.423L24.4872 19.4194C24.5687 19.122 24.6317 18.8171 24.675 18.5057L34.7425 20.5085ZM34.9952 17.0868C34.9984 17.2244 35 17.3624 35 17.5007C35 17.5961 34.9993 17.6913 34.9977 17.7863H24.7388C24.7424 17.6913 24.7443 17.5959 24.7443 17.5C24.7443 17.3613 24.7403 17.2236 24.7326 17.0868H34.9952ZM34.5818 13.6806C34.6256 13.8774 34.6661 14.0755 34.7033 14.2747L24.6412 16.2762C24.6071 16.0756 24.5648 15.8777 24.5145 15.6831L34.5818 13.6806ZM33.5093 10.4221C33.591 10.6067 33.6697 10.7928 33.7452 10.9807L24.2664 14.9071C24.1937 14.7176 24.1133 14.5319 24.0256 14.3505L33.5093 10.4221ZM31.8193 7.43759C31.9356 7.60276 32.049 7.77013 32.1597 7.93937L23.6305 13.6387C23.5224 13.4675 23.4074 13.301 23.2857 13.1398L31.8193 7.43759ZM29.5816 4.83982C29.7277 4.97938 29.8715 5.12139 30.0129 5.26589L22.7602 12.5189C22.6211 12.3721 22.476 12.2311 22.3253 12.0964L29.5816 4.83982ZM26.9822 2.78926C27.1521 2.89899 27.3201 3.01159 27.4858 3.12698L21.7854 11.6585C21.6227 11.539 21.455 11.4261 21.2824 11.3202L26.9822 2.78926ZM23.9337 1.22059C24.1218 1.29503 24.3084 1.37261 24.4934 1.45333L20.5663 10.9345C20.3838 10.8492 20.1972 10.7712 20.0068 10.701L23.9337 1.22059ZM20.6366 0.280376C20.836 0.31646 21.0342 0.355872 21.2312 0.39866L19.2295 10.4631C19.0343 10.4153 18.836 10.3755 18.635 10.3439L20.6366 0.280376Z" fill="#111"/></g></svg></div></div>
+    </a>
+    <a class="svc-card" href="#" onclick="openFpop('fpop-4');return false;">
+      <h3><span data-i18n="svc.hw">Hardware</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+      <p data-i18n="svc.hw_p">Apparaten en printers die meteen met Opining werken.</p>
+      <div class="svc-art svc-art--hw" aria-hidden="true"><img src="assets/dienst-hardware.png" alt="" loading="lazy" /></div>
+    </a>
+    <a class="svc-card" href="binnenkort.html#campagnes">
+      <h3><span data-i18n="svc.mk">Marketingtools</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+      <p data-i18n="svc.mk_p">Breng klanten terug met e-mails, acties en spaarpunten.</p>
+      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-note"><img src="assets/plat-biryani.jpg" alt="" loading="lazy" /><div><b data-i18n="svc.mk_1">We hebben je gemist!</b><small data-i18n="svc.mk_1s">€ 5 korting op je bestelling</small></div></div><div class="svc-panel svc-note"><img src="assets/plat-curry.jpg" alt="" loading="lazy" /><div><b data-i18n="svc.mk_2">Bestel 1, krijg 1 gratis</b><small data-i18n="svc.mk_2s">Alleen dit weekend</small></div></div><div class="svc-panel svc-note"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/></svg></i><div><b data-i18n="svc.mk_3">Je hebt 250 punten</b><small data-i18n="svc.mk_3s">Wissel ze in voor korting</small></div></div></div>
+    </a>
+    <a class="svc-card" href="binnenkort.html#pos">
+      <h3><span>POS</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+      <p data-i18n="svc.pos_p">Neem bestellingen in je zaak op en print direct de bon.</p>
+      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-cut svc-pos"><div class="svc-row"><i>1</i><b>Chicken Biryani</b><span>€ 16,50</span></div><div class="svc-row"><i>1</i><b>Chicken Tikka Biryani</b><span>€ 17,95</span></div><div class="svc-row"><i>2</i><b>Naan</b><span>€ 7,00</span></div><div class="svc-btn"><span data-i18n="svc.pos_b">Afrekenen</span><span>€ 41,45</span></div></div></div>
+    </a>
+    <a class="svc-card" href="binnenkort.html#courier">
+      <h3><span>Opining Courier</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+      <p data-i18n="svc.co_p">Voor je eigen bezorgers, van de keuken tot aan de voordeur.</p>
+      <div class="svc-art" aria-hidden="true"><div class="svc-map"><svg viewBox="0 0 368 230" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#fff" stroke-width="12"><path d="M-10 60L380 20M-10 150L380 110M60 -10L100 240M190 -10L230 240M270 -10L300 240"/></g><path d="M79 51L207 38 221 126 285 120" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="79" cy="51" r="8" fill="#fff" stroke="#111" stroke-width="4"/><path d="M285 122c-9-11-14-17-14-25a14 14 0 0128 0c0 8-5 14-14 25z" fill="#111"/><circle cx="285" cy="97" r="5" fill="#fff"/></svg><div class="svc-panel svc-ride"><div><b data-i18n="svc.co_s">Bestelling onderweg</b><small data-i18n="svc.co_t">Bezorger</small></div><em data-i18n="svc.co_e">Onderweg</em></div></div></div>
+    </a>
   </div>
 </section>
 
@@ -1285,37 +1207,113 @@
   </div>
 </section>
 
-<!-- QUOTE -->
-<div class="testimonial-section" id="cases">
-  <div class="testimonial-quotes-wrap">
-    <div class="testimonial-item">
-      <div class="testimonial-logo testimonial-logo--biryani"><img src="assets/biryani-house-logo.png" alt="Biryani House" style="height:32px;width:auto;display:block;" /></div>
-      <p class="testimonial-text" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="testimonial-author"><strong>Thomas van der Berg,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></div>
-      <a href="#" class="testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<!-- REVIEW -->
+<section class="review" id="cases">
+  <figure class="review-quote">
+    <svg width="42" height="32" viewBox="0 0 42 32" fill="currentColor" aria-hidden="true"><path d="M0 32V17C0 7 5.500 1 17 0v7c-5 1-7.500 3.500-7.500 8H17v17zM24 32V17C24 7 29.500 1 41 0v7c-5 1-7.500 3.500-7.500 8H41v17z"/></svg>
+    <blockquote data-i18n="case.quote">Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.</blockquote>
+    <figcaption class="review-by">
+      <span class="review-logo"><img src="assets/biryani-house-logo.png" alt="" /></span>
+      <span><strong>Thomas van der Berg</strong><span data-i18n="case.role">Eigenaar van Biryani House, Rotterdam</span></span>
+    </figcaption>
+  </figure>
+  <div class="review-case">
+    <div>
+      <strong data-i18n="case.stat">Binnen één werkdag live</strong>
+      <p><span data-i18n="case.stat_a">De eigen bestelwebsite van</span> <b>Biryani House</b></p>
     </div>
+    <button type="button" onclick="openFpop('tpop-biryani')" data-i18n="case.link">Lees de case</button>
   </div>
-</div>
+</section>
 
-<!-- CTA -->
-<div class="cta-section">
-  <div class="cta-inner">
+<!-- FAQ -->
+<section class="faq">
+  <h2 data-i18n="faq.h2">Vragen van ondernemers zoals jij</h2>
+  <div class="faq-list">
+    <details class="faq-item" name="faq">
+      <summary><span data-i18n="faq.q1">Wat is Opining?</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary>
+      <p data-i18n="faq.a1">Opining is een systeem voor online bestellen, gemaakt voor afhaal- en bezorgrestaurants. Je krijgt een eigen bestelpagina waar klanten direct bij jou bestellen, zonder bezorgplatform ertussen. Je bestellingen, omzet en klanten zie je in één dashboard.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><span data-i18n="faq.q2">Wat kost Opining?</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary>
+      <p data-i18n="faq.a2">Opining kost €29 per maand, exclusief btw. Hosting is inbegrepen. De transactiekosten van een online betaling worden bij het afrekenen aan de besteller doorberekend. Heb je meerdere filialen of specifieke wensen? Dan maken we een pakket op maat.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><span data-i18n="faq.q3">Kan ik overstappen van mijn huidige bestelsysteem?</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary>
+      <p data-i18n="faq.a3">Ja. Heb je al een eigen domeinnaam, dan kun je die blijven gebruiken. Plan een demo, dan bespreken we je situatie en wat er nodig is om over te stappen.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><span data-i18n="faq.q4">Kan ik Thuisbezorgd en Uber Eats blijven gebruiken?</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary>
+      <p data-i18n="faq.a4">Ja. Je eigen bestelpagina staat los van die platforms, dus je kunt ze naast elkaar gebruiken. Bestellen klanten via je eigen pagina, dan betaal je daarover geen commissie aan een bezorgplatform.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><span data-i18n="faq.q5">Werkt Opining met mijn kassasysteem?</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary>
+      <p data-i18n="faq.a5">Opining werkt met populaire kassasystemen en bonnenprinters. Twijfel je of die van jou erbij zit? Neem contact op, dan kijken we het voor je na.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><span data-i18n="faq.q6">Hoeveel werk kost het om te beginnen?</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary>
+      <p data-i18n="faq.a6">Weinig. Je hebt geen technische kennis nodig. Bij Biryani House stond de bestelwebsite binnen één werkdag live.</p>
+    </details>
+  </div>
+</section>
 
-    <div class="cta-content">
-      <h2 class="cta-title" data-i18n-html="cta.title">Ready to launch your<br>restaurant online?</h2>
-      <p class="cta-sub" data-i18n="cta.sub">Join restaurants that save on commission fees and take control of their own online orders.</p>
-      <div class="cta-btns">
-        <a href="contact.html" class="cta-btn-primary" data-i18n="cta.btn1">Plan a demo</a>
-        <a href="pricing.html" class="cta-btn-outline" data-i18n="cta.btn2">See pricing</a>
+<!-- HOW IT WORKS -->
+<section class="steps">
+  <h2 data-i18n="hiw.h2">Eén platform, van gevonden worden tot vaste klanten</h2>
+  <div class="steps-inner">
+    <div class="steps-media" aria-hidden="true">
+      <div class="steps-set on">
+        <img class="steps-tile" src="assets/stap-gevonden.jpg" alt="" loading="lazy" />
+        <div class="steps-tile steps-tile--art"><div class="plat-chat">
+        <div class="plat-chat-q" data-i18n="plat.chat_q">Waar bestel ik lekkere biryani in Rotterdam?</div>
+        <div class="plat-chat-card">
+          <div class="plat-chat-photos"><img src="assets/plat-biryani.jpg" alt="" /><img src="assets/plat-curry.jpg" alt="" /><img src="assets/plat-naan.jpg" alt="" /></div>
+          <div class="plat-chat-info">
+            <div class="plat-chat-name">Biryani House</div>
+            <div class="plat-chat-meta" data-i18n="plat.chat_meta">Indiaas · Rotterdam · 45 min bezorging</div>
+            <div class="plat-chat-btn" data-i18n="plat.chat_btn">Bestel direct</div>
+          </div>
+        </div>
+      </div></div>
+      </div>
+      <div class="steps-set">
+        <img class="steps-tile" src="assets/stap-verkoop.jpg" alt="" loading="lazy" />
+        <div class="steps-tile steps-tile--art"><div class="plat-phone"><img src="assets/plat-bestelpagina-2.webp" alt="" loading="lazy" /></div></div>
+      </div>
+      <div class="steps-set">
+        <img class="steps-tile" src="assets/stap-terug.jpg" alt="" loading="lazy" />
+        <div class="steps-tile steps-tile--art"><div class="plat-loyal">
+        <div class="plat-loyal-card">
+          <img class="plat-loyal-logo" src="assets/biryani-house-logo.png" alt="" />
+          <div class="plat-gauge">
+            <svg viewBox="0 0 260 140" fill="none" aria-hidden="true">
+              <path d="M18 130A112 112 0 0 1 242 130" stroke="#efede6" stroke-width="14" stroke-linecap="round"/>
+              <path d="M18 130A112 112 0 0 1 137 18.200" stroke="#8a0008" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="137" cy="18.200" r="15" fill="#8a0008" stroke="#fff" stroke-width="4"/>
+              <path d="M137 10.200l2.200 5.800 5.800 2.200-5.800 2.200-2.200 5.800-2.200-5.800-5.800-2.200 5.800-2.200z" fill="#fff"/>
+            </svg>
+            <div class="plat-gauge-num"><b data-i18n="plat.pts_num">5.200</b><span data-i18n="plat.pts_word">punten</span></div>
+          </div>
+          <p class="plat-loyal-next" data-i18n="plat.pts_next">Nog 4.800 punten tot € 10 korting</p>
+          <div class="plat-tiers"><span data-i18n="plat.pts_t1">€ 2,50</span><span class="on">€ 5</span><span class="locked">€ 10</span><span class="locked">€ 15</span></div>
+        </div>
+        <div class="plat-loyal-applied"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.300l2.700 2.700L14 7.500" stroke="#0b0b0b" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="plat.pts_applied">Korting toegepast</span><b data-i18n="plat.pts_amount">− € 5,00</b></div>
+      </div></div>
       </div>
     </div>
-
+    <div>
+      <ol class="steps-list">
+      <li class="on"><span class="steps-num">01</span><a href="binnenkort.html#word-gevonden" data-i18n="plat.tab1">Word gevonden</a></li>
+      <li><span class="steps-num">02</span><a href="#fpop-1" data-i18n="plat.tab2">Verkoop direct</a></li>
+      <li><span class="steps-num">03</span><a href="#fpop-3" data-i18n="plat.tab3">Laat klanten terugkomen</a></li>
+      </ol>
+      <a href="contact.html" class="steps-cta" data-i18n="cta.btn1">Plan een demo</a>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- FOOTER -->
 <footer class="site-footer">
-  <div class="footer-hatch"></div>
   <div class="footer-body">
     <div class="footer-top">
       <a href="index.html" class="footer-logo"><img src="assets/logo.svg" alt="Opining" height="28" /></a>
@@ -1806,34 +1804,20 @@
 
 <script>
   // Tabs in "Eén platform": Word gevonden / Verkoop direct / Laat klanten terugkomen
+  // hovering (or tabbing to) a title shows its own pair of images
   (function() {
-    var tabs = Array.from(document.querySelectorAll('.plat-tab'));
-    function select(tab, focus) {
-      tabs.forEach(function(t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function(t, i) {
-      t.addEventListener('click', function() { select(t); });
-      t.querySelector('.plat-ring').addEventListener('animationend', function() { select(tabs[(i + 1) % tabs.length]); });
-      t.addEventListener('keydown', function(e) {
-        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
-      });
+    var items = document.querySelectorAll('.steps-list li');
+    var sets = document.querySelectorAll('.steps-set');
+    items.forEach(function(item, n) {
+      function show() {
+        items.forEach(function(o, i) {
+          o.classList.toggle('on', i === n);
+          sets[i].classList.toggle('on', i === n);
+        });
+      }
+      item.addEventListener('mouseenter', show);
+      item.addEventListener('focusin', show);
     });
-    document.querySelectorAll('.plat-arrow').forEach(function(b) {
-      b.addEventListener('click', function() {
-        var now = tabs.findIndex(function(t) { return t.getAttribute('aria-selected') === 'true'; });
-        select(tabs[(now + Number(b.dataset.step) + tabs.length) % tabs.length]);
-      });
-    });
-    // the timer runs whenever the tabs themselves are on screen
-    var section = document.querySelector('.hiw-section');
-    new IntersectionObserver(function(en) { section.classList.toggle('in-view', en[en.length - 1].isIntersecting); }).observe(section.querySelector('.plat-tabs'));
   })();
 
 
