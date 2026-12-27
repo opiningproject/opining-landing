@@ -231,14 +231,6 @@
       var link = Array.from(document.querySelectorAll('.site-footer a')).find(function(a) {
         return location.hash && a.getAttribute('href') === 'binnenkort.html' + location.hash;
       });
-      // services on the homepage that have no footer link
-      var product = { '#pos': 'Opining POS', '#courier': 'Opining Courier' }[location.hash];
-      if (!link && product) {
-        title.removeAttribute('data-i18n');
-        title.textContent = product;
-        document.title = product + ' – Opining';
-        window.scrollTo(0, 0);
-      }
       if (!link) return;
       var key = link.matches('[data-i18n]') ? link : link.querySelector('[data-i18n]');
       if (key) title.setAttribute('data-i18n', key.getAttribute('data-i18n'));

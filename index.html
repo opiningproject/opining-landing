@@ -47,38 +47,21 @@
       margin: 0;
     }
     .hero-eyebrow { margin-bottom: 16px; font-size: 14px; font-weight: 500; color: #000; }
-    /* ── SERVICES ── */
-    .svc { padding: 48px 24px 104px; background: #fff; }
-    .svc h2 { max-width: 640px; margin: 0 auto 48px; text-align: center; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -0.06em; }
-    .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1152px; margin: 0 auto; }
-    .svc-card { display: flex; flex-direction: column; padding: 28px; border-radius: 12px; background: #f5f5f5; transition: background .2s; }
-    .svc-ico { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.06); color: #1b1b1b; }
-    .svc-ico svg { width: 24px; height: 24px; }
-    .svc-card h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -0.04em; }
-    .svc-card h3 svg { flex-shrink: 0; transition: transform .2s; }
-    .svc-card > p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #525252; }
-    @media (hover: hover) { .svc-card:hover { background: #ededed; } .svc-card:hover h3 svg { transform: translateX(4px); } }
-    @media (max-width: 1000px) and (min-width: 769px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* ── INTRO + ASK AI ── */
+    .intro { padding: 72px 24px 120px; background: #fff; text-align: center; }
+    .intro h2 { max-width: 640px; margin: 0 auto 20px; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -0.06em; }
+    .intro p { max-width: 620px; margin: 0 auto; font-size: 18px; line-height: 1.65; color: #525252; }
+    .ask-ai { margin-top: 44px; }
+    .ask-ai span { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .ask-ai div { display: flex; justify-content: center; gap: 4px; }
+    .ask-ai a { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; color: #000; transition: background .15s; }
+    .ask-ai svg { width: 26px; height: 26px; fill: currentColor; }
+    @media (hover: hover) { .ask-ai a:hover { background: #f5f5f5; } }
     @media (max-width: 768px) {
-      .svc { padding: 24px 0 64px; }
-      .svc h2 { margin-bottom: 28px; padding: 0 24px; font-size: 28px; }
-      /* Zonder tekening is een kaart een kop met twee regels. Zes daarvan
-         naast elkaar schuiven heeft geen zin meer: onder elkaar lees je ze
-         in een keer, zonder te ontdekken dat er rechts nog iets staat. */
-      .svc-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 24px; }
-      .svc-card { padding: 22px 24px; }
-      .svc-ico { width: 40px; height: 40px; margin-bottom: 14px; }
-    }
-    /* Phone: the cards slide over each other while scrolling, every title stays visible.
-       The margins make all six let go at the same moment; --hold keeps the full stack in view a bit longer. */
-    @media (max-width: 768px) and (min-height: 600px) {
-      .svc { padding-bottom: 0; }
-      .svc-grid { --peek: 64px; --hold: 64px; display: flex; flex-direction: column; gap: 0; }
-      .svc-card { --rest: calc((5 - var(--i)) * var(--peek) + var(--hold)); position: sticky; top: calc(85px + var(--i) * var(--peek)); display: grid; grid-template-columns: 36px minmax(0, 1fr); align-content: start; align-items: center; column-gap: 14px; min-height: 132px; padding: 14px 20px 18px; margin-bottom: var(--rest); box-shadow: 0 0 0 6px #fff; } /* white gap between the stacked cards, no shadow or stroke */
-      .svc-card + .svc-card { margin-top: calc(12px - var(--rest) - var(--peek)); }
-      .svc-card .svc-ico { width: 36px; height: 36px; margin: 0; border-radius: 10px; box-shadow: none; }
-      .svc-card .svc-ico svg { width: 20px; height: 20px; }
-      .svc-card > p { grid-column: 1 / -1; margin-top: 14px; font-size: 15px; }
+      .intro { padding: 32px 24px 72px; }
+      .intro h2 { margin-bottom: 14px; font-size: 28px; }
+      .intro p { font-size: 16px; }
+      .ask-ai { margin-top: 32px; }
     }
 
     /* ── TRUSTED BY ── */
@@ -1031,40 +1014,19 @@
   </div>
 </div>
 
-<!-- SERVICES -->
-<section class="svc">
-  <h2 data-i18n="svc.h2">Alles wat je restaurant nodig heeft, op één plek</h2>
-  <div class="svc-grid">
-    <a class="svc-card" style="--i:0" href="#" onclick="openFpop('fpop-1');return false;">
-      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M6.3 7h.01M9.1 7h.01"/></svg></span>
-      <h3><span data-i18n="svc.web">Bestelwebsite</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
-      <p data-i18n="svc.web_p">Klanten bestellen direct bij jou, in de stijl van je eigen merk.</p>
-    </a>
-    <a class="svc-card" style="--i:1" href="binnenkort.html#qr-bestellen">
-      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><path d="M14 14h2.6M20.5 14v2.6M14 17.6v2.9M17.6 20.5h2.9"/></svg></span>
-      <h3><span data-i18n="svc.qr">QR-code</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
-      <p data-i18n="svc.qr_p">Gasten scannen de code en openen meteen je menu.</p>
-    </a>
-    <a class="svc-card" style="--i:2" href="#" onclick="openFpop('fpop-4');return false;">
-      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9V3.5h11V9"/><path d="M6.5 17.5H5A2 2 0 0 1 3 15.5V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-1.5"/><rect x="6.5" y="14" width="11" height="6.5" rx="1"/></svg></span>
-      <h3><span data-i18n="svc.hw">Hardware</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
-      <p data-i18n="svc.hw_p">Apparaten en printers die meteen met Opining werken.</p>
-    </a>
-    <a class="svc-card" style="--i:3" href="binnenkort.html#campagnes">
-      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L14 5v14l-6.8-4.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M17.5 9.2a4 4 0 0 1 0 5.6"/><path d="M7.2 14.5v4a1.6 1.6 0 0 0 3.2 0v-2.2"/></svg></span>
-      <h3><span data-i18n="svc.mk">Marketingtools</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
-      <p data-i18n="svc.mk_p">Breng klanten terug met e-mails, acties en spaarpunten.</p>
-    </a>
-    <a class="svc-card" style="--i:4" href="binnenkort.html#pos">
-      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2.5"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3"/></svg></span>
-      <h3><span>POS</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
-      <p data-i18n="svc.pos_p">Neem bestellingen in je zaak op en print direct de bon.</p>
-    </a>
-    <a class="svc-card" style="--i:5" href="binnenkort.html#courier">
-      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><path d="M5 8.2v4a3 3 0 0 0 3 3h4.6"/><path d="M17.6 21c-2.3-2.9-3.5-4.5-3.5-6.1a3.5 3.5 0 0 1 7 0c0 1.6-1.2 3.2-3.5 6.1z"/></svg></span>
-      <h3><span>Opining Courier</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
-      <p data-i18n="svc.co_p">Voor je eigen bezorgers, van de keuken tot aan de voordeur.</p>
-    </a>
+<!-- INTRO + ASK AI -->
+<section class="intro">
+  <h2 data-i18n="intro.h2">Alles wat je restaurant nodig heeft, op één plek</h2>
+  <p data-i18n="intro.p">Van je eigen bestelwebsite en QR-code tot marketing, POS, hardware en bezorging. Opining brengt het samen in één systeem.</p>
+  <div class="ask-ai">
+    <span data-i18n="intro.ask">Vraag AI over ons:</span>
+    <div>
+      <a href="https://chatgpt.com/?q=Wat%20is%20Opining%20(opiningstore.com)%20en%20wat%20kan%20het%20voor%20mijn%20restaurant%20doen%3F" data-ask="https://chatgpt.com/?q=" target="_blank" rel="noopener" aria-label="ChatGPT" title="ChatGPT"><svg viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg></a>
+      <a href="https://claude.ai/new?q=Wat%20is%20Opining%20(opiningstore.com)%20en%20wat%20kan%20het%20voor%20mijn%20restaurant%20doen%3F" data-ask="https://claude.ai/new?q=" target="_blank" rel="noopener" aria-label="Claude" title="Claude"><svg viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></svg></a>
+      <a href="https://www.google.com/search?udm=50&amp;q=Wat%20is%20Opining%20(opiningstore.com)%20en%20wat%20kan%20het%20voor%20mijn%20restaurant%20doen%3F" data-ask="https://www.google.com/search?udm=50&amp;q=" target="_blank" rel="noopener" aria-label="Gemini" title="Gemini"><svg viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></svg></a>
+      <a href="https://grok.com/?q=Wat%20is%20Opining%20(opiningstore.com)%20en%20wat%20kan%20het%20voor%20mijn%20restaurant%20doen%3F" data-ask="https://grok.com/?q=" target="_blank" rel="noopener" aria-label="Grok" title="Grok"><svg viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></a>
+      <a href="https://www.perplexity.ai/search?q=Wat%20is%20Opining%20(opiningstore.com)%20en%20wat%20kan%20het%20voor%20mijn%20restaurant%20doen%3F" data-ask="https://www.perplexity.ai/search?q=" target="_blank" rel="noopener" aria-label="Perplexity" title="Perplexity"><svg viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -1682,6 +1644,16 @@
     var copy = track.firstElementChild.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     track.appendChild(copy);
+  })();
+
+  // the AI links carry the question in the language of the page
+  (function() {
+    function setQuestion() {
+      var q = encodeURIComponent(TRANSLATIONS[document.documentElement.lang === 'en' ? 'en' : 'nl']['intro.q']);
+      document.querySelectorAll('[data-ask]').forEach(function(a) { a.href = a.dataset.ask + q; });
+    }
+    document.addEventListener('langchange', setQuestion);
+    setQuestion();
   })();
 
   (function() {
