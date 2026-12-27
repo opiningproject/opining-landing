@@ -51,60 +51,23 @@
     .svc { padding: 48px 24px 104px; background: #fff; }
     .svc h2 { max-width: 640px; margin: 0 auto 48px; text-align: center; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -0.06em; }
     .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1152px; margin: 0 auto; }
-    .svc-card { position: relative; display: flex; flex-direction: column; height: 400px; padding: 28px 28px 0; border-radius: 12px; background: #f5f5f5; overflow: hidden; }
+    .svc-card { display: flex; flex-direction: column; padding: 28px; border-radius: 12px; background: #f5f5f5; transition: background .2s; }
+    .svc-ico { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.06); color: #1b1b1b; }
+    .svc-ico svg { width: 24px; height: 24px; }
     .svc-card h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 20px; font-weight: 500; line-height: 1.35; letter-spacing: -0.04em; }
     .svc-card h3 svg { flex-shrink: 0; transition: transform .2s; }
     .svc-card > p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #525252; }
-    @media (hover: hover) { .svc-card:hover h3 svg { transform: translateX(4px); } }
-    .svc-art { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 24px; font-size: 12px; line-height: 1.4; letter-spacing: -0.02em; }
-    .svc-art b { font-weight: 500; }
-    .svc-art small { font-size: 11px; color: var(--muted); }
-    .svc-panel { background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
-    .svc-cut { flex: 1; border-radius: 12px 12px 0 0; overflow: hidden; }
-    .svc-btn { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-radius: 999px; background: #1b1b1b; color: #fff; font-weight: 500; }
-    /* website */
-    .svc-bar { display: flex; align-items: center; gap: 5px; padding: 9px 12px; border-bottom: 1px solid #eee; }
-    .svc-bar i { width: 7px; height: 7px; border-radius: 50%; background: #dcdcdc; }
-    .svc-bar small { flex: 1; margin: 0 32px 0 10px; padding: 2px 0; border-radius: 999px; background: #f5f5f5; text-align: center; }
-    .svc-dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
-    .svc-dishes img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 6px; }
-    .svc-dishes b, .svc-dishes small { display: block; }
-    .svc-dishes b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .svc-basket { margin: 0 14px; }
-    /* QR */
-    .svc-qr { align-self: center; width: 188px; padding: 18px 24px 0; text-align: center; }
-    .svc-qr b { display: block; margin-bottom: 12px; font-size: 13px; }
-    .svc-qr svg { display: block; width: 100%; height: auto; }
-    /* hardware */
-    .svc-art--hw { margin: 8px -28px 0; }
-    .svc-art--hw img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
-    /* marketing */
-    .svc-note { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
-    .svc-note + .svc-note { margin-top: 10px; }
-    .svc-note img { width: 38px; height: 38px; object-fit: cover; border-radius: 9px; flex-shrink: 0; }
-    .svc-note b, .svc-note small { display: block; }
-    .svc-note i { flex-shrink: 0; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #1b1b1b; color: #fff; }
-    /* POS */
-    .svc-pos { padding: 14px 14px 0; }
-    .svc-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
-    .svc-row i { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #f5f5f5; font-style: normal; font-size: 11px; font-weight: 500; }
-    .svc-row b { flex: 1; }
-    .svc-pos .svc-btn { margin-top: 14px; }
-    /* courier */
-    .svc-map { position: relative; margin: 0 -28px; flex: 1; }
-    .svc-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .svc-ride { position: absolute; left: 28px; right: 28px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
-    .svc-ride b, .svc-ride small { display: block; }
-    .svc-ride em { padding: 3px 10px; border-radius: 999px; background: #e3f1e4; color: #1f6b2c; font-style: normal; font-size: 11px; font-weight: 500; white-space: nowrap; }
+    @media (hover: hover) { .svc-card:hover { background: #ededed; } .svc-card:hover h3 svg { transform: translateX(4px); } }
     @media (max-width: 1000px) and (min-width: 769px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 768px) {
       .svc { padding: 24px 0 64px; }
       .svc h2 { margin-bottom: 28px; padding: 0 24px; font-size: 28px; }
-      .svc-grid { display: flex; gap: 16px; padding: 0 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 24px; scrollbar-width: none; }
-      .svc-grid::-webkit-scrollbar { display: none; }
-      .svc-card { flex: 0 0 min(82%, 340px); height: 390px; padding: 24px 24px 0; scroll-snap-align: start; }
-      .svc-art--hw, .svc-map { margin-left: -24px; margin-right: -24px; }
-      .svc-ride { left: 24px; right: 24px; }
+      /* Zonder tekening is een kaart een kop met twee regels. Zes daarvan
+         naast elkaar schuiven heeft geen zin meer: onder elkaar lees je ze
+         in een keer, zonder te ontdekken dat er rechts nog iets staat. */
+      .svc-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 24px; }
+      .svc-card { padding: 22px 24px; }
+      .svc-ico { width: 40px; height: 40px; margin-bottom: 14px; }
     }
 
     /* ── TRUSTED BY ── */
@@ -1037,34 +1000,34 @@
   <h2 data-i18n="svc.h2">Alles wat je restaurant nodig heeft, op één plek</h2>
   <div class="svc-grid">
     <a class="svc-card" href="#" onclick="openFpop('fpop-1');return false;">
+      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M6.3 7h.01M9.1 7h.01"/></svg></span>
       <h3><span data-i18n="svc.web">Bestelwebsite</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
       <p data-i18n="svc.web_p">Klanten bestellen direct bij jou, in de stijl van je eigen merk.</p>
-      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-cut"><div class="svc-bar"><i></i><i></i><i></i><small data-i18n="svc.web_u">jouwrestaurant.nl</small></div><div class="svc-dishes"><div><img src="assets/plat-biryani.jpg" alt="" loading="lazy" /><b>Biryani</b><small>€ 16,50</small></div><div><img src="assets/plat-curry.jpg" alt="" loading="lazy" /><b>Curry</b><small>€ 17,95</small></div><div><img src="assets/plat-naan.jpg" alt="" loading="lazy" /><b>Naan</b><small>€ 3,50</small></div></div><div class="svc-btn svc-basket"><span data-i18n="svc.web_b">Bekijk je bestelling</span><span>€ 37,95</span></div></div></div>
     </a>
     <a class="svc-card" href="binnenkort.html#qr-bestellen">
+      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><path d="M14 14h2.6M20.5 14v2.6M14 17.6v2.9M17.6 20.5h2.9"/></svg></span>
       <h3><span data-i18n="svc.qr">QR-code</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
       <p data-i18n="svc.qr_p">Gasten scannen de code en openen meteen je menu.</p>
-      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-cut svc-qr"><b data-i18n="svc.qr_t">Scan en bestel</b><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d="M9 0h1v1h-1zM16 0h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM16 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM19 16h1v1h-1zM11 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM18 0h7v7h-7zM19 1v5h5v-5zM20 2h3v3h-3zM0 18h7v7h-7zM1 19v5h5v-5zM2 20h3v3h-3z" fill="#111" fill-rule="evenodd"/><g transform="translate(9.500 9.500) scale(.1714)" shape-rendering="auto"><path d="M17.5001 10.2554C13.4992 10.2554 10.2557 13.4989 10.2557 17.5C10.2557 21.5011 13.4991 24.7446 17.5 24.7446C19.7038 24.7446 21.6778 23.7602 23.0064 22.2074L29.9404 29.8091C29.5904 30.1628 29.2255 30.5017 28.8466 30.8247L22.2958 23.6429L27.2262 32.0517C26.762 32.3626 26.282 32.6519 25.7879 32.9181L21.3067 25.2755L24.1365 33.6991C23.5354 33.9456 22.9175 34.1596 22.2851 34.339L19.899 27.2362L20.7562 34.6989C20.0602 34.8298 19.3497 34.9197 18.6273 34.9656L17.8754 28.4193L17.2828 35C16.4941 34.9904 15.7181 34.9286 14.9578 34.818L15.4718 29.1099L13.744 34.5972C12.9155 34.416 12.109 34.1761 11.3289 33.8821L12.7844 29.2593L10.3696 33.4875C9.54113 33.1173 8.74664 32.6847 7.99221 32.1956L9.89885 28.8572L7.33996 31.7515C6.55324 31.1895 5.81496 30.5641 5.13268 29.8825L7.19992 27.5443L4.66323 29.3951C3.96562 28.6425 3.33332 27.8285 2.77546 26.962L4.30791 25.844L2.57259 26.6393C0.940861 23.9794 8.15608e-06 20.85 0 17.5007C8.15608e-06 7.83538 7.83504 0 17.5001 0V10.2554ZM32.158 27.0645C31.9194 27.4294 31.6677 27.7849 31.4033 28.1302L23.0506 22.1553C23.3302 21.8223 23.5803 21.4637 23.7971 21.0837L32.158 27.0645ZM33.7701 23.9579C33.632 24.3057 33.483 24.648 33.3237 24.9844L23.9267 20.8463C24.0984 20.5171 24.2456 20.1731 24.3659 19.8166L33.7701 23.9579ZM34.7425 20.5085C34.6893 20.8161 34.6278 21.121 34.5587 21.423L24.4872 19.4194C24.5687 19.122 24.6317 18.8171 24.675 18.5057L34.7425 20.5085ZM34.9952 17.0868C34.9984 17.2244 35 17.3624 35 17.5007C35 17.5961 34.9993 17.6913 34.9977 17.7863H24.7388C24.7424 17.6913 24.7443 17.5959 24.7443 17.5C24.7443 17.3613 24.7403 17.2236 24.7326 17.0868H34.9952ZM34.5818 13.6806C34.6256 13.8774 34.6661 14.0755 34.7033 14.2747L24.6412 16.2762C24.6071 16.0756 24.5648 15.8777 24.5145 15.6831L34.5818 13.6806ZM33.5093 10.4221C33.591 10.6067 33.6697 10.7928 33.7452 10.9807L24.2664 14.9071C24.1937 14.7176 24.1133 14.5319 24.0256 14.3505L33.5093 10.4221ZM31.8193 7.43759C31.9356 7.60276 32.049 7.77013 32.1597 7.93937L23.6305 13.6387C23.5224 13.4675 23.4074 13.301 23.2857 13.1398L31.8193 7.43759ZM29.5816 4.83982C29.7277 4.97938 29.8715 5.12139 30.0129 5.26589L22.7602 12.5189C22.6211 12.3721 22.476 12.2311 22.3253 12.0964L29.5816 4.83982ZM26.9822 2.78926C27.1521 2.89899 27.3201 3.01159 27.4858 3.12698L21.7854 11.6585C21.6227 11.539 21.455 11.4261 21.2824 11.3202L26.9822 2.78926ZM23.9337 1.22059C24.1218 1.29503 24.3084 1.37261 24.4934 1.45333L20.5663 10.9345C20.3838 10.8492 20.1972 10.7712 20.0068 10.701L23.9337 1.22059ZM20.6366 0.280376C20.836 0.31646 21.0342 0.355872 21.2312 0.39866L19.2295 10.4631C19.0343 10.4153 18.836 10.3755 18.635 10.3439L20.6366 0.280376Z" fill="#111"/></g></svg></div></div>
     </a>
     <a class="svc-card" href="#" onclick="openFpop('fpop-4');return false;">
+      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9V3.5h11V9"/><path d="M6.5 17.5H5A2 2 0 0 1 3 15.5V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-1.5"/><rect x="6.5" y="14" width="11" height="6.5" rx="1"/></svg></span>
       <h3><span data-i18n="svc.hw">Hardware</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
       <p data-i18n="svc.hw_p">Apparaten en printers die meteen met Opining werken.</p>
-      <div class="svc-art svc-art--hw" aria-hidden="true"><img src="assets/dienst-hardware.png" alt="" loading="lazy" /></div>
     </a>
     <a class="svc-card" href="binnenkort.html#campagnes">
+      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L14 5v14l-6.8-4.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M17.5 9.2a4 4 0 0 1 0 5.6"/><path d="M7.2 14.5v4a1.6 1.6 0 0 0 3.2 0v-2.2"/></svg></span>
       <h3><span data-i18n="svc.mk">Marketingtools</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
       <p data-i18n="svc.mk_p">Breng klanten terug met e-mails, acties en spaarpunten.</p>
-      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-note"><img src="assets/plat-biryani.jpg" alt="" loading="lazy" /><div><b data-i18n="svc.mk_1">We hebben je gemist!</b><small data-i18n="svc.mk_1s">€ 5 korting op je bestelling</small></div></div><div class="svc-panel svc-note"><img src="assets/plat-curry.jpg" alt="" loading="lazy" /><div><b data-i18n="svc.mk_2">Bestel 1, krijg 1 gratis</b><small data-i18n="svc.mk_2s">Alleen dit weekend</small></div></div><div class="svc-panel svc-note"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/></svg></i><div><b data-i18n="svc.mk_3">Je hebt 250 punten</b><small data-i18n="svc.mk_3s">Wissel ze in voor korting</small></div></div></div>
     </a>
     <a class="svc-card" href="binnenkort.html#pos">
+      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2.5"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3"/></svg></span>
       <h3><span>POS</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
       <p data-i18n="svc.pos_p">Neem bestellingen in je zaak op en print direct de bon.</p>
-      <div class="svc-art" aria-hidden="true"><div class="svc-panel svc-cut svc-pos"><div class="svc-row"><i>1</i><b>Chicken Biryani</b><span>€ 16,50</span></div><div class="svc-row"><i>1</i><b>Chicken Tikka Biryani</b><span>€ 17,95</span></div><div class="svc-row"><i>2</i><b>Naan</b><span>€ 7,00</span></div><div class="svc-btn"><span data-i18n="svc.pos_b">Afrekenen</span><span>€ 41,45</span></div></div></div>
     </a>
     <a class="svc-card" href="binnenkort.html#courier">
+      <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><path d="M5 8.2v4a3 3 0 0 0 3 3h4.6"/><path d="M17.6 21c-2.3-2.9-3.5-4.5-3.5-6.1a3.5 3.5 0 0 1 7 0c0 1.6-1.2 3.2-3.5 6.1z"/></svg></span>
       <h3><span>Opining Courier</span><svg width="16" height="14" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
       <p data-i18n="svc.co_p">Voor je eigen bezorgers, van de keuken tot aan de voordeur.</p>
-      <div class="svc-art" aria-hidden="true"><div class="svc-map"><svg viewBox="0 0 368 230" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#fff" stroke-width="12"><path d="M-10 60L380 20M-10 150L380 110M60 -10L100 240M190 -10L230 240M270 -10L300 240"/></g><path d="M79 51L207 38 221 126 285 120" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="79" cy="51" r="8" fill="#fff" stroke="#111" stroke-width="4"/><path d="M285 122c-9-11-14-17-14-25a14 14 0 0128 0c0 8-5 14-14 25z" fill="#111"/><circle cx="285" cy="97" r="5" fill="#fff"/></svg><div class="svc-panel svc-ride"><div><b data-i18n="svc.co_s">Bestelling onderweg</b><small data-i18n="svc.co_t">Bezorger</small></div><em data-i18n="svc.co_e">Onderweg</em></div></div></div>
     </a>
   </div>
 </section>
