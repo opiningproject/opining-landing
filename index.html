@@ -661,69 +661,96 @@
     /* starts in line with the page, runs off the right edge of the screen */
     .also-track { --side: max(24px, calc(50% - 576px)); position: relative; display: flex; gap: 24px; padding: 6px var(--side); scroll-padding: 0 var(--side); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
     .also-track::-webkit-scrollbar { display: none; }
-    .also-card { flex: 0 0 340px; height: 420px; display: flex; flex-direction: column; align-items: flex-start; padding: 32px 32px 0; border-radius: 16px; overflow: hidden; scroll-snap-align: start; transition: transform .25s; }
-    .also-card h3 { font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: -0.03em; }
+    .also-card { position: relative; flex: 0 0 340px; height: 420px; display: flex; flex-direction: column; align-items: flex-start; padding: 32px 32px 0; border-radius: 16px; overflow: hidden; scroll-snap-align: start; }
+    .also-card h3 { position: relative; z-index: 1; font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: -0.03em; text-wrap: balance; }
+    .also-card--sky { background: #bfe2f8; color: #0d2433; }
+    .also-card--ice { background: #e6f2fa; color: #0d2433; }
     .also-card--brown { background: #2f2621; color: #fff; }
     .also-card--dark { background: #222; color: #fff; }
     .also-card--sand { background: #ddd4c8; color: #2b2622; }
     .also-card--green { background: #cfdcc6; color: #1f2a1c; }
-    .also-go { width: 32px; height: 32px; margin-top: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(0,0,0,.09); transition: transform .25s; }
+    .also-go { position: relative; z-index: 1; width: 32px; height: 32px; margin-top: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(0,0,0,.09); transition: transform .25s; }
     .also-card--brown .also-go, .also-card--dark .also-go { background: rgba(255,255,255,.18); }
-    @media (hover: hover) { .also-card:hover { transform: scale(1.01); } .also-card:hover .also-go { transform: rotate(-45deg); } }
-    .also-art { width: 100%; flex: 1; min-height: 0; margin-top: 24px; display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; letter-spacing: -0.02em; }
+    /* one drawing per card; it sits on the bottom edge and may run off the card */
+    .also-art { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; font-size: 13px; line-height: 1.4; letter-spacing: -0.02em; }
+    .also-scene { position: absolute; left: 50%; bottom: 0; width: 340px; height: 250px; margin-left: -170px; }
+    .also-scene > *, .also-art > svg { position: absolute; }
     .also-art b { font-weight: 600; }
     .also-art small { font-size: 12px; color: #6b7280; }
     .also-art em, .also-art i { font-style: normal; }
-    .also-mail { flex: 1; background: #fff; color: #000; border-radius: 18px 18px 0 0; overflow: hidden; text-align: center; }
-    .also-mail-top { padding: 8px; }
-    .also-mail-top svg { width: 40px; height: 40px; display: block; margin: 0 auto; }
-    .also-mail-img { width: 100%; height: 84px; object-fit: cover; display: block; }
-    .also-mail-body { padding: 12px 14px 20px; }
-    .also-mail-body b { display: block; font-size: 15px; }
-    .also-mail-body small { display: block; margin: 2px 0 10px; }
-    .also-pill { display: inline-block; padding: 7px 18px; background: #0b0b0b; color: #fff; border-radius: 999px; font-weight: 500; font-size: 12px; }
-    .also-panel { padding: 16px; background: #fff; color: #000; border-radius: 18px; }
-    .also-panel--cut { flex: 1; padding-bottom: 0; border-radius: 18px 18px 0 0; }
-    .also-switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #eee; }
-    .also-switch i { width: 34px; height: 20px; flex-shrink: 0; border-radius: 999px; background: #0b0b0b; position: relative; }
-    .also-switch i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
-    .also-dish { display: flex; align-items: center; gap: 12px; }
-    .also-dish + .also-dish { margin-top: 12px; }
-    .also-dish img { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
-    .also-dish b, .also-dish small { display: block; }
-    .also-dish em { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: #e2a84b; font-size: 11px; font-weight: 500; }
-    .also-label { display: block; margin: 14px 0 8px; }
-    .also-opt { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
-    .also-opt small { margin-left: auto; }
-    .also-opt i { width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid #cfcfcf; border-radius: 6px; color: #fff; display: flex; align-items: center; justify-content: center; }
-    .also-opt.on i { background: #0b0b0b; border-color: #0b0b0b; }
-    .also-opt svg { width: 12px; height: 12px; }
-    .also-stats { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 32px; padding: 18px; border: 1px solid #3a3a3a; border-radius: 18px; background: #2c2c2c; }
-    .also-stats small { color: #b5b5b5; }
-    .also-stats > b { font-size: 26px; line-height: 1.3; letter-spacing: -0.04em; }
-    .also-bars { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
-    .also-bars i { flex: 1; border-radius: 6px; background: #585858; }
-    .also-bars .top { background: #fff; }
-    .also-days { display: flex; gap: 8px; margin-top: 8px; font-size: 11px; color: #b5b5b5; text-align: center; }
-    .also-days span { flex: 1; }
-    .also-person { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #fff; color: #000; border-radius: 16px; }
-    .also-person + .also-person { margin-top: 8px; }
-    .also-person:nth-child(2) { opacity: .75; }
-    .also-person:nth-child(3) { opacity: .5; }
-    .also-person small { margin-left: auto; color: #4b5563; }
-    .also-person i, .also-driver i { width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #1f2a1c; color: #fff; font-size: 11px; font-weight: 500; }
-    .also-map { position: relative; flex: 1; min-height: 0; margin-bottom: 32px; border-radius: 18px; overflow: hidden; background: #3b312b; }
-    .also-map > svg { display: block; width: 100%; }
-    .also-driver { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; color: #000; border-radius: 14px; }
-    .also-driver i { background: #2f2621; }
-    .also-driver b, .also-driver small { display: block; line-height: 1.35; }
-    .also-driver em { margin-left: auto; padding: 2px 9px; border-radius: 999px; background: #dcefd8; color: #1d5a2a; font-size: 11px; font-weight: 500; }
+    .also-art img { display: block; object-fit: contain; }
+    /* 1: letter coming out of an envelope */
+    .also-env { left: 0; top: 0; width: 340px; height: 250px; }
+    .also-letter { left: 62px; top: 16px; width: 216px; height: 200px; background: #fff; color: #000; border-radius: 16px; overflow: hidden; text-align: center; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+    .also-logo { height: 92px; padding-top: 20px; font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -0.07em; }
+    .also-logo span { display: block; margin-top: 1px; font-size: 13px; font-weight: 500; letter-spacing: -0.02em; }
+    .also-letter b, .also-letter small { display: block; }
+    .also-letter b { font-size: 14px; }
+    .also-sent { left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 7px 14px 7px 9px; background: #0d2433; color: #fff; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    /* 2: buy one, get one */
+    .also-duo { top: 34px; width: 138px; height: 142px; padding-top: 20px; background: rgba(255,255,255,.12); border-radius: 20px; }
+    .also-duo img { width: auto; height: 94px; margin-left: 48px; } /* the can is centred, its shadow falls to the right */
+    .also-plus { left: 154px; top: 82px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #000; }
+    .also-gratis { right: 18px; top: 22px; padding: 4px 12px; background: #4db5ee; color: #08202e; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .also-deal { left: 20px; right: 20px; bottom: 32px; height: 58px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #000; border-radius: 16px; font-size: 14px; font-weight: 500; }
+    .also-deal i { width: 38px; height: 22px; flex-shrink: 0; border-radius: 999px; background: #0172af; position: relative; }
+    .also-deal i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+    /* 3: sales line, edge to edge */
+    .also-sum { position: absolute; left: 32px; top: 0; }
+    .also-sum small { display: block; font-size: 13px; color: #4a6272; }
+    .also-sum b { font-size: 34px; font-weight: 500; line-height: 1.25; letter-spacing: -0.05em; }
+    .also-sum em { margin-left: 8px; padding: 3px 9px; vertical-align: 7px; background: #fff; color: #0172af; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .also-art > .also-line { left: 0; bottom: 0; width: 100%; height: 160px; }
+    .also-dot { position: absolute; left: 77%; bottom: 124px; width: 16px; height: 16px; margin: 0 0 -8px -8px; border: 4px solid #fff; border-radius: 50%; background: #0172af; }
+    .also-dot span { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 5px 11px; background: #0d2433; color: #fff; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    /* 4: dish with extras */
+    .also-hero { left: 32px; top: 0; width: 276px; height: 250px; background: rgba(255,255,255,.45); border-radius: 20px 20px 0 0; }
+    /* the photo has a white background; multiply lets the card show through */
+    .also-hero img { width: 100%; height: 118px; margin-top: 8px; mix-blend-mode: multiply; }
+    .also-extra { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px 0 10px; background: #fff; color: #000; border-radius: 999px; font-weight: 500; white-space: nowrap; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+    .also-extra i { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #efeae3; }
+    .also-extra.on i { background: #0172af; color: #fff; }
+    .also-cart { left: 52px; right: 52px; bottom: 12px; display: flex; justify-content: space-between; font-weight: 600; }
+    /* 5: a regular, on top of the pile */
+    .also-pile { bottom: 60px; height: 130px; border-radius: 18px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+    .also-guest { left: 32px; right: 32px; bottom: 32px; padding: 16px; background: #fff; color: #000; border-radius: 18px; }
+    .also-guest > div { display: flex; align-items: center; gap: 11px; }
+    .also-guest b, .also-guest small { display: block; }
+    .also-guest i { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #bfe2f8; color: #0d2433; font-weight: 600; }
+    .also-guest em { margin-left: auto; padding: 4px 10px; background: #e6f2fa; color: #0172af; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .also-guest .also-fav { margin-top: 14px; padding: 8px; background: #f5f5f5; border-radius: 14px; }
+    .also-fav img { width: 58px; height: 40px; }
+    /* 7: orders from every channel in one list, running off the right and fading out below */
+    .also-orders { position: absolute; inset: 14px 0 0 22px; -webkit-mask-image: linear-gradient(#000 45%, transparent 96%); mask-image: linear-gradient(#000 45%, transparent 96%); }
+    .also-order { position: relative; height: 56px; display: flex; align-items: center; padding-left: 10px; white-space: nowrap; font-size: 14px; }
+    .also-order.on { background: linear-gradient(90deg, rgba(13,36,51,.09), rgba(13,36,51,.02)); border-radius: 14px 0 0 14px; }
+    .also-order > b { width: 82px; flex-shrink: 0; font-weight: 500; }
+    .also-from { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 6px; background: #fff; border-radius: 11px; font-size: 13px; font-weight: 500; }
+    .also-from svg { width: 23px; height: 23px; flex-shrink: 0; border-radius: 7px; }
+    .also-order em { position: absolute; left: 252px; padding: 5px 13px; border-radius: 999px; background: #bfe2f8; color: #0172af; font-size: 12px; font-weight: 600; }
+    .also-order em.busy { background: #f6ecc4; color: #7a5b00; }
+    .also-order em.done { background: #dcefd8; color: #1d5a2a; }
+    /* 6: map, edge to edge */
+    .also-art > .also-map { inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+    .also-driver { left: 20px; right: 20px; bottom: 24px; height: 62px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 11px; background: #fff; color: #000; border-radius: 16px; }
+    .also-driver i { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #1f2a1c; color: #fff; }
+    .also-driver b, .also-driver small { display: block; }
+    .also-driver em { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #dcefd8; color: #1d5a2a; font-size: 11px; font-weight: 600; }
+    @media (hover: hover) {
+      .also-card:hover .also-go { transform: rotate(-45deg); }
+      .also-card:hover .also-letter { transform: translateY(-10px); }
+      .also-card:hover .also-extra { transform: translateX(6px); }
+      .also-card:hover .also-extra + .also-extra { transform: translateX(-6px); }
+      .also-card:hover .also-pile { transform: translateY(-6px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .also-card * { transition: none !important; } }
     @media (max-width: 768px) {
       .also { padding: 56px 0; }
       .also-head h2 { font-size: 26px; }
       /* one card at a time: full width, and the gap is as wide as the side padding so the next one stays out of view */
       .also-track { gap: 24px; scroll-snap-type: x mandatory; }
       .also-card { flex-basis: 100%; padding: 26px 24px 0; scroll-snap-stop: always; }
+      .also-sum { left: 24px; }
     }
 
     /* ── HIW TERMINAL ILLUSTRATION ── */
@@ -803,9 +830,6 @@
 </head>
 <body>
 
-
-<!-- Logo of "Forno Zita", the made-up restaurant in the example screens -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zita" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#1f4d3a"/><path d="M15 21v-3a9 9 0 0118 0v3" fill="none" stroke="#f6ead8" stroke-width="2.200" stroke-linecap="round"/><path d="M24 11.500c.6 2.600 3.600 3.700 3.600 6.600a3.600 3.600 0 01-7.200 0c0-1.500.9-2.300 1.600-3.200.4.700.8 1 1.200 1.100-.3-1.800 0-3.300.8-4.500z" fill="#f0a63c"/><text x="24" y="31" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.600" font-weight="700" letter-spacing=".3" fill="#f6ead8">FORNO</text><text x="24" y="41" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="800" letter-spacing=".8" fill="#f6ead8">ZITA</text></symbol></svg>
 
 <!-- NAV -->
 <nav>
@@ -1036,37 +1060,40 @@
     <div class="also-arrows"><button type="button" class="also-arrow" data-step="-1" aria-label="Vorige" data-i18n-aria="aria.prev"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button><button type="button" class="also-arrow" data-step="1" aria-label="Volgende" data-i18n-aria="aria.next"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button></div>
   </div>
   <div class="also-track">
-      <a class="also-card also-card--brown" href="binnenkort.html#campagnes">
-        <h3 data-i18n="also.c1">Stuur je klanten een e-mail met een actie</h3>
+      <a class="also-card also-card--sky" href="binnenkort.html#campagnes">
+        <h3 data-i18n="also.c1">Stuur je klanten een mail met een actie</h3>
         <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
         <div class="also-art" aria-hidden="true">
-          <div class="also-mail">
-            <div class="also-mail-top"><svg class="zita-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#zita"/></svg></div>
-            <img class="also-mail-img" src="assets/zita-sfeer.jpg" alt="" loading="lazy" />
-            <div class="also-mail-body"><b data-i18n="also.mail_h">We hebben je gemist!</b><small data-i18n="also.mail_p">Dit weekend € 5 korting op je bestelling.</small><span class="also-pill" data-i18n="also.mail_b">Bestel nu</span></div>
+          <div class="also-scene">
+          <svg class="also-env" viewBox="0 0 340 250"><path d="M36 134q0-5 4-8L160 42q10-7 20 0l120 84q4 3 4 8v116H36z" fill="#86bfe2"/></svg>
+          <div class="also-letter"><div class="also-logo">Jeff’s<span>bakery</span></div><b data-i18n="also.mail_h">We hebben je gemist!</b><small data-i18n="also.mail_p">€ 5 korting dit weekend</small></div>
+          <svg class="also-env" viewBox="0 0 340 250"><path d="M36 136q0-9 8-4l116 70q10 6 20 0l116-70q8-5 8 4v114H36z" fill="#dff1fc"/><path d="M36 250l104-60M304 250l-104-60" stroke="#c3e2f5" stroke-width="1.500"/></svg>
+          <span class="also-sent"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.300l2.300 2.300 4.700-5"/></svg><span data-i18n="also.sent">Verstuurd</span></span>
           </div>
         </div>
       </a>
-      <a class="also-card also-card--sand" href="binnenkort.html">
+      <a class="also-card also-card--brown" href="binnenkort.html">
         <h3 data-i18n="also.c2">Zet zelf acties en kortingen aan</h3>
         <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
         <div class="also-art" aria-hidden="true">
-          <div class="also-panel">
-            <div class="also-switch"><b data-i18n="also.deal">Bestel 1, krijg 1 gratis</b><i></i></div>
-            <div class="also-dish"><img src="assets/zita-margherita.jpg" alt="" loading="lazy" /><div><b>Pizza Margherita</b><small data-i18n="also.p1">€ 12,50</small><em data-i18n="also.free">1 gratis</em></div></div>
-            <div class="also-dish"><img src="assets/zita-pepperoni.jpg" alt="" loading="lazy" /><div><b>Pizza Pepperoni</b><small data-i18n="also.p2">€ 14,50</small><em data-i18n="also.free">1 gratis</em></div></div>
+          <div class="also-scene">
+          <span class="also-duo" style="left:28px"><img src="assets/cola-zero.png" width="284" height="380" alt="" loading="lazy" /></span>
+          <span class="also-duo" style="right:28px"><img src="assets/cola-zero.png" width="284" height="380" alt="" loading="lazy" /></span>
+          <span class="also-plus"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="M6 1.500v9M1.500 6h9"/></svg></span>
+          <span class="also-gratis" data-i18n="also.free">Gratis</span>
+          <div class="also-deal"><span data-i18n="also.deal">Bestel 1, krijg 1 gratis</span><i></i></div>
           </div>
         </div>
       </a>
-      <a class="also-card also-card--dark" href="binnenkort.html">
-        <h3 data-i18n="also.c3">Zie in één oogopslag hoe je zaak draait</h3>
+      <a class="also-card also-card--ice" href="binnenkort.html#marktplaatsen">
+        <h3 data-i18n="also.c7">Beheer bestellingen van platforms zonder extra tablets</h3>
         <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
         <div class="also-art" aria-hidden="true">
-          <div class="also-stats">
-            <small data-i18n="also.week">Omzet deze week</small>
-            <b data-i18n="also.sales">€ 2.335</b>
-            <div class="also-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:63%"></i><i style="height:86%"></i><i class="top" style="height:100%"></i><i style="height:74%"></i></div>
-            <div class="also-days"><span data-i18n="also.d0">ma</span><span data-i18n="also.d1">di</span><span data-i18n="also.d2">wo</span><span data-i18n="also.d3">do</span><span data-i18n="also.d4">vr</span><span data-i18n="also.d5">za</span><span data-i18n="also.d6">zo</span></div>
+          <div class="also-orders">
+            <div class="also-order"><b>#1024</b><span class="also-from"><svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="#0b0b0b"/><path transform="translate(4.500 4.500) scale(.4286)" d="M17.5001 10.2554C13.4992 10.2554 10.2557 13.4989 10.2557 17.5C10.2557 21.5011 13.4991 24.7446 17.5 24.7446C19.7038 24.7446 21.6778 23.7602 23.0064 22.2074L29.9404 29.8091C29.5904 30.1628 29.2255 30.5017 28.8466 30.8247L22.2958 23.6429L27.2262 32.0517C26.762 32.3626 26.282 32.6519 25.7879 32.9181L21.3067 25.2755L24.1365 33.6991C23.5354 33.9456 22.9175 34.1596 22.2851 34.339L19.899 27.2362L20.7562 34.6989C20.0602 34.8298 19.3497 34.9197 18.6273 34.9656L17.8754 28.4193L17.2828 35C16.4941 34.9904 15.7181 34.9286 14.9578 34.818L15.4718 29.1099L13.744 34.5972C12.9155 34.416 12.109 34.1761 11.3289 33.8821L12.7844 29.2593L10.3696 33.4875C9.54113 33.1173 8.74664 32.6847 7.99221 32.1956L9.89885 28.8572L7.33996 31.7515C6.55324 31.1895 5.81496 30.5641 5.13268 29.8825L7.19992 27.5443L4.66323 29.3951C3.96562 28.6425 3.33332 27.8285 2.77546 26.962L4.30791 25.844L2.57259 26.6393C0.940861 23.9794 8.15608e-06 20.85 0 17.5007C8.15608e-06 7.83538 7.83504 0 17.5001 0V10.2554ZM32.158 27.0645C31.9194 27.4294 31.6677 27.7849 31.4033 28.1302L23.0506 22.1553C23.3302 21.8223 23.5803 21.4637 23.7971 21.0837L32.158 27.0645ZM33.7701 23.9579C33.632 24.3057 33.483 24.648 33.3237 24.9844L23.9267 20.8463C24.0984 20.5171 24.2456 20.1731 24.3659 19.8166L33.7701 23.9579ZM34.7425 20.5085C34.6893 20.8161 34.6278 21.121 34.5587 21.423L24.4872 19.4194C24.5687 19.122 24.6317 18.8171 24.675 18.5057L34.7425 20.5085ZM34.9952 17.0868C34.9984 17.2244 35 17.3624 35 17.5007C35 17.5961 34.9993 17.6913 34.9977 17.7863H24.7388C24.7424 17.6913 24.7443 17.5959 24.7443 17.5C24.7443 17.3613 24.7403 17.2236 24.7326 17.0868H34.9952ZM34.5818 13.6806C34.6256 13.8774 34.6661 14.0755 34.7033 14.2747L24.6412 16.2762C24.6071 16.0756 24.5648 15.8777 24.5145 15.6831L34.5818 13.6806ZM33.5093 10.4221C33.591 10.6067 33.6697 10.7928 33.7452 10.9807L24.2664 14.9071C24.1937 14.7176 24.1133 14.5319 24.0256 14.3505L33.5093 10.4221ZM31.8193 7.43759C31.9356 7.60276 32.049 7.77013 32.1597 7.93937L23.6305 13.6387C23.5224 13.4675 23.4074 13.301 23.2857 13.1398L31.8193 7.43759ZM29.5816 4.83982C29.7277 4.97938 29.8715 5.12139 30.0129 5.26589L22.7602 12.5189C22.6211 12.3721 22.476 12.2311 22.3253 12.0964L29.5816 4.83982ZM26.9822 2.78926C27.1521 2.89899 27.3201 3.01159 27.4858 3.12698L21.7854 11.6585C21.6227 11.539 21.455 11.4261 21.2824 11.3202L26.9822 2.78926ZM23.9337 1.22059C24.1218 1.29503 24.3084 1.37261 24.4934 1.45333L20.5663 10.9345C20.3838 10.8492 20.1972 10.7712 20.0068 10.701L23.9337 1.22059ZM20.6366 0.280376C20.836 0.31646 21.0342 0.355872 21.2312 0.39866L19.2295 10.4631C19.0343 10.4153 18.836 10.3755 18.635 10.3439L20.6366 0.280376Z" fill="#fff"/></svg><span data-i18n="also.direct">Direct</span></span><em data-i18n="also.st_new">Nieuw</em></div>
+            <div class="also-order on"><b>#1023</b><span class="also-from"><svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="#ff8000"/><path d="M12 4l7.500 6.300-1.300 1.500V19H5.800v-7.200l-1.300-1.500z" fill="#fff" stroke="#fff" stroke-linejoin="round"/><path d="M8.500 10v2.200a1.300 1.300 0 002.600 0V10M9.800 10v7M14.700 17v-7c-1.400.6-1.800 2.200-1.700 4h1.700" fill="none" stroke="#ff8000" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Thuisbezorgd</span></span><em data-i18n="also.st_new">Nieuw</em></div>
+            <div class="also-order"><b>#1022</b><span class="also-from"><svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="#06c167"/><g font-family="Poppins, sans-serif" font-size="7.800" font-weight="600" text-anchor="middle" letter-spacing="-.3"><text x="12" y="11" fill="#142328">Uber</text><text x="12" y="18.500" fill="#142328">Eats</text></g></svg><span>Uber Eats</span></span><em class="busy" data-i18n="also.st_busy">In bereiding</em></div>
+            <div class="also-order"><b>#1021</b><span class="also-from"><svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="#0b0b0b"/><path transform="translate(4.500 4.500) scale(.4286)" d="M17.5001 10.2554C13.4992 10.2554 10.2557 13.4989 10.2557 17.5C10.2557 21.5011 13.4991 24.7446 17.5 24.7446C19.7038 24.7446 21.6778 23.7602 23.0064 22.2074L29.9404 29.8091C29.5904 30.1628 29.2255 30.5017 28.8466 30.8247L22.2958 23.6429L27.2262 32.0517C26.762 32.3626 26.282 32.6519 25.7879 32.9181L21.3067 25.2755L24.1365 33.6991C23.5354 33.9456 22.9175 34.1596 22.2851 34.339L19.899 27.2362L20.7562 34.6989C20.0602 34.8298 19.3497 34.9197 18.6273 34.9656L17.8754 28.4193L17.2828 35C16.4941 34.9904 15.7181 34.9286 14.9578 34.818L15.4718 29.1099L13.744 34.5972C12.9155 34.416 12.109 34.1761 11.3289 33.8821L12.7844 29.2593L10.3696 33.4875C9.54113 33.1173 8.74664 32.6847 7.99221 32.1956L9.89885 28.8572L7.33996 31.7515C6.55324 31.1895 5.81496 30.5641 5.13268 29.8825L7.19992 27.5443L4.66323 29.3951C3.96562 28.6425 3.33332 27.8285 2.77546 26.962L4.30791 25.844L2.57259 26.6393C0.940861 23.9794 8.15608e-06 20.85 0 17.5007C8.15608e-06 7.83538 7.83504 0 17.5001 0V10.2554ZM32.158 27.0645C31.9194 27.4294 31.6677 27.7849 31.4033 28.1302L23.0506 22.1553C23.3302 21.8223 23.5803 21.4637 23.7971 21.0837L32.158 27.0645ZM33.7701 23.9579C33.632 24.3057 33.483 24.648 33.3237 24.9844L23.9267 20.8463C24.0984 20.5171 24.2456 20.1731 24.3659 19.8166L33.7701 23.9579ZM34.7425 20.5085C34.6893 20.8161 34.6278 21.121 34.5587 21.423L24.4872 19.4194C24.5687 19.122 24.6317 18.8171 24.675 18.5057L34.7425 20.5085ZM34.9952 17.0868C34.9984 17.2244 35 17.3624 35 17.5007C35 17.5961 34.9993 17.6913 34.9977 17.7863H24.7388C24.7424 17.6913 24.7443 17.5959 24.7443 17.5C24.7443 17.3613 24.7403 17.2236 24.7326 17.0868H34.9952ZM34.5818 13.6806C34.6256 13.8774 34.6661 14.0755 34.7033 14.2747L24.6412 16.2762C24.6071 16.0756 24.5648 15.8777 24.5145 15.6831L34.5818 13.6806ZM33.5093 10.4221C33.591 10.6067 33.6697 10.7928 33.7452 10.9807L24.2664 14.9071C24.1937 14.7176 24.1133 14.5319 24.0256 14.3505L33.5093 10.4221ZM31.8193 7.43759C31.9356 7.60276 32.049 7.77013 32.1597 7.93937L23.6305 13.6387C23.5224 13.4675 23.4074 13.301 23.2857 13.1398L31.8193 7.43759ZM29.5816 4.83982C29.7277 4.97938 29.8715 5.12139 30.0129 5.26589L22.7602 12.5189C22.6211 12.3721 22.476 12.2311 22.3253 12.0964L29.5816 4.83982ZM26.9822 2.78926C27.1521 2.89899 27.3201 3.01159 27.4858 3.12698L21.7854 11.6585C21.6227 11.539 21.455 11.4261 21.2824 11.3202L26.9822 2.78926ZM23.9337 1.22059C24.1218 1.29503 24.3084 1.37261 24.4934 1.45333L20.5663 10.9345C20.3838 10.8492 20.1972 10.7712 20.0068 10.701L23.9337 1.22059ZM20.6366 0.280376C20.836 0.31646 21.0342 0.355872 21.2312 0.39866L19.2295 10.4631C19.0343 10.4153 18.836 10.3755 18.635 10.3439L20.6366 0.280376Z" fill="#fff"/></svg><span data-i18n="also.direct">Direct</span></span><em class="done" data-i18n="also.st_done">Klaar</em></div>
           </div>
         </div>
       </a>
@@ -1074,34 +1101,40 @@
         <h3 data-i18n="also.c4">Laat gasten extra's kiezen bij hun gerecht</h3>
         <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
         <div class="also-art" aria-hidden="true">
-          <div class="also-panel also-panel--cut">
-            <div class="also-dish"><img src="assets/zita-margherita.jpg" alt="" loading="lazy" /><div><b>Pizza Margherita</b><small data-i18n="also.p1">€ 12,50</small></div></div>
-            <b class="also-label" data-i18n="also.extra">Maak het compleet</b>
-            <div class="also-opt on"><i><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.500 6.300l2.300 2.300 4.700-5" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span data-i18n="also.o1">Knoflookdip</span><small data-i18n="also.o1p">+ € 1,50</small></div>
-            <div class="also-opt on"><i><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.500 6.300l2.300 2.300 4.700-5" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span data-i18n="also.o2">Extra mozzarella</span><small data-i18n="also.o2p">+ € 2,00</small></div>
-            <div class="also-opt"><i></i><span data-i18n="also.o3">Extra pittig</span><small data-i18n="also.o3p">Gratis</small></div>
+          <div class="also-scene">
+          <span class="also-hero"><img src="assets/egg-bacon-muffin.jpg" alt="" loading="lazy" /></span>
+          <span class="also-extra on" style="left:20px;top:114px"><i><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.300l2.300 2.300 4.700-5"/></svg></i><span data-i18n="also.o1">Extra kaas</span><small data-i18n="also.o1p">+ € 1,00</small></span>
+          <span class="also-extra" style="right:20px;top:160px"><i><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="M6 1.500v9M1.500 6h9"/></svg></i><span data-i18n="also.o2">Ketchup</span><small data-i18n="also.o2p">+ € 0,50</small></span>
+          <div class="also-cart"><span>Egg and bacon muffin</span><span data-i18n="also.cartp">€ 8,15</span></div>
           </div>
         </div>
       </a>
-      <a class="also-card also-card--green" href="binnenkort.html#klantinzichten">
+      <a class="also-card also-card--dark" href="binnenkort.html#klantinzichten">
         <h3 data-i18n="also.c5">Weet wie je vaste klanten zijn</h3>
         <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
         <div class="also-art" aria-hidden="true">
-          <div class="also-people">
-            <div class="also-person"><i>NB</i><b>Nina B.</b><small data-i18n="also.n0">24 bestellingen</small></div>
-            <div class="also-person"><i>RW</i><b>Ruben W.</b><small data-i18n="also.n1">18 bestellingen</small></div>
-            <div class="also-person"><i>EP</i><b>Emma P.</b><small data-i18n="also.n2">15 bestellingen</small></div>
+          <div class="also-scene">
+          <span class="also-pile" style="left:56px;right:56px;margin-bottom:22px;background:rgba(255,255,255,.12)"></span>
+          <span class="also-pile" style="left:44px;right:44px;margin-bottom:11px;background:rgba(255,255,255,.24)"></span>
+          <div class="also-guest"><div><i>NB</i><span><b>Nina B.</b><small data-i18n="also.n0">24 bestellingen</small></span><em data-i18n="also.regular">Vaste klant</em></div><div class="also-fav"><img src="assets/tosti-ham-kaas-los.png" alt="" loading="lazy" /><span><small data-i18n="also.fav">Bestelt het liefst</small><b data-i18n="also.t2">Tosti ham-kaas</b></span></div></div>
           </div>
         </div>
       </a>
-      <a class="also-card also-card--brown" href="binnenkort.html#bezorging">
+      <a class="also-card also-card--ice" href="binnenkort.html">
+        <h3 data-i18n="also.c3">Zie in één oogopslag hoe je zaak draait</h3>
+        <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
+        <div class="also-art" aria-hidden="true">
+          <svg class="also-line" viewBox="0 0 340 160" preserveAspectRatio="none" fill="none"><defs><linearGradient id="alsoFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4db5ee" stop-opacity=".55"/><stop offset="1" stop-color="#4db5ee" stop-opacity=".08"/></linearGradient></defs><path d="M0 128C28 122 36 104 64 106S104 122 128 116 166 88 188 84 232 36 262 36 312 70 340 64V160H0z" fill="url(#alsoFill)"/><path d="M0 128C28 122 36 104 64 106S104 122 128 116 166 88 188 84 232 36 262 36 312 70 340 64" stroke="#0172af" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+          <div class="also-sum"><small data-i18n="also.week">Omzet deze week</small><b data-i18n="also.sales">€ 2.335</b><em>+12%</em></div>
+          <i class="also-dot"><span data-i18n="also.sat">za € 624</span></i>
+        </div>
+      </a>
+      <a class="also-card also-card--green" href="binnenkort.html#bezorging">
         <h3 data-i18n="also.c6">Houd overzicht over je eigen bezorgers</h3>
         <span class="also-go" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h12M8 1l5 5-5 5"/></svg></span>
         <div class="also-art" aria-hidden="true">
-          <div class="also-map">
-            <svg viewBox="0 0 276 230" fill="none"><path d="M-10 70H290M-10 160H290M50-10V240M205-10V240M50 70L130-10" stroke="#4b413a" stroke-width="10"/><path d="M50 120V70H205" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/><circle cx="50" cy="120" r="9" fill="#fff"/><circle cx="50" cy="120" r="4" fill="#2f2621"/><path d="M205 62c-11-13-17-20-17-29a17 17 0 0 1 34 0c0 9-6 16-17 29z" fill="#fff"/><circle cx="205" cy="33" r="6" fill="#2f2621"/></svg>
-            <div class="also-driver"><i>YA</i><div><b>Youssef A.</b><small data-i18n="also.driver">4 bezorgingen</small></div><em data-i18n="also.active">Actief</em></div>
-          </div>
+          <svg class="also-map" viewBox="0 0 340 250" preserveAspectRatio="xMidYMid slice" fill="none"><path d="M176 0h70v58h-70zM-10 172h64v90h-64z" fill="#bccfb0"/><g stroke="#e9f0e4" stroke-linecap="round"><path d="M-10 74H350M-10 158H350M68-10V260M160-10V260M262-10V260" stroke-width="13"/><path d="M-10 116H160M114 74V158M210 74V158M262 116H350" stroke-width="6"/></g><path d="M68 138V82q0-8 8-8h76q8 0 8 8v68q0 8 8 8h86q8 0 8-8V96" stroke="#0172af" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="140" r="10" fill="#fff"/><circle cx="68" cy="140" r="5" fill="#0172af"/><circle cx="160" cy="112" r="17" fill="#fff"/><circle cx="160" cy="112" r="13" fill="#0172af"/><path d="M155 113l11-6-4 12-2.500-4.500z" fill="#fff"/><path d="M262 98c-11-13-17-20-17-30a17 17 0 0134 0c0 10-6 17-17 30z" fill="#1f2a1c"/><circle cx="262" cy="68" r="6" fill="#fff"/></svg>
+          <div class="also-scene"><div class="also-driver"><i>YA</i><span><b>Youssef A.</b><small data-i18n="also.driver">4 bezorgingen</small></span><em data-i18n="also.active">Actief</em></div></div>
         </div>
       </a>
   </div>
@@ -1543,8 +1576,8 @@
       var q = encodeURIComponent(TRANSLATIONS[document.documentElement.lang === 'en' ? 'en' : 'nl']['intro.q']);
       document.querySelectorAll('[data-ask]').forEach(function(a) { a.href = a.dataset.ask + q; });
     }
+    // no direct call: i18n.js is deferred and fires langchange once it has loaded
     document.addEventListener('langchange', setQuestion);
-    setQuestion();
   })();
 
   (function() {
