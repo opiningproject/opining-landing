@@ -225,15 +225,15 @@
           </ol>
           <div class="lead-step">
             <div class="lead-row">
-              <label class="lead-field"><input class="lead-input" type="text" name="firstname" placeholder="Thomas" autocomplete="given-name" required /><span data-i18n="form.first">Voornaam*</span></label>
-              <label class="lead-field"><input class="lead-input" type="text" name="lastname" placeholder="van der Berg" autocomplete="family-name" required /><span data-i18n="form.last">Achternaam*</span></label>
+              <label class="lead-field"><input class="lead-input" type="text" name="firstname" placeholder="Thomas" autocomplete="given-name" required /><span data-i18n="form.first">Voornaam</span></label>
+              <label class="lead-field"><input class="lead-input" type="text" name="lastname" placeholder="van der Berg" autocomplete="family-name" required /><span data-i18n="form.last">Achternaam</span></label>
             </div>
-            <label class="lead-field"><input class="lead-input" type="email" name="email" placeholder="julia@example.com" autocomplete="email" required /><span data-i18n="form.email">Zakelijk e-mailadres*</span></label>
-            <label class="lead-field"><input class="lead-input" type="tel" name="phone" placeholder="+31 6 12345678" autocomplete="tel" required /><span data-i18n="form.phone">Telefoonnummer*</span></label>
-            <button type="submit" class="lead-btn"><span data-i18n="demo.next">Volgende</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <label class="lead-field"><input class="lead-input" type="email" name="email" placeholder="julia@example.com" autocomplete="email" required /><span data-i18n="form.email">E-mailadres</span></label>
+            <label class="lead-field"><input class="lead-input" type="tel" name="phone" placeholder="+31 6 12345678" autocomplete="tel" required /><span data-i18n="form.phone">Telefoonnummer</span></label>
+            <button type="submit" class="lead-btn"><span data-i18n="demo.next">Volgende</span><svg aria-hidden="true" width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
           <div class="lead-step" hidden>
-            <label class="lead-field"><input class="lead-input" type="text" name="restaurant" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" required /><span data-i18n="form.resto">Naam van je restaurant*</span></label>
+            <label class="lead-field"><input class="lead-input" type="text" name="restaurant" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" required /><span data-i18n="form.resto">Restaurantnaam</span></label>
             <label class="lead-field lead-field--select"><select class="lead-input" name="kind" required>
               <option value="" hidden></option>
               <option value="restaurant" data-i18n="form.k1">Restaurant</option>
@@ -241,10 +241,10 @@
               <option value="cafe" data-i18n="form.k3">Café of lunchroom</option>
               <option value="bakery" data-i18n="form.k4">Bakkerij</option>
               <option value="other" data-i18n="form.k5">Anders</option>
-            </select><span data-i18n="form.kind">Soort bedrijf*</span></label>
-            <label class="lead-field"><input class="lead-input" type="number" name="locations" min="1" step="1" inputmode="numeric" placeholder="1" required /><span data-i18n="form.places">Aantal vestigingen*</span></label>
-            <label class="lead-field lead-field--top"><textarea class="lead-input" name="message" rows="3" placeholder="Bijvoorbeeld over je project, planning of andere wensen." data-i18n-ph="cs.message_ph"></textarea><span data-i18n="form.msg">Bericht (optioneel)</span></label>
-            <button type="submit" class="lead-btn"><span data-i18n="form.send">Versturen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </select><span data-i18n="form.kind">Soort bedrijf</span></label>
+            <label class="lead-field"><input class="lead-input" type="number" name="locations" min="1" step="1" inputmode="numeric" placeholder="1" required /><span data-i18n="form.places">Aantal vestigingen</span></label>
+            <label class="lead-field lead-field--top"><textarea class="lead-input" name="message" rows="3" placeholder="Bijvoorbeeld over je project, planning of andere wensen." data-i18n-ph="cs.message_ph"></textarea><span><span data-i18n="form.msg">Bericht</span><small data-i18n="cs.optional">Optioneel</small></span></label>
+            <button type="submit" class="lead-btn"><span data-i18n="form.send">Versturen</span><svg aria-hidden="true" width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
           <p class="demo-self"><span data-i18n="demo.self">Liever zelf een moment kiezen?</span> <a href="#moment" data-i18n="demo.self_a">Boek hier een moment</a></p>
         </form>
@@ -330,12 +330,12 @@
           <input type="hidden" name="moment" />
         </div>
         <div class="lead-row">
-          <label class="lead-field"><input class="lead-input" type="text" name="firstname" placeholder="Thomas" autocomplete="given-name" required /><span data-i18n="form.first">Voornaam*</span></label>
-          <label class="lead-field"><input class="lead-input" type="text" name="lastname" placeholder="van der Berg" autocomplete="family-name" required /><span data-i18n="form.last">Achternaam*</span></label>
+          <label class="lead-field"><input class="lead-input" type="text" name="firstname" placeholder="Thomas" autocomplete="given-name" required /><span data-i18n="form.first">Voornaam</span></label>
+          <label class="lead-field"><input class="lead-input" type="text" name="lastname" placeholder="van der Berg" autocomplete="family-name" required /><span data-i18n="form.last">Achternaam</span></label>
         </div>
-        <label class="lead-field"><input class="lead-input" type="email" name="email" placeholder="julia@example.com" autocomplete="email" required /><span data-i18n="form.email">Zakelijk e-mailadres*</span></label>
-        <label class="lead-field"><input class="lead-input" type="tel" name="phone" placeholder="+31 6 12345678" autocomplete="tel" required /><span data-i18n="form.phone">Telefoonnummer*</span></label>
-        <label class="lead-field"><input class="lead-input" type="text" name="restaurant" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" required /><span data-i18n="form.resto">Naam van je restaurant*</span></label>
+        <label class="lead-field"><input class="lead-input" type="email" name="email" placeholder="julia@example.com" autocomplete="email" required /><span data-i18n="form.email">E-mailadres</span></label>
+        <label class="lead-field"><input class="lead-input" type="tel" name="phone" placeholder="+31 6 12345678" autocomplete="tel" required /><span data-i18n="form.phone">Telefoonnummer</span></label>
+        <label class="lead-field"><input class="lead-input" type="text" name="restaurant" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" required /><span data-i18n="form.resto">Restaurantnaam</span></label>
         <div class="cal-actions">
           <button type="button" class="lead-pill lead-pill--grey cal-edit" data-i18n="demo.back">Terug</button>
           <button type="submit" class="lead-pill" data-i18n="demo.confirm">Bevestigen</button>
