@@ -60,25 +60,6 @@
       padding: 32px;
     }
 
-    /* ── STEP INDICATOR ── */
-    .reg-steps {
-      display: flex;
-      gap: 4px;
-      padding: 0;
-      margin-bottom: 32px;
-    }
-    .reg-step {
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--border);
-      transition: background 0.2s;
-    }
-    .reg-step.active { background: var(--blue); }
-    .reg-step.done { background: var(--blue); }
-    .reg-step-top { display: none; }
-    .reg-step-divider { display: none; }
-
     /* ── FORM WRAP ── */
     .reg-form-wrap { padding: 0; margin-top: 0; }
 
@@ -147,6 +128,8 @@
     }
     .reg-select { padding-right: 32px; cursor: pointer; }
 
+    .reg-input.is-wrong { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+
     /* ── TEXTAREA ── */
     .reg-textarea {
       width: 100%;
@@ -172,25 +155,6 @@
       justify-content: flex-end;
       margin-top: 32px;
     }
-    .reg-actions-split {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 32px;
-    }
-    .reg-btn-back {
-      background: none;
-      border: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-      letter-spacing: -0.01em;
-      padding: 0;
-      transition: color 0.15s;
-    }
-    .reg-btn-back:hover { color: var(--text); }
     .reg-btn-next {
       background: #1b1b1b;
       color: #fff;
@@ -297,9 +261,6 @@
 
     /* ── DARK MODE ── */
     html[data-theme="dark"] .reg-card { background: #0f172a; border-color: #1e293b; }
-    html[data-theme="dark"] .reg-steps { border-bottom-color: #1e293b; }
-    html[data-theme="dark"] .reg-step-divider { background: #1e293b; }
-    html[data-theme="dark"] .reg-step-dot { border-color: #1e293b; background: #0f172a; }
     html[data-theme="dark"] .reg-input,
     html[data-theme="dark"] .reg-select { background: #0f172a; border-color: #1e293b; color: #f1f5f9; }
     html[data-theme="dark"] .reg-input::placeholder { color: #475569; }
@@ -310,110 +271,10 @@
       .reg-page { padding: 32px 0 64px; }
       .reg-page-inner { padding: 0 24px; }
       .reg-card { width: 100%; padding: 24px; }
-      .reg-steps { display: none; }
       .reg-form-wrap { padding: 0; margin-top: 0; }
       .reg-field { grid-template-columns: 1fr; gap: 6px; margin-bottom: 20px; }
-      .reg-step { padding: 16px 6px 14px; }
-      .reg-step-label { font-size: 11px; }
-      /* 2 stripes aligned with card edges */
     }
 
-    /* ── CALENDAR ── */
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .cal-month-label {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-    .cal-nav { display: flex; gap: 4px; }
-    .cal-nav-btn {
-      width: 30px; height: 30px;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text);
-      transition: border-color 0.15s;
-    }
-    .cal-nav-btn:hover { border-color: var(--blue); }
-    .cal-days {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-    .cal-day {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 4px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      user-select: none;
-    }
-    .cal-day:hover { border-color: var(--blue); }
-    .cal-day.selected { border-color: var(--blue); background: var(--blue-light); }
-    .cal-day.disabled { opacity: 0.35; cursor: default; pointer-events: none; }
-    .cal-day-name {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .cal-day-num {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-    .cal-day.selected .cal-day-name,
-    .cal-day.selected .cal-day-num { color: var(--blue); }
-
-    .cal-tz {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .cal-slots {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      max-height: 200px;
-      overflow-y: auto;
-      margin-bottom: 4px;
-    }
-    .cal-slot {
-      padding: 10px 4px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      letter-spacing: -0.01em;
-    }
-    .cal-slot:hover { border-color: var(--blue); }
-    .cal-slot.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
-    .cal-slot-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0; grid-column: span 3; }
   </style>
 </head>
 <body>
@@ -426,24 +287,69 @@
     <img src="assets/logo.svg" alt="Opining" height="28" />
   </a>
   <div class="nav-links">
-    <div class="nav-drop">
+    <div class="nav-drop nav-drop--mega">
       <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-drop-menu">
         <div class="nav-drop-panel">
-          <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
-          <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
-          <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
-          <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+          <div class="mega-col">
+            <a href="binnenkort.html#word-gevonden" class="mega-head"><span class="mega-art mega-art--sky" aria-hidden="true"><span class="mega-rank"><span><i>1</i><b data-i18n="nav.m_you">Jouw restaurant</b><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5b301" aria-hidden="true"><path d="M12 2l3.100 6.500 7.100.900-5.200 4.900 1.300 7L12 17.900 5.700 21.300l1.300-7L1.800 9.400l7.100-.900z"/></svg></span><span><i>2</i><u></u></span></span></span><span class="mega-title"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="binnenkort.html#vindbaarheid" class="mega-link" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a>
+            <a href="binnenkort.html#reviewreacties" class="mega-link" data-i18n="footer.l_reviewreacties">Reviewreacties</a>
+            <a href="binnenkort.html#social-media" class="mega-link" data-i18n="footer.l_social_media">Socialmediaberichten</a>
+            <a href="binnenkort.html#bedrijfsvermeldingen" class="mega-link" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a>
+            <a href="binnenkort.html#advertenties" class="mega-link" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a>
+          </div>
+          <div class="mega-col">
+            <a href="binnenkort.html#verkoop-direct" class="mega-head"><span class="mega-art mega-art--sand" aria-hidden="true"><span class="mega-dish"><span><b data-i18n="also.t2">Tosti ham-kaas</b><u></u><u></u></span><img src="assets/tosti-ham-kaas-los.png" alt="" /></span><span class="mega-chip"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.500L4.800 9 10 3.500" stroke="#1f8a4c" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.m_added">Toegevoegd</b></span></span><span class="mega-title"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="index.html#fpop-1" class="mega-link" data-i18n="nav.sol_order">Bestelwebsite</a>
+            <a href="index.html#fpop-2" class="mega-link" data-i18n="nav.sol_payments">Betaalmethodes</a>
+            <a href="index.html#fpop-4" class="mega-link" data-i18n="nav.sol_hardware">Hardware</a>
+            <a href="binnenkort.html#afhalen" class="mega-link" data-i18n="footer.l_afhalen">Click &amp; Collect</a>
+            <a href="binnenkort.html#bezorging" class="mega-link" data-i18n="footer.l_bezorging">Bezorging</a>
+            <a href="binnenkort.html#marktplaatsen" class="mega-link" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a>
+            <a href="binnenkort.html#bestelzuil" class="mega-link" data-i18n="footer.l_bestelzuil">Bestelzuil</a>
+            <a href="binnenkort.html#qr-bestellen" class="mega-link" data-i18n="footer.l_qr_bestellen">QR-bestellen</a>
+          </div>
+          <div class="mega-col">
+            <a href="binnenkort.html#klanten-terug" class="mega-head"><span class="mega-art mega-art--green" aria-hidden="true"><span class="mega-points"><span><i>NB</i><b>Nina B.</b></span><em><q></q></em><small data-i18n="nav.m_pts">25 punten gespaard</small></span></span><span class="mega-title"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="index.html#fpop-3" class="mega-link" data-i18n="nav.sol_loyalty">Loyaliteitsprogramma</a>
+            <a href="binnenkort.html#klantinzichten" class="mega-link" data-i18n="footer.l_klantinzichten">Klantinzichten</a>
+            <a href="binnenkort.html#upsells" class="mega-link" data-i18n="footer.l_upsells">Upsells</a>
+            <a href="binnenkort.html#campagnes" class="mega-link" data-i18n="footer.l_campagnes">Marketingcampagnes</a>
+            <a href="binnenkort.html#pushberichten" class="mega-link" data-i18n="footer.l_pushberichten">Pushberichten</a>
+            <a href="binnenkort.html#drukwerk" class="mega-link" data-i18n="footer.l_drukwerk">Drukwerk</a>
+          </div>
         </div>
       </div>
     </div>
-    <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
-    <div class="nav-drop">
+    <div class="nav-drop nav-drop--mega">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.cases">Cases</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel mega-side">
+          <div class="mega-links">
+            <p class="mega-label" data-i18n="nav.discover">Ontdek</p>
+            <a href="index.html#cases" class="mega-link" data-i18n="footer.l_klantverhalen">Klantverhalen</a>
+            <a href="index.html#zo-werkt-het" class="mega-link" data-i18n="nav.how">Zo werkt het</a>
+            <a href="binnenkort.html#blog" class="mega-link" data-i18n="footer.l_blog">Blog</a>
+          </div>
+          <a href="case-biryani-house.html" class="mega-photo"><img src="assets/nav-case.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_case">Klantverhaal</small><strong data-i18n="nav.card_case">Biryani House houdt meer over aan elke bestelling</strong></a>
+          <a href="index.html#zo-werkt-het" class="mega-photo"><img src="assets/nav-hoe.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.how">Zo werkt het</small><strong data-i18n="nav.card_how">Van gevonden worden tot vaste klanten</strong></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-drop nav-drop--mega">
       <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-drop-menu">
-        <div class="nav-drop-panel">
-          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
-          <a href="company.html" data-i18n="nav.company">Company</a>
+        <div class="nav-drop-panel mega-side">
+          <div class="mega-links">
+            <p class="mega-label" data-i18n="footer.l_over">Over Opining</p>
+            <a href="company.html" class="mega-link" data-i18n="footer.l_verhaal">Ons verhaal</a>
+            <a href="pricing.html" class="mega-link" data-i18n="footer.l_prijzen">Prijzen</a>
+            <a href="binnenkort.html#productupdates" class="mega-link" data-i18n="footer.l_productupdates">Productupdates</a>
+            <a href="binnenkort.html#vacatures" class="mega-link" data-i18n="footer.l_vacatures">Vacatures</a>
+          </div>
+          <a href="pricing.html" class="mega-photo"><img src="assets/nav-prijzen.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_price">Prijzen</small><strong data-i18n="nav.card_price">Bekijk welk pakket bij je restaurant past</strong></a>
+          <a href="company.html" class="mega-photo"><img src="assets/nav-verhaal.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_story">Ons verhaal</small><strong data-i18n="nav.card_story">Maak kennis met Opining</strong></a>
         </div>
       </div>
     </div>
@@ -490,24 +396,69 @@
   </div>
 </div>
 <div class="nav-mobile" id="navMobile">
-  <div class="nav-drop">
+  <div class="nav-drop nav-drop--mega">
     <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="nav-drop-menu">
       <div class="nav-drop-panel">
-        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
-        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
-        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
-        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+        <div class="mega-col">
+          <a href="binnenkort.html#word-gevonden" class="mega-head"><span class="mega-art mega-art--sky" aria-hidden="true"><span class="mega-rank"><span><i>1</i><b data-i18n="nav.m_you">Jouw restaurant</b><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5b301" aria-hidden="true"><path d="M12 2l3.100 6.500 7.100.900-5.200 4.900 1.300 7L12 17.900 5.700 21.300l1.300-7L1.800 9.400l7.100-.900z"/></svg></span><span><i>2</i><u></u></span></span></span><span class="mega-title"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="binnenkort.html#vindbaarheid" class="mega-link" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a>
+          <a href="binnenkort.html#reviewreacties" class="mega-link" data-i18n="footer.l_reviewreacties">Reviewreacties</a>
+          <a href="binnenkort.html#social-media" class="mega-link" data-i18n="footer.l_social_media">Socialmediaberichten</a>
+          <a href="binnenkort.html#bedrijfsvermeldingen" class="mega-link" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a>
+          <a href="binnenkort.html#advertenties" class="mega-link" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a>
+        </div>
+        <div class="mega-col">
+          <a href="binnenkort.html#verkoop-direct" class="mega-head"><span class="mega-art mega-art--sand" aria-hidden="true"><span class="mega-dish"><span><b data-i18n="also.t2">Tosti ham-kaas</b><u></u><u></u></span><img src="assets/tosti-ham-kaas-los.png" alt="" /></span><span class="mega-chip"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.500L4.800 9 10 3.500" stroke="#1f8a4c" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.m_added">Toegevoegd</b></span></span><span class="mega-title"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="index.html#fpop-1" class="mega-link" data-i18n="nav.sol_order">Bestelwebsite</a>
+          <a href="index.html#fpop-2" class="mega-link" data-i18n="nav.sol_payments">Betaalmethodes</a>
+          <a href="index.html#fpop-4" class="mega-link" data-i18n="nav.sol_hardware">Hardware</a>
+          <a href="binnenkort.html#afhalen" class="mega-link" data-i18n="footer.l_afhalen">Click &amp; Collect</a>
+          <a href="binnenkort.html#bezorging" class="mega-link" data-i18n="footer.l_bezorging">Bezorging</a>
+          <a href="binnenkort.html#marktplaatsen" class="mega-link" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a>
+          <a href="binnenkort.html#bestelzuil" class="mega-link" data-i18n="footer.l_bestelzuil">Bestelzuil</a>
+          <a href="binnenkort.html#qr-bestellen" class="mega-link" data-i18n="footer.l_qr_bestellen">QR-bestellen</a>
+        </div>
+        <div class="mega-col">
+          <a href="binnenkort.html#klanten-terug" class="mega-head"><span class="mega-art mega-art--green" aria-hidden="true"><span class="mega-points"><span><i>NB</i><b>Nina B.</b></span><em><q></q></em><small data-i18n="nav.m_pts">25 punten gespaard</small></span></span><span class="mega-title"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="index.html#fpop-3" class="mega-link" data-i18n="nav.sol_loyalty">Loyaliteitsprogramma</a>
+          <a href="binnenkort.html#klantinzichten" class="mega-link" data-i18n="footer.l_klantinzichten">Klantinzichten</a>
+          <a href="binnenkort.html#upsells" class="mega-link" data-i18n="footer.l_upsells">Upsells</a>
+          <a href="binnenkort.html#campagnes" class="mega-link" data-i18n="footer.l_campagnes">Marketingcampagnes</a>
+          <a href="binnenkort.html#pushberichten" class="mega-link" data-i18n="footer.l_pushberichten">Pushberichten</a>
+          <a href="binnenkort.html#drukwerk" class="mega-link" data-i18n="footer.l_drukwerk">Drukwerk</a>
+        </div>
       </div>
     </div>
   </div>
-  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
-  <div class="nav-drop">
+  <div class="nav-drop nav-drop--mega">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.cases">Cases</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel mega-side">
+        <div class="mega-links">
+          <p class="mega-label" data-i18n="nav.discover">Ontdek</p>
+          <a href="index.html#cases" class="mega-link" data-i18n="footer.l_klantverhalen">Klantverhalen</a>
+          <a href="index.html#zo-werkt-het" class="mega-link" data-i18n="nav.how">Zo werkt het</a>
+          <a href="binnenkort.html#blog" class="mega-link" data-i18n="footer.l_blog">Blog</a>
+        </div>
+        <a href="case-biryani-house.html" class="mega-photo"><img src="assets/nav-case.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_case">Klantverhaal</small><strong data-i18n="nav.card_case">Biryani House houdt meer over aan elke bestelling</strong></a>
+        <a href="index.html#zo-werkt-het" class="mega-photo"><img src="assets/nav-hoe.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.how">Zo werkt het</small><strong data-i18n="nav.card_how">Van gevonden worden tot vaste klanten</strong></a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-drop nav-drop--mega">
     <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="nav-drop-menu">
-      <div class="nav-drop-panel">
-        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
-        <a href="company.html" data-i18n="nav.company">Company</a>
+      <div class="nav-drop-panel mega-side">
+        <div class="mega-links">
+          <p class="mega-label" data-i18n="footer.l_over">Over Opining</p>
+          <a href="company.html" class="mega-link" data-i18n="footer.l_verhaal">Ons verhaal</a>
+          <a href="pricing.html" class="mega-link" data-i18n="footer.l_prijzen">Prijzen</a>
+          <a href="binnenkort.html#productupdates" class="mega-link" data-i18n="footer.l_productupdates">Productupdates</a>
+          <a href="binnenkort.html#vacatures" class="mega-link" data-i18n="footer.l_vacatures">Vacatures</a>
+        </div>
+        <a href="pricing.html" class="mega-photo"><img src="assets/nav-prijzen.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_price">Prijzen</small><strong data-i18n="nav.card_price">Bekijk welk pakket bij je restaurant past</strong></a>
+        <a href="company.html" class="mega-photo"><img src="assets/nav-verhaal.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_story">Ons verhaal</small><strong data-i18n="nav.card_story">Maak kennis met Opining</strong></a>
       </div>
     </div>
   </div>
@@ -524,40 +475,31 @@
   <div class="reg-page-inner">
   <div class="reg-card">
 
-    <!-- Step indicator -->
-    <div class="reg-steps">
-      <div class="reg-step active" data-step="1">
-        <div class="reg-step-top">
-          <span class="reg-step-num">01</span>
-          <span class="reg-step-label" data-i18n="cs.step1">Je e-mail</span>
-        </div>
-      </div>
-      <div class="reg-step-divider"></div>
-      <div class="reg-step" data-step="2">
-        <div class="reg-step-top">
-          <span class="reg-step-num">02</span>
-          <span class="reg-step-label" data-i18n="cs.step2">Je gegevens</span>
-        </div>
-      </div>
-      <div class="reg-step-divider"></div>
-      <div class="reg-step" data-step="3">
-        <div class="reg-step-top">
-          <span class="reg-step-num">03</span>
-          <span class="reg-step-label" data-i18n="cs.step3">Laten we praten</span>
-        </div>
-      </div>
-    </div>
-
     <div class="reg-form-wrap">
 
-      <!-- Step 1: Email + Country -->
-      <div class="reg-panel active" id="panel-1">
+      <form class="reg-panel active" id="contact-form" novalidate>
         <h2 class="reg-form-title" data-i18n="cs.s1_title">Hoe kunnen we je helpen?</h2>
-        <p class="reg-form-subtitle" data-i18n="cs.s1_sub">We hebben eerst een paar gegevens nodig.</p>
+        <p class="reg-form-subtitle" data-i18n="cs.s1_sub">Laat je gegevens achter, dan nemen we contact met je op.</p>
 
         <div class="reg-field">
+          <label class="reg-label" for="reg-firstname" data-i18n="cs.firstname">Voornaam</label>
+          <input class="reg-input" type="text" id="reg-firstname" placeholder="Thomas" autocomplete="given-name" required />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-lastname" data-i18n="cs.lastname">Achternaam</label>
+          <input class="reg-input" type="text" id="reg-lastname" placeholder="van der Berg" autocomplete="family-name" required />
+        </div>
+        <div class="reg-field">
           <label class="reg-label" for="reg-email" data-i18n="cs.email_label">E-mailadres</label>
-          <input class="reg-input" type="email" id="reg-email" placeholder="julia@example.com" autocomplete="email" />
+          <input class="reg-input" type="email" id="reg-email" placeholder="julia@example.com" autocomplete="email" required />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-phone" data-i18n="cs.phone">Telefoonnummer</label>
+          <input class="reg-input" type="tel" id="reg-phone" placeholder="+31 6 12345678" autocomplete="tel" required />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label" for="reg-company" data-i18n="cs.company">Bedrijfsnaam</label>
+          <input class="reg-input" type="text" id="reg-company" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" required />
         </div>
         <div class="reg-field">
           <label class="reg-label" for="reg-country" data-i18n="cs.country_label">Land/regio</label>
@@ -572,42 +514,12 @@
             </select>
           </div>
         </div>
-
-        <div class="reg-actions">
-          <button class="reg-btn-next" onclick="goToStep(2)">
-            <span data-i18n="cs.next">Doorgaan</span>
-            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Step 2: Contact details -->
-      <div class="reg-panel" id="panel-2">
-        <h2 class="reg-form-title" data-i18n="cs.s2_title">Hoe kunnen we je bereiken?</h2>
-        <p class="reg-form-subtitle" data-i18n="cs.s2_sub">Geef je contactgegevens door.</p>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-firstname" data-i18n="cs.firstname">Voornaam</label>
-          <input class="reg-input" type="text" id="reg-firstname" placeholder="Thomas" autocomplete="given-name" />
-        </div>
-        <div class="reg-field">
-          <label class="reg-label" for="reg-lastname" data-i18n="cs.lastname">Achternaam</label>
-          <input class="reg-input" type="text" id="reg-lastname" placeholder="van der Berg" autocomplete="family-name" />
-        </div>
-        <div class="reg-field">
-          <label class="reg-label" for="reg-phone" data-i18n="cs.phone">Telefoonnummer</label>
-          <input class="reg-input" type="tel" id="reg-phone" placeholder="+31 6 12345678" autocomplete="tel" />
-        </div>
         <div class="reg-field">
           <label class="reg-label" for="reg-website">
             <span data-i18n="cs.website">Website</span>
             <span class="reg-label-sub" data-i18n="cs.optional">Optioneel</span>
           </label>
           <input class="reg-input" type="url" id="reg-website" placeholder="https://jouwbedrijf.nl" data-i18n-ph="cs.website_ph" autocomplete="url" />
-        </div>
-        <div class="reg-field">
-          <label class="reg-label" for="reg-company" data-i18n="cs.company">Bedrijfsnaam</label>
-          <input class="reg-input" type="text" id="reg-company" placeholder="Jouw bedrijf" data-i18n-ph="cs.company_ph" autocomplete="organization" />
         </div>
         <div class="reg-field" style="align-items: flex-start; padding-top: 4px;">
           <label class="reg-label" for="reg-message">
@@ -617,62 +529,24 @@
           <textarea class="reg-textarea" id="reg-message" placeholder="Bijvoorbeeld over je project, planning of andere wensen." data-i18n-ph="cs.message_ph"></textarea>
         </div>
 
-        <div class="reg-actions-split">
-          <button class="reg-btn-back" onclick="goToStep(1)" data-i18n="cs.back">Terug</button>
-          <button class="reg-btn-next" onclick="goToStep(3)">
+        <div class="reg-actions">
+          <button type="submit" class="reg-btn-next">
             <span data-i18n="cs.submit">Verzenden</span>
             <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
-      </div>
-
-      <!-- Step 3: Schedule -->
-      <div class="reg-panel" id="panel-3">
-        <h2 class="reg-form-title" data-i18n="cs.s3_title">Selecteer een datum en tijd</h2>
-        <p class="reg-form-subtitle" data-i18n="cs.s3_sub">Boek een gesprek van 15 minuten met een van onze medewerkers. We bespreken je onderneming en hoe Opining je kan helpen.</p>
-
-        <div class="cal-header">
-          <span class="cal-month-label" id="cal-month-label"></span>
-          <div class="cal-nav">
-            <button class="cal-nav-btn" onclick="calShift(-7)" aria-label="Vorige week" data-i18n-aria="aria.prev_week">
-              <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="cal-nav-btn" onclick="calShift(7)" aria-label="Volgende week" data-i18n-aria="aria.next_week">
-              <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="cal-days" id="cal-days"></div>
-
-        <div class="cal-tz">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
-          Europe/Amsterdam
-        </div>
-
-        <div class="cal-slots" id="cal-slots">
-          <span class="cal-slot-empty" data-i18n="cs.pick_date">Selecteer eerst een datum</span>
-        </div>
-
-        <div class="reg-actions-split" style="margin-top: 24px;">
-          <button class="reg-btn-back" onclick="goToStep(2)" data-i18n="cs.back">Terug</button>
-          <button class="reg-btn-next" id="cal-submit" onclick="goToStep(4)" disabled style="opacity:0.45; cursor:not-allowed;">
-            <span data-i18n="cs.book">Een afspraak maken</span>
-            <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.800781 0.799805L4.80078 4.7998L0.800781 8.7998" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
+      </form>
 
       <!-- Success -->
-      <div class="reg-panel" id="panel-4">
+      <div class="reg-panel" id="contact-done" role="status">
         <div class="reg-success-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M4 12.5L9.5 18L20 7" stroke="#0172AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h2 class="reg-form-title" style="text-align:center; margin-bottom: 12px;" data-i18n="cs.success_title">Afspraak bevestigd!</h2>
+        <h2 class="reg-form-title" style="text-align:center; margin-bottom: 12px;" data-i18n="cs.success_title">Bedankt voor je bericht!</h2>
         <p class="reg-success-text">
-          <span data-i18n="cs.success_text">Bedankt! Je ontvangt een bevestiging op</span> <strong id="reg-email-display" style="color:var(--text);"></strong>.
+          <span data-i18n="cs.success_text">We nemen binnen één werkdag contact met je op via</span> <strong id="reg-email-display" style="color:var(--text);"></strong>.
         </p>
         <div class="reg-success-cta">
           <a href="index.html" class="btn-primary" data-i18n="cs.back_home">Terug naar home</a>
@@ -702,154 +576,24 @@
 </footer>
 
 <script>
-  var currentStep = 1;
+  // TODO: the details are not sent anywhere yet. Connect the backend here.
+  var form = document.getElementById('contact-form');
 
-  function goToStep(step) {
-    if (step > currentStep) {
-      if (currentStep === 1) {
-        var email = document.getElementById('reg-email').value.trim();
-        if (!email || !email.includes('@')) {
-          shake(document.getElementById('reg-email'));
-          return;
-        }
-      }
-      if (currentStep === 2) {
-        var fn = document.getElementById('reg-firstname').value.trim();
-        var ln = document.getElementById('reg-lastname').value.trim();
-        var phone = document.getElementById('reg-phone').value.trim();
-        var company = document.getElementById('reg-company').value.trim();
-        if (!fn) { shake(document.getElementById('reg-firstname')); return; }
-        if (!ln) { shake(document.getElementById('reg-lastname')); return; }
-        if (!phone) { shake(document.getElementById('reg-phone')); return; }
-        if (!company) { shake(document.getElementById('reg-company')); return; }
-      }
-    }
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var wrong = Array.from(form.querySelectorAll('[required]')).filter(function(el) {
+      return !el.value.trim() || !el.checkValidity();
+    });
+    wrong.forEach(function(el) { el.classList.add('is-wrong'); });
+    if (wrong.length) { wrong[0].focus(); return; }
 
-    var steps = document.querySelectorAll('.reg-step');
-    if (steps[currentStep - 1]) {
-      steps[currentStep - 1].classList.remove('active');
-      if (step > currentStep) steps[currentStep - 1].classList.add('done');
-    }
-
-    document.getElementById('panel-' + currentStep).classList.remove('active');
-    document.getElementById('panel-' + step).classList.add('active');
-
-    if (steps[step - 1]) {
-      steps[step - 1].classList.remove('done');
-      steps[step - 1].classList.add('active');
-    }
-
-    currentStep = step;
-
-    if (step === 3) {
-      calInit();
-    }
-    if (step === 4) {
-      var em = document.getElementById('reg-email').value.trim();
-      document.getElementById('reg-email-display').textContent = em;
-    }
-
+    document.getElementById('reg-email-display').textContent = document.getElementById('reg-email').value.trim();
+    form.classList.remove('active');
+    document.getElementById('contact-done').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function shake(el) {
-    el.style.borderColor = '#ef4444';
-    el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.1)';
-    el.focus();
-    setTimeout(function() {
-      el.style.borderColor = '';
-      el.style.boxShadow = '';
-    }, 2000);
-  }
-
-  document.querySelectorAll('.reg-input').forEach(function(inp) {
-    inp.addEventListener('input', function() {
-      this.style.borderColor = '';
-      this.style.boxShadow = '';
-    });
   });
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' && currentStep < 3) goToStep(currentStep + 1);
-  });
-
-  /* ── CALENDAR ── */
-  var calStartDate = null;
-  var calSelectedDate = null;
-  var calSelectedSlot = null;
-  var DAY_NAMES = { nl: ['ZO','MA','DI','WO','DO','VR','ZA'], en: ['SUN','MON','TUE','WED','THU','FRI','SAT'] };
-  var MONTH_NAMES = {
-    nl: ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],
-    en: ['January','February','March','April','May','June','July','August','September','October','November','December']
-  };
-  document.addEventListener('langchange', function() { if (calStartDate) calRender(); });
-
-  function calInit() {
-    var today = new Date();
-    today.setHours(0,0,0,0);
-    calStartDate = new Date(today);
-    calSelectedDate = null;
-    calSelectedSlot = null;
-    calRender();
-  }
-
-  function calShift(days) {
-    calStartDate.setDate(calStartDate.getDate() + days);
-    calSelectedSlot = null;
-    calRender();
-    renderSlots();
-  }
-
-  function calRender() {
-    var today = new Date(); today.setHours(0,0,0,0);
-    var lang = document.documentElement.lang === 'en' ? 'en' : 'nl';
-    var label = MONTH_NAMES[lang][calStartDate.getMonth()] + ' ' + calStartDate.getFullYear();
-    document.getElementById('cal-month-label').textContent = label;
-    var html = '';
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(calStartDate); d.setDate(d.getDate() + i);
-      var isPast = d < today;
-      var isSelected = calSelectedDate && d.toDateString() === calSelectedDate.toDateString();
-      html += '<div class="cal-day' + (isPast ? ' disabled' : '') + (isSelected ? ' selected' : '') + '" onclick="calSelectDay(this,' + d.getTime() + ')">';
-      html += '<span class="cal-day-name">' + DAY_NAMES[lang][d.getDay()] + '</span>';
-      html += '<span class="cal-day-num">' + d.getDate() + '</span>';
-      html += '</div>';
-    }
-    document.getElementById('cal-days').innerHTML = html;
-  }
-
-  function calSelectDay(el, ts) {
-    calSelectedDate = new Date(ts);
-    calSelectedSlot = null;
-    calRender();
-    renderSlots();
-  }
-
-  function renderSlots() {
-    if (!calSelectedDate) return;
-    var slots = [];
-    for (var h = 9; h < 17; h++) {
-      for (var m = 0; m < 60; m += 15) {
-        slots.push((h < 10 ? '0' : '') + h + ':' + (m === 0 ? '00' : m));
-      }
-    }
-    var html = '';
-    slots.forEach(function(s) {
-      var sel = calSelectedSlot === s ? ' selected' : '';
-      html += '<div class="cal-slot' + sel + '" onclick="calSelectSlot(this,\'' + s + '\')">' + s + '</div>';
-    });
-    document.getElementById('cal-slots').innerHTML = html;
-  }
-
-  function calSelectSlot(el, slot) {
-    calSelectedSlot = slot;
-    document.querySelectorAll('.cal-slot').forEach(function(s) { s.classList.remove('selected'); });
-    el.classList.add('selected');
-    var btn = document.getElementById('cal-submit');
-    btn.disabled = false;
-    btn.style.opacity = '1';
-    btn.style.cursor = 'pointer';
-  }
+  form.addEventListener('input', function(e) { e.target.classList.remove('is-wrong'); });
 </script>
 
 </body>

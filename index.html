@@ -209,28 +209,6 @@
     .kf-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
     /* ── FAQ ── */
-    .faq { padding: 40px 24px 112px; background: #fff; }
-    .faq h2 { margin-bottom: 48px; text-align: center; font-size: 40px; font-weight: 500; letter-spacing: -0.06em; line-height: 1.2; }
-    .faq-list { max-width: 1152px; margin: 0 auto; }
-    .faq-item { border-radius: 16px; transition: background .15s; }
-    .faq-item summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 24px; font-size: 20px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.35; cursor: pointer; list-style: none; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary svg { flex-shrink: 0; transition: transform .2s; }
-    .faq-item + .faq-item summary::before { content: ""; position: absolute; top: 0; left: 24px; right: 24px; border-top: 1px solid var(--border); }
-    @media (hover: hover) and (min-width: 769px) {
-      .faq-item:hover { background: #f5f5f5; }
-      .faq-item:hover summary::before, .faq-item:hover + .faq-item summary::before { opacity: 0; }
-    }
-    .faq-item[open] summary { padding-bottom: 12px; }
-    .faq-item[open] summary svg { transform: rotate(45deg); }
-    .faq-item p { max-width: 960px; padding: 0 24px 26px; font-size: 16px; line-height: 1.7; color: #525252; }
-    @media (max-width: 768px) {
-      .faq { padding: 24px 16px 72px; }
-      .faq h2 { margin-bottom: 28px; font-size: 26px; }
-      .faq-item summary { padding: 20px 16px; font-size: 15px; }
-      .faq-item + .faq-item summary::before { left: 16px; right: 16px; }
-      .faq-item p { padding: 0 16px 20px; font-size: 13px; }
-    }
 
     /* ── NEWSLETTER ── */
     .newsletter { text-align: center; padding: 80px 24px; }
@@ -250,36 +228,6 @@
       padding: 10px 20px; font-size: 13px; font-weight: 500; cursor: pointer;
     }
 
-    /* ── HOW IT WORKS ── */
-    .steps { padding: 88px 24px; color: #fff; border-radius: 32px 32px 0 0; background: radial-gradient(90% 56% at 62% 42%, #26262e 0%, rgba(10,10,10,0) 100%) #0a0a0a; }
-    .steps h2 { max-width: 960px; margin: 0 auto 64px; font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: -0.06em; text-align: center; text-wrap: balance; }
-    .steps-inner { max-width: 1152px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 88px; align-items: center; }
-    /* all sets lie on top of each other; the chosen one fades in */
-    .steps-media { display: grid; }
-    .steps-set { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
-    .steps-set.on { opacity: 1; visibility: visible; }
-    .steps-tile { display: block; width: 100%; height: 364px; object-fit: cover; border-radius: 12px; overflow: hidden; }
-    .steps-tile--low { margin-top: 72px; }
-    .steps-list { list-style: none; }
-    .steps-list li { display: flex; align-items: baseline; gap: 24px; }
-    .steps-num { width: 24px; flex-shrink: 0; font-size: 14px; color: #4db5ee; }
-    .steps-list a { flex: 1; padding: 18px 0; font-size: 28px; line-height: 1.25; letter-spacing: -0.05em; color: #fff; border-bottom: 1px solid rgba(255,255,255,.28); transition: color .3s, border-color .3s; }
-    .steps-list li:last-child a { border-bottom-color: transparent; }
-    .steps-cta { display: inline-flex; align-items: center; justify-content: center; height: 36px; margin: 32px 0 0 48px; padding: 0 18px; line-height: 1; background: #fff; color: #000; border-radius: 999px; font-size: 13px; font-weight: 500; transition: background .15s; }
-    .steps-cta:hover { background: #dcdcdc; }
-    @media (min-width: 901px) { .steps-list li:not(.on) a { color: #8d8d95; } }
-    /* phones and small tablets: only the titles */
-    @media (max-width: 900px) {
-      .steps { padding: 64px 24px; }
-      .steps h2 { font-size: 26px; margin-bottom: 36px; }
-      .steps-media { display: none; }
-      .steps-inner { grid-template-columns: minmax(0, 1fr); }
-      .steps-list li { gap: 14px; }
-      .steps-list a { font-size: 22px; padding: 16px 0; }
-      .steps-cta { margin: 24px 0 0 38px; }
-    }
-    @media (max-width: 768px) { .steps { border-radius: 24px 24px 0 0; } }
-    @media (prefers-reduced-motion: reduce) { .steps-set { transition: none; } }
     .hiw-v-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hiw-v-panel {
       position: absolute; inset: 24px;
@@ -859,24 +807,70 @@
     <img src="assets/logo.svg" alt="Opining" height="28" />
   </a>
   <div class="nav-links">
-    <div class="nav-drop">
+    <div class="nav-drop nav-drop--mega">
       <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-drop-menu">
         <div class="nav-drop-panel">
-          <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
-          <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
-          <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
-          <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+          <div class="mega-col">
+            <a href="binnenkort.html#word-gevonden" class="mega-head"><span class="mega-art mega-art--sky" aria-hidden="true"><span class="mega-rank"><span><i>1</i><b data-i18n="nav.m_you">Jouw restaurant</b><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5b301" aria-hidden="true"><path d="M12 2l3.100 6.500 7.100.900-5.200 4.900 1.300 7L12 17.900 5.700 21.300l1.300-7L1.800 9.400l7.100-.900z"/></svg></span><span><i>2</i><u></u></span></span></span><span class="mega-title"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="binnenkort.html#vindbaarheid" class="mega-link" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a>
+            <a href="binnenkort.html#reviewreacties" class="mega-link" data-i18n="footer.l_reviewreacties">Reviewreacties</a>
+            <a href="binnenkort.html#social-media" class="mega-link" data-i18n="footer.l_social_media">Socialmediaberichten</a>
+            <a href="binnenkort.html#bedrijfsvermeldingen" class="mega-link" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a>
+            <a href="binnenkort.html#advertenties" class="mega-link" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a>
+          </div>
+          <div class="mega-col">
+            <a href="binnenkort.html#verkoop-direct" class="mega-head"><span class="mega-art mega-art--sand" aria-hidden="true"><span class="mega-dish"><span><b data-i18n="also.t2">Tosti ham-kaas</b><u></u><u></u></span><img src="assets/tosti-ham-kaas-los.png" alt="" /></span><span class="mega-chip"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.500L4.800 9 10 3.500" stroke="#1f8a4c" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.m_added">Toegevoegd</b></span></span><span class="mega-title"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="index.html#fpop-1" class="mega-link" data-i18n="nav.sol_order">Bestelwebsite</a>
+            <a href="index.html#fpop-2" class="mega-link" data-i18n="nav.sol_payments">Betaalmethodes</a>
+            <a href="index.html#fpop-4" class="mega-link" data-i18n="nav.sol_hardware">Hardware</a>
+            <a href="binnenkort.html#afhalen" class="mega-link" data-i18n="footer.l_afhalen">Click &amp; Collect</a>
+            <a href="binnenkort.html#bezorging" class="mega-link" data-i18n="footer.l_bezorging">Bezorging</a>
+            <a href="binnenkort.html#marktplaatsen" class="mega-link" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a>
+            <a href="binnenkort.html#bestelzuil" class="mega-link" data-i18n="footer.l_bestelzuil">Bestelzuil</a>
+            <a href="binnenkort.html#qr-bestellen" class="mega-link" data-i18n="footer.l_qr_bestellen">QR-bestellen</a>
+          </div>
+          <div class="mega-col">
+            <a href="binnenkort.html#klanten-terug" class="mega-head"><span class="mega-art mega-art--green" aria-hidden="true"><span class="mega-points"><span><i>NB</i><b>Nina B.</b></span><em><q></q></em><small data-i18n="nav.m_pts">25 punten gespaard</small></span></span><span class="mega-title"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a href="index.html#fpop-3" class="mega-link" data-i18n="nav.sol_loyalty">Loyaliteitsprogramma</a>
+            <a href="binnenkort.html#klantinzichten" class="mega-link" data-i18n="footer.l_klantinzichten">Klantinzichten</a>
+            <a href="binnenkort.html#upsells" class="mega-link" data-i18n="footer.l_upsells">Upsells</a>
+            <a href="binnenkort.html#campagnes" class="mega-link" data-i18n="footer.l_campagnes">Marketingcampagnes</a>
+            <a href="binnenkort.html#pushberichten" class="mega-link" data-i18n="footer.l_pushberichten">Pushberichten</a>
+            <a href="binnenkort.html#drukwerk" class="mega-link" data-i18n="footer.l_drukwerk">Drukwerk</a>
+          </div>
         </div>
       </div>
     </div>
-    <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
-    <div class="nav-drop">
+    <div class="nav-drop nav-drop--mega">
+      <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.cases">Cases</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop-menu">
+        <div class="nav-drop-panel mega-side">
+          <div class="mega-links">
+            <p class="mega-label" data-i18n="nav.discover">Ontdek</p>
+            <a href="index.html#cases" class="mega-link" data-i18n="footer.l_klantverhalen">Klantverhalen</a>
+            <a href="index.html#zo-werkt-het" class="mega-link" data-i18n="nav.how">Zo werkt het</a>
+            <a href="binnenkort.html#blog" class="mega-link" data-i18n="footer.l_blog">Blog</a>
+          </div>
+          <a href="case-biryani-house.html" class="mega-photo"><img src="assets/nav-case.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_case">Klantverhaal</small><strong data-i18n="nav.card_case">Biryani House houdt meer over aan elke bestelling</strong></a>
+          <a href="index.html#zo-werkt-het" class="mega-photo"><img src="assets/nav-hoe.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.how">Zo werkt het</small><strong data-i18n="nav.card_how">Van gevonden worden tot vaste klanten</strong></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-drop nav-drop--mega">
       <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-drop-menu">
-        <div class="nav-drop-panel">
-          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
-          <a href="company.html" data-i18n="nav.company">Company</a>
+        <div class="nav-drop-panel mega-side">
+          <div class="mega-links">
+            <p class="mega-label" data-i18n="footer.l_over">Over Opining</p>
+            <a href="company.html" class="mega-link" data-i18n="footer.l_verhaal">Ons verhaal</a>
+            <a href="pricing.html" class="mega-link" data-i18n="footer.l_prijzen">Prijzen</a>
+            <a href="binnenkort.html#productupdates" class="mega-link" data-i18n="footer.l_productupdates">Productupdates</a>
+            <a href="binnenkort.html#vacatures" class="mega-link" data-i18n="footer.l_vacatures">Vacatures</a>
+            <a href="demo.html" class="mega-link" data-i18n="cta.btn1">Plan een demo</a>
+          </div>
+          <a href="pricing.html" class="mega-photo"><img src="assets/nav-prijzen.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_price">Prijzen</small><strong data-i18n="nav.card_price">Bekijk welk pakket bij je restaurant past</strong></a>
+          <a href="company.html" class="mega-photo"><img src="assets/nav-verhaal.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_story">Ons verhaal</small><strong data-i18n="nav.card_story">Maak kennis met Opining</strong></a>
         </div>
       </div>
     </div>
@@ -923,24 +917,70 @@
   </div>
 </div>
 <div class="nav-mobile" id="navMobile">
-  <div class="nav-drop">
+  <div class="nav-drop nav-drop--mega">
     <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.solutions">Solutions</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="nav-drop-menu">
       <div class="nav-drop-panel">
-        <a href="index.html#fpop-1" data-i18n="nav.sol_order">Order website</a>
-        <a href="index.html#fpop-2" data-i18n="nav.sol_payments">Payment methods</a>
-        <a href="index.html#fpop-3" data-i18n="nav.sol_loyalty">Loyalty program</a>
-        <a href="index.html#fpop-4" data-i18n="nav.sol_hardware">Hardware</a>
+        <div class="mega-col">
+          <a href="binnenkort.html#word-gevonden" class="mega-head"><span class="mega-art mega-art--sky" aria-hidden="true"><span class="mega-rank"><span><i>1</i><b data-i18n="nav.m_you">Jouw restaurant</b><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5b301" aria-hidden="true"><path d="M12 2l3.100 6.500 7.100.900-5.200 4.900 1.300 7L12 17.900 5.700 21.300l1.300-7L1.800 9.400l7.100-.900z"/></svg></span><span><i>2</i><u></u></span></span></span><span class="mega-title"><span data-i18n="footer.l_word_gevonden">Word gevonden</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="binnenkort.html#vindbaarheid" class="mega-link" data-i18n="footer.l_vindbaarheid">Vindbaarheid in zoekmachines en AI</a>
+          <a href="binnenkort.html#reviewreacties" class="mega-link" data-i18n="footer.l_reviewreacties">Reviewreacties</a>
+          <a href="binnenkort.html#social-media" class="mega-link" data-i18n="footer.l_social_media">Socialmediaberichten</a>
+          <a href="binnenkort.html#bedrijfsvermeldingen" class="mega-link" data-i18n="footer.l_bedrijfsvermeldingen">Bedrijfsvermeldingen</a>
+          <a href="binnenkort.html#advertenties" class="mega-link" data-i18n="footer.l_advertenties">Google- en Facebook-advertenties</a>
+        </div>
+        <div class="mega-col">
+          <a href="binnenkort.html#verkoop-direct" class="mega-head"><span class="mega-art mega-art--sand" aria-hidden="true"><span class="mega-dish"><span><b data-i18n="also.t2">Tosti ham-kaas</b><u></u><u></u></span><img src="assets/tosti-ham-kaas-los.png" alt="" /></span><span class="mega-chip"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.500L4.800 9 10 3.500" stroke="#1f8a4c" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav.m_added">Toegevoegd</b></span></span><span class="mega-title"><span data-i18n="footer.l_verkoop_direct">Verkoop direct</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="index.html#fpop-1" class="mega-link" data-i18n="nav.sol_order">Bestelwebsite</a>
+          <a href="index.html#fpop-2" class="mega-link" data-i18n="nav.sol_payments">Betaalmethodes</a>
+          <a href="index.html#fpop-4" class="mega-link" data-i18n="nav.sol_hardware">Hardware</a>
+          <a href="binnenkort.html#afhalen" class="mega-link" data-i18n="footer.l_afhalen">Click &amp; Collect</a>
+          <a href="binnenkort.html#bezorging" class="mega-link" data-i18n="footer.l_bezorging">Bezorging</a>
+          <a href="binnenkort.html#marktplaatsen" class="mega-link" data-i18n="footer.l_marktplaatsen">Marktplaatsen</a>
+          <a href="binnenkort.html#bestelzuil" class="mega-link" data-i18n="footer.l_bestelzuil">Bestelzuil</a>
+          <a href="binnenkort.html#qr-bestellen" class="mega-link" data-i18n="footer.l_qr_bestellen">QR-bestellen</a>
+        </div>
+        <div class="mega-col">
+          <a href="binnenkort.html#klanten-terug" class="mega-head"><span class="mega-art mega-art--green" aria-hidden="true"><span class="mega-points"><span><i>NB</i><b>Nina B.</b></span><em><q></q></em><small data-i18n="nav.m_pts">25 punten gespaard</small></span></span><span class="mega-title"><span data-i18n="footer.l_klanten_terug">Laat klanten terugkomen</span><svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6H13M8 1L13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="index.html#fpop-3" class="mega-link" data-i18n="nav.sol_loyalty">Loyaliteitsprogramma</a>
+          <a href="binnenkort.html#klantinzichten" class="mega-link" data-i18n="footer.l_klantinzichten">Klantinzichten</a>
+          <a href="binnenkort.html#upsells" class="mega-link" data-i18n="footer.l_upsells">Upsells</a>
+          <a href="binnenkort.html#campagnes" class="mega-link" data-i18n="footer.l_campagnes">Marketingcampagnes</a>
+          <a href="binnenkort.html#pushberichten" class="mega-link" data-i18n="footer.l_pushberichten">Pushberichten</a>
+          <a href="binnenkort.html#drukwerk" class="mega-link" data-i18n="footer.l_drukwerk">Drukwerk</a>
+        </div>
       </div>
     </div>
   </div>
-  <a href="index.html#cases" data-i18n="nav.cases">Cases</a>
-  <div class="nav-drop">
+  <div class="nav-drop nav-drop--mega">
+    <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.cases">Cases</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="nav-drop-menu">
+      <div class="nav-drop-panel mega-side">
+        <div class="mega-links">
+          <p class="mega-label" data-i18n="nav.discover">Ontdek</p>
+          <a href="index.html#cases" class="mega-link" data-i18n="footer.l_klantverhalen">Klantverhalen</a>
+          <a href="index.html#zo-werkt-het" class="mega-link" data-i18n="nav.how">Zo werkt het</a>
+          <a href="binnenkort.html#blog" class="mega-link" data-i18n="footer.l_blog">Blog</a>
+        </div>
+        <a href="case-biryani-house.html" class="mega-photo"><img src="assets/nav-case.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_case">Klantverhaal</small><strong data-i18n="nav.card_case">Biryani House houdt meer over aan elke bestelling</strong></a>
+        <a href="index.html#zo-werkt-het" class="mega-photo"><img src="assets/nav-hoe.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.how">Zo werkt het</small><strong data-i18n="nav.card_how">Van gevonden worden tot vaste klanten</strong></a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-drop nav-drop--mega">
     <button type="button" class="nav-drop-btn" aria-expanded="false"><span data-i18n="nav.info">Info</span><svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="nav-drop-menu">
-      <div class="nav-drop-panel">
-        <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
-        <a href="company.html" data-i18n="nav.company">Company</a>
+      <div class="nav-drop-panel mega-side">
+        <div class="mega-links">
+          <p class="mega-label" data-i18n="footer.l_over">Over Opining</p>
+          <a href="company.html" class="mega-link" data-i18n="footer.l_verhaal">Ons verhaal</a>
+          <a href="pricing.html" class="mega-link" data-i18n="footer.l_prijzen">Prijzen</a>
+          <a href="binnenkort.html#productupdates" class="mega-link" data-i18n="footer.l_productupdates">Productupdates</a>
+          <a href="binnenkort.html#vacatures" class="mega-link" data-i18n="footer.l_vacatures">Vacatures</a>
+          <a href="demo.html" class="mega-link" data-i18n="cta.btn1">Plan een demo</a>
+        </div>
+        <a href="pricing.html" class="mega-photo"><img src="assets/nav-prijzen.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_price">Prijzen</small><strong data-i18n="nav.card_price">Bekijk welk pakket bij je restaurant past</strong></a>
+        <a href="company.html" class="mega-photo"><img src="assets/nav-verhaal.jpg" width="640" height="390" alt="" loading="lazy" /><small data-i18n="nav.tag_story">Ons verhaal</small><strong data-i18n="nav.card_story">Maak kennis met Opining</strong></a>
       </div>
     </div>
   </div>
@@ -1040,7 +1080,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="17" cy="12" r="2"/></svg><span data-i18n="dash.li2">Zet een product actief, op pauze of klaar als concept</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i18n="dash.li3">Bekijk je omzet en cijfers wanneer je wilt</span></li>
         </ul>
-        <a href="contact.html" class="feat-card-btn" data-i18n="cta.btn1">Plan een demo</a>
+        <a href="demo.html" class="feat-card-btn" data-i18n="cta.btn1">Plan een demo</a>
       </div>
       <div class="feat-visual feat-visual--orders" aria-hidden="true">
         <div class="orders">
@@ -1061,7 +1101,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18h3"/></svg><span data-i18n="feat.card3_li2">Afrekenen op hun eigen telefoon, zonder app</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4.500" rx="1"/><path d="M5 12.500V21h14v-8.500M12 8v13M12 8C10 8 7 7.500 7 5.300 7 3 11 2.500 12 8c1-5.500 5-5 5-2.700C17 7.500 14 8 12 8z"/></svg><span data-i18n="feat.card3_li3">Met elke bestelling sparen ze punten voor de volgende keer</span></li>
         </ul>
-        <a href="contact.html" class="feat-card-btn" data-i18n="cta.btn1">Plan een demo</a>
+        <a href="demo.html" class="feat-card-btn" data-i18n="cta.btn1">Plan een demo</a>
       </div>
       <div class="feat-visual feat-visual--photo"><img src="assets/marketing-ramen-house-7.jpg" style="object-position: left bottom;" alt="QR" loading="lazy" /></div>
     </div>
@@ -1191,7 +1231,7 @@
       <span><strong>Haidar Manan</strong><span data-i18n="case.role">Eigenaar van Biryani House, Dordrecht</span></span>
     </figcaption>
   </figure>
-  <button type="button" class="review-btn" onclick="openFpop('tpop-biryani')" data-i18n="case.link">Lees de case</button>
+  <a href="case-biryani-house.html" class="review-btn" data-i18n="case.link">Lees de case</a>
 </section>
 
 <!-- FAQ -->
@@ -1226,7 +1266,7 @@
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="steps">
+<section class="steps" id="zo-werkt-het">
   <h2 data-i18n="hiw.h2">Eén platform, van gevonden worden tot vaste klanten</h2>
   <div class="steps-inner">
     <div class="steps-media" aria-hidden="true">
@@ -1249,7 +1289,7 @@
       <li><span class="steps-num">02</span><a href="#fpop-1" data-i18n="plat.tab2">Verkoop direct</a></li>
       <li><span class="steps-num">03</span><a href="#fpop-3" data-i18n="plat.tab3">Laat klanten terugkomen</a></li>
       </ol>
-      <a href="contact.html" class="steps-cta" data-i18n="cta.btn1">Plan een demo</a>
+      <a href="demo.html" class="steps-cta" data-i18n="cta.btn1">Plan een demo</a>
     </div>
   </div>
 </section>
@@ -1387,7 +1427,7 @@
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
       <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
       <div class="fpop-testimonial-author"><strong>Haidar Manan,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Dordrecht</span></div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="case-biryani-house.html" class="fpop-testimonial-link"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1438,7 +1478,7 @@
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
       <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
       <div class="fpop-testimonial-author"><strong>Haidar Manan,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Dordrecht</span></div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="case-biryani-house.html" class="fpop-testimonial-link"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1489,7 +1529,7 @@
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
       <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
       <div class="fpop-testimonial-author"><strong>Haidar Manan,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Dordrecht</span></div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="case-biryani-house.html" class="fpop-testimonial-link"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1540,57 +1580,7 @@
       <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
       <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
       <div class="fpop-testimonial-author"><strong>Haidar Manan,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Dordrecht</span></div>
-      <a href="#" class="fpop-testimonial-link" onclick="openFpop('tpop-biryani');return false;"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="fpop-cta">
-      <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
-      <div class="fpop-cta-btns">
-        <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
-        <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Story popup: Biryani House -->
-<div class="fpop-overlay" id="tpop-biryani">
-  <div class="fpop-card">
-    <button class="fpop-close" onclick="closeFpop('tpop-biryani')">×</button>
-    <div class="fpop-header">
-      <div class="fpop-header-left">
-        <h2 data-i18n="case.h2">Hoe Biryani House commissiekosten verlaagde met een eigen bestelplatform</h2>
-        <p data-i18n="case.p">Haidar Manan, eigenaar van Biryani House in Dordrecht, stapte over van externe platforms naar Opining en zag direct resultaat. Minder commissie, meer controle en een betere ervaring voor zijn gasten.</p>
-        <div class="fpop-btns">
-          <a href="contact.html" class="fpop-btn-primary" data-i18n="nav.cta">Contact sales</a>
-          <a href="pricing.html" class="fpop-btn-secondary" data-i18n="hero.cta2">Bekijk prijzen</a>
-        </div>
-      </div>
-    </div>
-    <div class="fpop-visual">
-      <img src="assets/Desktop-briyani-website.png" alt="Biryani House website" />
-    </div>
-    <div class="fpop-features">
-      <div class="feature-card">
-        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4 data-i18n="case1_title">Snel live</h4><p data-i18n="case1_desc">Eigen bestelwebsite opgezet en live binnen één werkdag — zonder technische kennis.</p></div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M2 5h8M2 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="11" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 11h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4 data-i18n="case2_title">Geen commissie</h4><p data-i18n="case2_desc">Geen kosten per bestelling meer — elke euro gaat direct naar het restaurant.</p></div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-        <div class="feature-card-body"><h4 data-i18n="case3_title">Eigen merkervaring</h4><p data-i18n="case3_desc">Hogere klanttevredenheid door een bestelpagina die volledig aansluit bij het merk.</p></div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-box"><div class="feature-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12l3-6 3 4 2-3 3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="feature-card-body"><h4 data-i18n="case4_title">Volledig inzicht</h4><p data-i18n="case4_desc">Bestellingen, omzet en klantdata overzichtelijk via het Opining dashboard.</p></div>
-      </div>
-    </div>
-    <div class="fpop-testimonial">
-      <div class="fpop-testimonial-logo"><img src="assets/biryani-house-logo.png" alt="Biryani House" /></div>
-      <p class="fpop-testimonial-quote" data-i18n="case.quote">'Opining heeft onze online bestellingen volledig getransformeerd. De setup was verbluffend eenvoudig en onze gasten zijn dol op de ervaring.'</p>
-      <div class="fpop-testimonial-author"><strong>Haidar Manan,</strong> <span data-i18n="case.role">Eigenaar van Biryani House, Dordrecht</span></div>
+      <a href="case-biryani-house.html" class="fpop-testimonial-link"><span data-i18n="case.link">Lees het verhaal</span> <svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="fpop-cta">
       <h3 data-i18n="fpop.cta_title">Klaar om je restaurant online te lanceren?</h3>
@@ -1755,23 +1745,6 @@
 </script>
 
 <script>
-  // Tabs in "Eén platform": Word gevonden / Verkoop direct / Laat klanten terugkomen
-  // hovering (or tabbing to) a title shows its own pair of images
-  (function() {
-    var items = document.querySelectorAll('.steps-list li');
-    var sets = document.querySelectorAll('.steps-set');
-    items.forEach(function(item, n) {
-      function show() {
-        items.forEach(function(o, i) {
-          o.classList.toggle('on', i === n);
-          sets[i].classList.toggle('on', i === n);
-        });
-      }
-      item.addEventListener('mouseenter', show);
-      item.addEventListener('focusin', show);
-    });
-  })();
-
 
   (function() {
     function applyTheme(theme) {

@@ -47,9 +47,25 @@ document.addEventListener('click', function() {
 (function() {
   var drops = Array.from(document.querySelectorAll('.nav-drop'));
 
+  // Mobile: an open submenu fills the screen, the logo makes room for a back button.
+  // Clicking it bubbles to the document listener below, which closes the submenu.
+  var inner = document.querySelector('.nav-inner');
+  var back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'nav-back';
+  back.innerHTML = '<svg width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true"><path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+  inner.insertBefore(back, inner.firstChild);
+  function syncBack() {
+    var open = document.querySelector('.nav-mobile .nav-drop.open');
+    inner.classList.toggle('nav-sub', !!open);
+    if (open) back.lastChild.textContent = open.querySelector('.nav-drop-btn').textContent.trim();
+  }
+  document.addEventListener('langchange', syncBack);
+
   function setOpen(drop, open) {
     drop.classList.toggle('open', open);
     drop.querySelector('.nav-drop-btn').setAttribute('aria-expanded', open);
+    syncBack();
   }
   function closeAll(except) {
     drops.forEach(function(d) { if (d !== except) setOpen(d, false); });
@@ -97,5 +113,21 @@ document.addEventListener('click', function() {
       var mobile = document.getElementById('navMobile');
       if (mobile.classList.contains('open')) toggleNav();
     });
+  });
+})();
+
+// "Eén platform" above the footer: hovering (or tabbing to) a title shows its own pair of images
+(function() {
+  var items = document.querySelectorAll('.steps-list li');
+  var sets = document.querySelectorAll('.steps-set');
+  items.forEach(function(item, n) {
+    function show() {
+      items.forEach(function(o, i) {
+        o.classList.toggle('on', i === n);
+        sets[i].classList.toggle('on', i === n);
+      });
+    }
+    item.addEventListener('mouseenter', show);
+    item.addEventListener('focusin', show);
   });
 })();

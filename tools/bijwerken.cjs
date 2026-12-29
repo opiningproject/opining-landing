@@ -2,8 +2,8 @@
 // Gebruik: node tools/bijwerken.cjs
 const fs = require('fs'), path = require('path');
 const src = path.resolve(__dirname, '../../opining-landing'), dst = path.resolve(__dirname, '..');
-const pages = ['index', 'pricing', 'company', 'contact', 'login', 'register', 'privacy', 'voorwaarden', 'binnenkort'].map(p => p + '.html');
-const files = [...pages, 'css/styles.css', 'js/i18n.js', 'js/nav.js'];
+const pages = ['index', 'pricing', 'company', 'contact', 'login', 'register', 'privacy', 'voorwaarden', 'binnenkort', 'case-biryani-house', 'demo'].map(p => p + '.html');
+const files = [...pages, 'css/styles.css', 'js/i18n.js', 'js/nav.js', 'js/form.js'];
 // GitHub Pages let op hoofdletters, Windows niet: alles in één map zonder spatie.
 const fix = s => s.replace(/assets\/payment methods\//gi, 'assets/payment-methods/').replace(/assets\/payment%20methods\//gi, 'assets/payment-methods/');
 const assets = new Set();
